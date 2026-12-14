@@ -573,7 +573,7 @@ function desenhaLista(){
   st.tp = ''; if (!l.length && !st.quadro) { $('lista').innerHTML = '<p class="vazio" style="border:0;margin:0">' + (st.tp || (st.stf && !st.quadro) ? 'Nada aqui com o filtro ligado (' + esc([st.tp ? $('tp').options[$('tp').selectedIndex].text : '', st.stf && !st.quadro ? $('stf').options[$('stf').selectedIndex].text : ''].filter(Boolean).join(' e ')) + '). <button class="mini" type="button" id="limpaF">Mostrar todos</button>' : st.f === 'pessoa' ? 'Nenhuma tarefa em aberto para ' + esc(st.quem) + '.' : st.f === 'falta' ? 'Nada pendente com o seu nome' + (st.cx ? ' na ' + esc(st.cx) : '') + '. 👍' : st.f === 'minhas' ? 'Nenhuma tarefa com o seu nome' + (st.cx ? ' na ' + esc(st.cx) : '') + '.' : 'Nada aqui.') + '</p>'; return; }
   var mostraCx = !st.cx;
   var linhas = l.map(function(it){
-    var s = situacao(it), tags = (false && stt(it) === 'af' && sou(it) ? '<button class="mini" type="button" data-come="' + esc(it.id) + '">▶ Comecei</button>' : '') + (ehSub(it) ? '<span class="tag">🧩 Subtarefa</span>' : '') + tagAg(it) + tagPerg(it) + (temNovidade(it) ? '<span class="tag nv">💬 Novo</span>' : '');
+    var s = situacao(it), tags = (false && stt(it) === 'af' && sou(it) ? '<button class="mini" type="button" data-come="' + esc(it.id) + '">▶ Comecei</button>' : '') + (ehSub(it) ? '<span class="tag">🧩 Subtarefa</span>' : '') + tagAg(it) + tagPerg(it);
     return { it: it, s: s, tags: tags };
   });
   var tab = '<div class="tabela"><table><thead><tr><th style="width:190px">Status</th><th>Demanda</th><th style="width:140px">Responsável</th><th style="width:130px">Prazo</th></tr></thead><tbody>' +
