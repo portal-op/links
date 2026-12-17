@@ -478,10 +478,10 @@ function subCont(it){ var l = subsDe(it); if (!l.length) return ''; var px = sub
   return '<div class="subn">☑ ' + (l.length - subPend(it)) + '/' + l.length + (px ? ' · ' + esc(px.t) + (px.q ? ' (' + esc(px.q) + ')' : '') + (px.p ? ' · até ' + dm(px.p) : '') : ' · todas feitas') + '</div>'; }
 var subAberto = '', subEd = '';
 function subHtml(it){ var l = subsDe(it), tr = it.fechada;
-  if (!l.length && subAberto !== it.id) return tr ? '' : '<button type="button" class="lnkCan" id="subAbre" style="margin:0 0 8px">＋ Dividir em subtarefas</button>';
-  return '<div class="grupo">Subtarefas' + (l.length ? ' · ' + (l.length - subPend(it)) + ' de ' + l.length + ' feitas' : '') + '</div><ul class="subL">' + l.map(function(x){ if (subEd === x.k && !tr) return '<li><div class="subEd"><input id="sEdT" maxlength="200" list="dlTarefa" value="' + esc(x.t) + '"><input id="sEdQ" maxlength="80" list="dlSubQuem" placeholder="Quem (opcional)" value="' + esc(x.q || '') + '"><input id="sEdP" type="date" title="Prazo (opcional)" value="' + esc(x.p || '') + '"><button type="button" class="btn salvar" data-subsalva="' + esc(x.k) + '">Salvar</button></div></li>';
+  if (!l.length && subAberto !== it.id) return tr ? '' : '<button type="button" class="lnkCan" id="subAbre" style="margin:0 0 8px">＋ Dividir em tarefas</button>';
+  return '<div class="grupo">Tarefas' + (l.length ? ' · ' + (l.length - subPend(it)) + ' de ' + l.length + ' feitas' : '') + '</div><ul class="subL">' + l.map(function(x){ if (subEd === x.k && !tr) return '<li><div class="subEd"><input id="sEdT" maxlength="200" list="dlTarefa" value="' + esc(x.t) + '"><input id="sEdQ" maxlength="80" list="dlSubQuem" placeholder="Quem" value="' + esc(x.q || '') + '"><input id="sEdP" type="date" min="' + esc(D.hoje) + '" title="Prazo (opcional)" value="' + esc(x.p || '') + '"><button type="button" class="btn salvar" data-subsalva="' + esc(x.k) + '">Salvar</button></div></li>';
     return '<li class="' + (x.ok ? 'ok' : '') + '"><input type="checkbox" data-subk="' + esc(x.k) + '"' + (x.ok ? ' checked' : '') + (tr ? ' disabled' : '') + ' aria-label="feita"><span' + (tr ? '' : ' data-sube="' + esc(x.k) + '" title="Toque para editar"') + '>' + esc(x.t) + '</span>' + (x.q || x.p ? '<small>' + esc(x.q || '') + (x.q && x.p ? ' · ' : '') + (x.p ? 'até ' + dm(x.p) : '') + '</small>' : '') + (tr ? '' : '<button type="button" class="subX" data-subx="' + esc(x.k) + '" title="Tirar">✕</button>') + '</li>'; }).join('') + '</ul>' +
-    (tr ? '' : '<div class="subAdd"><input id="subTxt" maxlength="200" list="dlTarefa" placeholder="O que fazer"><input id="subQuem" maxlength="80" list="dlSubQuem" placeholder="Quem (opcional)"><input id="subPrazo" type="date" title="Prazo (opcional)"><button type="button" class="btn salvar" id="subOk">＋ Incluir</button></div>' + dl('dlSubQuem', militares())); }
+    (tr ? '' : '<div class="subAdd"><input id="subTxt" maxlength="200" list="dlTarefa" placeholder="O que fazer"><input id="subQuem" maxlength="80" list="dlSubQuem" placeholder="Quem"><input id="subPrazo" type="date" min="' + esc(D.hoje) + '" title="Prazo (opcional)"><button type="button" class="btn salvar" id="subOk">＋ Incluir</button></div>' + dl('dlSubQuem', militares())); }
 function subRedesenha(foco){ var b = $('subBox'), it = acha(st.sel); if (!b || !it) return; var tx = $('subTxt') ? $('subTxt').value : '', qm = $('subQuem') ? $('subQuem').value : '', pz = $('subPrazo') ? $('subPrazo').value : ''; b.innerHTML = subHtml(it); if (foco !== 'limpa') { if ($('subTxt')) $('subTxt').value = tx; if ($('subQuem')) $('subQuem').value = qm; if ($('subPrazo')) $('subPrazo').value = pz; } if (foco && $('subTxt')) $('subTxt').focus(); }
 function subEnviar(corpo){
   PEND++;
@@ -491,9 +491,10 @@ function subEnviar(corpo){
     (r.itens || []).forEach(function(x){ var l = acha(x.id); if (l) { l.versao = x.versao; if (x.id === corpo.id) l.subs = x.subs || []; } });
     if (corpo.acao === 'msg' && r.conversas && PEND === 0) { D.conversas = r.conversas; if (!msgEd) convRedesenha(); }
     if (st.sel === corpo.id && !subEd) subRedesenha(false);
-  }).catch(function(e){ PEND--; if (e.message !== 'login') { toast('Falhou a conexão. A subtarefa pode não ter sido gravada: confira.', true); buscar(true); } });
+  }).catch(function(e){ PEND--; if (e.message !== 'login') { toast('Falhou a conexão. A tarefa pode não ter sido gravada: confira.', true); buscar(true); } });
 }
 function subAdd(){ var it = acha(st.sel); if (!it) return; var tx = $('subTxt').value.trim(), q = $('subQuem').value.trim(), pz = $('subPrazo').value; if (!tx) { toast('Escreva o que é para fazer.', true); $('subTxt').focus(); return; }
+  if (pz && pz < D.hoje) { toast('O prazo não pode ser uma data que já passou.', true); $('subPrazo').focus(); return; }
   var k = 'S' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 1296).toString(36).toUpperCase();
   it.subs = subsDe(it).concat([{ k: k, t: tx, q: q, p: pz, ok: false, por: D.eu.nome }]); subAberto = it.id; subRedesenha('limpa'); if ($('subTxt')) $('subTxt').focus(); desenhaLista();
   subEnviar({ acao: 'subs', id: it.id, op: 'incluir', k: k, t: tx, q: q, p: pz }); }
@@ -784,7 +785,7 @@ function salvarFicha(ev){
   c.resp = lerResp('resp');
   if (!c.num && !c.assunto) { toast('Preencha o número ou o assunto.', true); return; }
   if (!st.novo && $('evBox') && !$('evBox').hidden && !c.evid) { toast('Para marcar FEITO, escreva a evidência.', true); fm.elements.evid.focus(); return; }
-  if (!st.novo && c.evid && !(acha(st.sel).evid || '').trim() && subPend(acha(st.sel))) { toast('Falta marcar ' + subPend(acha(st.sel)) + ' subtarefa(s) antes do FEITO.', true); return; }
+  if (!st.novo && c.evid && !(acha(st.sel).evid || '').trim() && subPend(acha(st.sel))) { toast('Falta marcar ' + subPend(acha(st.sel)) + ' tarefa(s) antes do FEITO.', true); return; }
   if (st.novo) {
     enviar({ acao: 'salvar', cx: fm.elements.cx.value, campos: c }, 'Demanda criada. Está em A FAZER.', function(r){ st.novo = false; st.sel = null; fechaFicha(true); desenhar(); });
   } else {
@@ -882,7 +883,7 @@ document.addEventListener('click', function(e){
   if (t.id === 'btQuadro') { st.quadro = !st.quadro; guardaEstado(); desenhaLista(); return; }
   if (t.hasAttribute('data-st')) { var kS = t.getAttribute('data-st'), itS = acha(st.sel); if (!itS) return;
     if (kS === 'vl') { validar('ok', st.sel, ($('fObs') && $('fObs').value || '').trim()); return; }
-    if (kS === 'ft' && stt(itS) !== 'ft' && subPend(itS)) { toast('Falta marcar ' + subPend(itS) + ' subtarefa(s) antes do FEITO.', true); return; }
+    if (kS === 'ft' && stt(itS) !== 'ft' && subPend(itS)) { toast('Falta marcar ' + subPend(itS) + ' tarefa(s) antes do FEITO.', true); return; }
     var taS = document.querySelector('#fForm [name=evid]'), curS = stt(itS);
     if (kS !== curS && kS !== 'ag' && kS !== 'ft' && (filhosAbertos(itS).length || aguardaResp(itS))) { toast('Está aguardando outra seção ou a resposta do chefe. Muda sozinho quando voltar.', true); return; }
     [].forEach.call(document.querySelectorAll('#ficha .seg button'), function(b){ b.classList.toggle('on', b === t); });
@@ -915,7 +916,7 @@ document.addEventListener('click', function(e){ var t = e.target;
   if (t.id === 'subAbre') { subAberto = st.sel; subRedesenha(true); return; }
   if (t.id === 'subOk') { subAdd(); return; }
   if (t.hasAttribute && t.hasAttribute('data-sube')) { subEd = t.getAttribute('data-sube'); subRedesenha(false); if ($('sEdT')) $('sEdT').focus(); return; }
-  if (t.hasAttribute && t.hasAttribute('data-subsalva')) { var itE = acha(st.sel), kE = t.getAttribute('data-subsalva'), tE = $('sEdT').value.trim(), qE = $('sEdQ').value.trim(), pE = $('sEdP').value; if (!itE) return; if (!tE) { toast('Escreva o que é para fazer.', true); return; } subsDe(itE).forEach(function(x){ if (x.k === kE) { x.t = tE; x.q = qE; x.p = pE; } }); subEd = ''; subRedesenha(false); desenhaLista(); subEnviar({ acao: 'subs', id: itE.id, op: 'editar', k: kE, t: tE, q: qE, p: pE }); return; }
+  if (t.hasAttribute && t.hasAttribute('data-subsalva')) { var itE = acha(st.sel), kE = t.getAttribute('data-subsalva'), tE = $('sEdT').value.trim(), qE = $('sEdQ').value.trim(), pE = $('sEdP').value; if (!itE) return; if (!tE) { toast('Escreva o que é para fazer.', true); return; } var antE = (subsDe(itE).filter(function(x){ return x.k === kE; })[0] || {}).p || ''; if (pE && pE < D.hoje && pE !== antE) { toast('O prazo não pode ser uma data que já passou.', true); $('sEdP').focus(); return; } subsDe(itE).forEach(function(x){ if (x.k === kE) { x.t = tE; x.q = qE; x.p = pE; } }); subEd = ''; subRedesenha(false); desenhaLista(); subEnviar({ acao: 'subs', id: itE.id, op: 'editar', k: kE, t: tE, q: qE, p: pE }); return; }
   if (t.hasAttribute && t.hasAttribute('data-meda')) { msgEd = st.sel + '|' + t.getAttribute('data-meda'); msgDel = ''; convRedesenha(); if ($('mEdTxt')) $('mEdTxt').focus(); return; }
   if (t.hasAttribute && t.hasAttribute('data-mcanc')) { msgEd = ''; convRedesenha(); return; }
   if (t.hasAttribute && (t.hasAttribute('data-msalva') || t.hasAttribute('data-mdel'))) { var itM = acha(st.sel); if (!itM) return; var sal = t.hasAttribute('data-msalva'), tsM = Number(t.getAttribute(sal ? 'data-msalva' : 'data-mdel')), chv = itM.id + '|' + tsM;
