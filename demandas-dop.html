@@ -288,6 +288,10 @@ html{overflow-x:hidden!important}
 .evF{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E4EAF2;color:#1C3553;white-space:nowrap}
 .lnkCan{align-self:flex-start;background:none;border:0;padding:6px 0;margin-top:6px;font:inherit;font-size:12.5px;color:var(--tinta2);text-decoration:underline;cursor:pointer;text-align:left}
 #chipsX{display:none!important}
+.subL{list-style:none;margin:0 0 6px;padding:0}.subL li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:14px;border-bottom:1px solid var(--linha)}.subL input{width:18px;height:18px;margin:2px 0 0;flex:none;cursor:pointer}.subL li.ok span{text-decoration:line-through;color:var(--tinta2)}.subL span{flex:1;min-width:0}.subL small{color:var(--tinta2);white-space:nowrap;padding-left:8px}.subL .subX{background:none;border:0;color:var(--tinta2);cursor:pointer;font-size:14px;padding:0 2px;flex:none}
+.subAdd{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin:4px 0 12px}.subAdd input{min-width:0;width:100%}.subAdd button{padding:8px 14px}
+@media (max-width:560px){.subAdd{grid-template-columns:1fr auto}.subAdd #subTxt{grid-column:1/-1}}
+.subc{font-size:11.5px;color:var(--tinta2);margin-left:8px;white-space:nowrap}
 
 @media (max-width:900px){
  .chips{display:flex}.ver{display:none}
@@ -461,6 +465,28 @@ function mudaStatus(id, k, motivo){
   var v = { af: '', fz: 'FAZENDO', ag: 'AGUARDANDO PROVIDÊNCIA' }[k]; if (k === 'ag' && motivo) v += ': ' + motivo;
   enviar({ acao: 'status', id: id, status: v, motivo: motivo || '' }, 'Status: ' + STN[k] + '.', null, function(){ var itV = acha(id); if (itV.evid) { msgLocal(id, 'Voltou de FEITO para ' + STN[k] + '. Evidência que estava: ' + itV.evid); itV.evid = ''; } acha(id).status = v; if (k !== 'af' && !acha(id).resp) acha(id).resp = D.eu.nome; D.conversas[id] = (D.conversas[id] || []).concat([{ ts: Date.now(), quando: 'agora', nome: 'Sistema', email: '', txt: 'Status: ' + (v || STN[k]) + ' · ' + D.eu.nome }]); VISTO[id] = Date.now() + 5000; });
 }
+function subsDe(it){ return (it && it.subs) || []; }
+function subPend(it){ return subsDe(it).filter(function(x){ return !x.ok; }).length; }
+function subCont(it){ var l = subsDe(it); return l.length ? '<span class="subc">☑ ' + (l.length - subPend(it)) + '/' + l.length + '</span>' : ''; }
+var subAberto = '';
+function subHtml(it){ var l = subsDe(it), tr = it.fechada;
+  if (!l.length && subAberto !== it.id) return tr ? '' : '<button type="button" class="lnkCan" id="subAbre" style="margin:0 0 8px">＋ Dividir em subtarefas</button>';
+  return '<div class="grupo">Subtarefas' + (l.length ? ' · ' + (l.length - subPend(it)) + ' de ' + l.length + ' feitas' : '') + '</div><ul class="subL">' + l.map(function(x){ return '<li class="' + (x.ok ? 'ok' : '') + '"><input type="checkbox" data-subk="' + esc(x.k) + '"' + (x.ok ? ' checked' : '') + (tr ? ' disabled' : '') + ' aria-label="feita"><span>' + esc(x.t) + '</span>' + (x.q ? '<small>' + esc(x.q) + '</small>' : '') + (tr ? '' : '<button type="button" class="subX" data-subx="' + esc(x.k) + '" title="Tirar">✕</button>') + '</li>'; }).join('') + '</ul>' +
+    (tr ? '' : '<div class="subAdd"><input id="subTxt" maxlength="200" list="dlTarefa" placeholder="O que fazer"><input id="subQuem" maxlength="80" list="dlSubQuem" placeholder="Quem (opcional)"><button type="button" class="btn salvar" id="subOk">＋ Incluir</button></div>' + dl('dlSubQuem', militares())); }
+function subRedesenha(foco){ var b = $('subBox'), it = acha(st.sel); if (!b || !it) return; var tx = $('subTxt') ? $('subTxt').value : '', qm = $('subQuem') ? $('subQuem').value : ''; b.innerHTML = subHtml(it); if (foco !== 'limpa') { if ($('subTxt')) $('subTxt').value = tx; if ($('subQuem')) $('subQuem').value = qm; } if (foco && $('subTxt')) $('subTxt').focus(); }
+function subEnviar(corpo){
+  PEND++;
+  FILA = FILA.then(function(){ return chamar(corpo); }).then(function(r){
+    PEND--;
+    if (r.erro || r.aviso) { toast((r.aviso || r.msg || 'Não foi possível gravar.') + ' A tela foi atualizada.', true); buscar(true); return; }
+    (r.itens || []).forEach(function(x){ var l = acha(x.id); if (l) { l.versao = x.versao; if (x.id === corpo.id) l.subs = x.subs || []; } });
+    if (st.sel === corpo.id) subRedesenha(false);
+  }).catch(function(e){ PEND--; if (e.message !== 'login') { toast('Falhou a conexão. A subtarefa pode não ter sido gravada: confira.', true); buscar(true); } });
+}
+function subAdd(){ var it = acha(st.sel); if (!it) return; var tx = $('subTxt').value.trim(), q = $('subQuem').value.trim(); if (!tx) { toast('Escreva o que é para fazer.', true); $('subTxt').focus(); return; }
+  var k = 'S' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 1296).toString(36).toUpperCase();
+  it.subs = subsDe(it).concat([{ k: k, t: tx, q: q, ok: false, por: D.eu.nome }]); subAberto = it.id; subRedesenha('limpa'); if ($('subTxt')) $('subTxt').focus(); desenhaLista();
+  subEnviar({ acao: 'subs', id: it.id, op: 'incluir', k: k, t: tx, q: q }); }
 function filhosAbertos(it){ return (it.filhos || []).filter(function(f){ return !f.evid; }); }
 function devolvida(it){ return it.val.indexOf('↩') === 0; }
 function situacao(it){
@@ -585,7 +611,7 @@ function desenhaLista(){
     var cab = '<div class="qcab">' + STK.map(function(k){ return '<h4 class="qh ' + k + '"><span>' + STNK[k] + '</span><b>' + linhas.filter(function(x){ return kk(x.it) === k; }).length + '</b></h4>'; }).join('') + '</div>';
     $('lista').innerHTML = '<div class="qfx">' + cab + FX.map(function(f){ var lf = linhas.filter(function(x){ return f[0] === 'Of.' ? (x.it.tipo !== 'Proc.' && x.it.tipo !== 'Ordem') : x.it.tipo === f[0]; });
       return '<div class="faixa ' + f[3] + '"><div class="fxt" data-ic="' + f[2] + '"><b>' + f[1] + '</b><span>' + lf.length + '</span></div><div class="quadro">' + STK.map(function(k){ var lk = lf.filter(function(x){ return kk(x.it) === k; });
-      return '<section class="qcol c-' + k + '">' + lk.map(function(x){ var it = x.it; return '<div class="item k' + x.s.c + (it.fechada ? ' fech' : '') + '" data-id="' + esc(it.id) + '"><span class="sit ' + x.s.c + '">' + x.s.t + '</span>' + (it.evento ? '<span class="evc">evento ' + dm(it.evento) + '</span>' : '') + (mostraCx ? '<span class="cxt ' + (it.cx === 'SAD' ? 'sad' : 'mat') + '">' + esc(it.cx === 'DOP Matriz' ? 'Matriz' : it.cx) + '</span>' : '') + '<div style="font-weight:700;margin-top:4px">' + esc(it.num || '—') + '</div><div>' + esc(it.assunto || it.tarefa) + '</div>' + (it.resp ? '<small style="color:var(--tinta2)">' + esc(it.resp) + '</small>' : '') + (x.tags ? '<div style="margin-top:4px">' + x.tags + '</div>' : '') + convCard(it) + '</div>'; }).join('') + '</section>'; }).join('') + '</div></div>'; }).join('') + '</div>';
+      return '<section class="qcol c-' + k + '">' + lk.map(function(x){ var it = x.it; return '<div class="item k' + x.s.c + (it.fechada ? ' fech' : '') + '" data-id="' + esc(it.id) + '"><span class="sit ' + x.s.c + '">' + x.s.t + '</span>' + (it.evento ? '<span class="evc">evento ' + dm(it.evento) + '</span>' : '') + (mostraCx ? '<span class="cxt ' + (it.cx === 'SAD' ? 'sad' : 'mat') + '">' + esc(it.cx === 'DOP Matriz' ? 'Matriz' : it.cx) + '</span>' : '') + '<div style="font-weight:700;margin-top:4px">' + esc(it.num || '—') + '</div><div>' + esc(it.assunto || it.tarefa) + '</div>' + (it.resp ? '<small style="color:var(--tinta2)">' + esc(it.resp) + '</small>' : '') + subCont(it) + (x.tags ? '<div style="margin-top:4px">' + x.tags + '</div>' : '') + convCard(it) + '</div>'; }).join('') + '</section>'; }).join('') + '</div></div>'; }).join('') + '</div>';
     return;
   }
   $('lista').innerHTML = tab + cards;
@@ -677,6 +703,7 @@ function desenhaFicha(){
       '<div class="dois"><label>Responsável' + respSel('sResp', '', false) + '</label><label>Prazo<input id="sPrazo" type="date" value="' + esc(prazoEf(it)) + '"></label></div>' +
       '<button class="btn b-desp" type="button" id="sBt">Criar subtarefa</button></details>';
     if (it.origem) { var mae = acha(it.origem); h += '<div class="grupo">Veio de</div><div class="filho" style="cursor:pointer" data-abre="' + esc(it.origem) + '">' + (mae ? esc(mae.cx) + ' · ' + esc(mae.num) : 'demanda já fechada') + '</div>'; }
+    h += '<div id="subBox">' + subHtml(it) + '</div>';
     h += '<div class="grupo">Conversa</div>' + conversaHtml(it);
     if (!it.fechada) h += '<div class="enviar"><textarea id="fMsg" rows="2" placeholder="Escreva aqui. Quem abrir a demanda vê."></textarea><button class="btn salvar" type="button" id="fEnviar">Enviar</button></div>';
     if (chefe) {
@@ -702,7 +729,7 @@ function desenhaFicha(){
   confereDup();
 }
 function fechaFicha(semDesenhar){
-  st.sel = null; st.novo = false; st.sujo = false; st.subMais = null;
+  subAberto = ''; st.sel = null; st.novo = false; st.sujo = false; st.subMais = null;
   $('ficha').hidden = true; $('ficha').innerHTML = ''; $('corpo').classList.add('sem-ficha'); document.body.classList.remove('ficha-aberta');
   if (!semDesenhar) desenhaLista();
 }
@@ -743,6 +770,7 @@ function salvarFicha(ev){
   c.resp = lerResp('resp');
   if (!c.num && !c.assunto) { toast('Preencha o número ou o assunto.', true); return; }
   if (!st.novo && $('evBox') && !$('evBox').hidden && !c.evid) { toast('Para marcar FEITO, escreva a evidência.', true); fm.elements.evid.focus(); return; }
+  if (!st.novo && c.evid && !(acha(st.sel).evid || '').trim() && subPend(acha(st.sel))) { toast('Falta marcar ' + subPend(acha(st.sel)) + ' subtarefa(s) antes do FEITO.', true); return; }
   if (st.novo) {
     enviar({ acao: 'salvar', cx: fm.elements.cx.value, campos: c }, 'Demanda criada. Está em A FAZER.', function(r){ st.novo = false; st.sel = null; fechaFicha(true); desenhar(); });
   } else {
@@ -840,6 +868,7 @@ document.addEventListener('click', function(e){
   if (t.id === 'btQuadro') { st.quadro = !st.quadro; guardaEstado(); desenhaLista(); return; }
   if (t.hasAttribute('data-st')) { var kS = t.getAttribute('data-st'), itS = acha(st.sel); if (!itS) return;
     if (kS === 'vl') { validar('ok', st.sel, ($('fObs') && $('fObs').value || '').trim()); return; }
+    if (kS === 'ft' && stt(itS) !== 'ft' && subPend(itS)) { toast('Falta marcar ' + subPend(itS) + ' subtarefa(s) antes do FEITO.', true); return; }
     var taS = document.querySelector('#fForm [name=evid]'), curS = stt(itS);
     if (kS !== curS && kS !== 'ag' && kS !== 'ft' && (filhosAbertos(itS).length || aguardaResp(itS))) { toast('Está aguardando outra seção ou a resposta do chefe. Muda sozinho quando voltar.', true); return; }
     [].forEach.call(document.querySelectorAll('#ficha .seg button'), function(b){ b.classList.toggle('on', b === t); });
@@ -868,6 +897,12 @@ document.addEventListener('click', function(e){ if (e.target.id === 'limpaF') { 
 $('tp').addEventListener('change', function(){ st.tp = this.value; guardaEstado(); desenhaLista(); });
 $('ord').addEventListener('change', function(){ st.ord = this.value; guardaEstado(); desenhaLista(); });
 $('verCh').addEventListener('change', function(){ st.fch = this.value; desenhaChefe(); });
+document.addEventListener('click', function(e){ var t = e.target;
+  if (t.id === 'subAbre') { subAberto = st.sel; subRedesenha(true); return; }
+  if (t.id === 'subOk') { subAdd(); return; }
+  if (t.hasAttribute && t.hasAttribute('data-subx')) { var it = acha(st.sel), k = t.getAttribute('data-subx'); if (!it) return; it.subs = subsDe(it).filter(function(x){ return x.k !== k; }); subRedesenha(false); desenhaLista(); subEnviar({ acao: 'subs', id: it.id, op: 'tirar', k: k }); } });
+document.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.target.id === 'subTxt' || e.target.id === 'subQuem')) { e.preventDefault(); subAdd(); } });
+document.addEventListener('change', function(e){ var t = e.target; if (t.hasAttribute && t.hasAttribute('data-subk')) { var it = acha(st.sel), k = t.getAttribute('data-subk'); if (!it) return; subsDe(it).forEach(function(x){ if (x.k === k) x.ok = t.checked; }); subRedesenha(false); desenhaLista(); subEnviar({ acao: 'subs', id: it.id, op: 'marcar', k: k, ok: t.checked }); } });
 document.addEventListener('submit', function(e){ if (e.target.id === 'fForm') salvarFicha(e); });
 document.addEventListener('input', function(e){ if (e.target.closest('#fForm')) st.sujo = true; if (e.target.name === 'num') confereDup(); });
 document.addEventListener('change', function(e){ if (e.target.hasAttribute('data-resp-sel')) { var n = $(e.target.id + 'Novo'); n.hidden = e.target.value !== '__outro'; if (!n.hidden) n.focus(); } if (e.target.closest('#fForm')) st.sujo = true; });
