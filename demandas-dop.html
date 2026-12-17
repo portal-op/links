@@ -278,7 +278,7 @@ html{overflow-x:hidden!important}
 #ficha[data-stt=ft] .bts{display:block;margin-top:10px}
 #ficha[data-stt=ft] .bts .b-ok{width:100%;padding:12px;font-size:15px}
 .qcol .item{position:relative}
-.cvc{margin-top:6px;padding:5px 8px;background:#F3F5F8;border-radius:8px;font-size:12px;line-height:1.35;color:var(--tinta2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cvc b{color:var(--tinta);font-weight:700}.cvn{font-weight:700}
+.cvc{margin-top:6px;padding:6px 9px;background:#FBEFDF;border-left:3px solid #1C3553;border-radius:4px 8px 8px 4px;font-size:12.5px;line-height:1.35;color:var(--tinta)}.cvt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cvc b{color:#1C3553;font-weight:700}.cvn{font-weight:700}
 .cxt{position:absolute;right:8px;top:9px;font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:6px;padding:1px 7px;text-transform:uppercase}
 .cxt.mat{background:#E4EAF2;color:#1C3553}
 .cxt.sad{background:#1C3553;color:#fff}
@@ -468,7 +468,7 @@ function ehSub(it){ var m = it.origem && acha(it.origem); return !!(m && m.cx ==
 function stPill(it){ var k = stt(it); return '<span class="stp ' + k + '">' + STN[k] + '</span>'; }
 function motivoAg(it){ var m = String(it.status || '').match(/^AGUARD[^:]*:\s*(.+)$/i); return m ? m[1] : ''; }
 function tagAg(it){ return stt(it) === 'ag' && motivoAg(it) ? '<span class="tag" style="white-space:normal">⏸ Aguardando: ' + esc(motivoAg(it)) + '</span>' : ''; }
-function convCard(it){ var l = (D.conversas[it.id] || []).filter(function(m){ return m.email; }); if (!l.length) return ''; var u = l[l.length - 1]; return '<div class="cvc">💬 <b>' + esc(u.nome) + ':</b> ' + esc(u.txt) + (l.length > 1 ? ' <span class="cvn">+' + (l.length - 1) + '</span>' : '') + '</div>'; }
+function convCard(it){ var l = (D.conversas[it.id] || []).filter(function(m){ return m.email; }); if (!l.length) return ''; var u = l[l.length - 1]; return '<div class="cvc"><div class="cvt">💬 <b>' + esc(u.nome) + ':</b> ' + (l.length > 1 ? '<span class="cvn">+' + (l.length - 1) + '</span> ' : '') + esc(u.txt) + '</div></div>'; }
 function mudaStatus(id, k, motivo){
   var v = { af: '', fz: 'FAZENDO', ag: 'AGUARDANDO PROVIDÊNCIA' }[k]; if (k === 'ag' && motivo) v += ': ' + motivo;
   enviar({ acao: 'status', id: id, status: v, motivo: motivo || '' }, 'Status: ' + STN[k] + '.', null, function(){ var itV = acha(id); if (itV.evid) { msgLocal(id, 'Voltou de FEITO para ' + STN[k] + '. Evidência que estava: ' + itV.evid); itV.evid = ''; } acha(id).status = v; if (k !== 'af' && !acha(id).resp) acha(id).resp = D.eu.nome; D.conversas[id] = (D.conversas[id] || []).concat([{ ts: Date.now(), quando: 'agora', nome: 'Sistema', email: '', txt: 'Status: ' + (v || STN[k]) + ' · ' + D.eu.nome }]); VISTO[id] = Date.now() + 5000; });
