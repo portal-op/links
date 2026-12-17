@@ -296,6 +296,7 @@ html{overflow-x:hidden!important}
 .msgE{width:92%}.msgE textarea{width:100%;font:inherit;font-size:14px}
 .subL span[data-sube]{cursor:pointer}.subEd{display:grid;grid-template-columns:1.3fr 1fr auto auto;gap:6px;flex:1;min-width:0}.subEd input{min-width:0;width:100%}.subEd button{padding:6px 10px}
 @media (max-width:560px){.subEd{grid-template-columns:1fr 1fr}.subEd input:first-child,.subEd button{grid-column:1/-1}}
+.subn b{color:#1C3553;font-weight:700}.subn span{color:#2B6CA3}
 .subn{font-size:12px;color:var(--tinta2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 @media (max-width:900px){
@@ -475,7 +476,7 @@ function mudaStatus(id, k, motivo){
 function subsDe(it){ return (it && it.subs) || []; }
 function subPend(it){ return subsDe(it).filter(function(x){ return !x.ok; }).length; }
 function subCont(it){ var l = subsDe(it); if (!l.length) return ''; var px = subAbertas(it)[0];
-  return '<div class="subn">☑ ' + (l.length - subPend(it)) + '/' + l.length + (px ? ' · ' + esc(px.t) + (px.q ? ' (' + esc(px.q) + ')' : '') + (px.p ? ' · até ' + dm(px.p) : '') : ' · todas feitas') + '</div>'; }
+  return '<div class="subn">☑ ' + (l.length - subPend(it)) + '/' + l.length + (px ? ' · ' + (px.q ? '<b>' + esc(px.q) + '</b> · ' : '') + (px.p ? 'até ' + dm(px.p) + ' · ' : '') + '<span>' + esc(px.t) + '</span>' : ' · todas feitas') + '</div>'; }
 var subAberto = '', subEd = '';
 function subHtml(it){ var l = subsDe(it), tr = it.fechada;
   if (!l.length && subAberto !== it.id) return tr ? '' : '<button type="button" class="lnkCan" id="subAbre" style="margin:0 0 8px">＋ Dividir em tarefas</button>';
