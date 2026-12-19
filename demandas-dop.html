@@ -407,6 +407,8 @@ label.ord{display:flex;flex-direction:row;align-items:center;gap:6px;margin:0 10
 .canBox{margin:4px 0 0;display:grid;gap:6px;width:100%}.canBox label{font-size:13px;font-weight:600;color:var(--tinta)}.canBox label small{font-weight:400;color:var(--tinta2)}.canBox textarea{width:100%;box-sizing:border-box}.canBts{display:flex;gap:8px;flex-wrap:wrap}
 .pe2{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;border-top:0;margin-top:8px;padding-top:0}
 .card .pe2>.r1{border:1px solid #DCE2EA;border-radius:6px;padding:5px 8px;margin:0}
+.card .pe2>.r1[data-ex="t"],.card .pe2>[data-ex="t"]+.rec{background:#F3F7FC;border-color:#CFDCEC}.card .pe2>.r1[data-ex="c"],.card .pe2>[data-ex="c"]+.rec{background:#FBF8F0;border-color:#E6DDC6}
+.card .pe2>.r1.ex+.rec{border-width:1px;border-style:solid;border-radius:6px;padding:5px 8px;margin-left:0}
 .r1{font-size:12px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .r1 b{font-weight:600;color:#1C3553}
 .r1.ex{cursor:pointer;border-radius:4px;margin:0 -4px;padding:1px 4px}
