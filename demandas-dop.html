@@ -379,6 +379,12 @@ label.ord{display:flex;flex-direction:row;align-items:center;gap:6px;margin:0 10
 .pz.rs{background:#FEE4E2;color:#B42318}.pz.la{background:#FEF0C7;color:#B54708}.pz.am{background:#F2F4F7;color:#667085}.pz.vd{background:#DCFAE6;color:#067647}
 .card .tp .evt{font-size:11.5px;color:var(--tx2);white-space:nowrap}
 .card .tp em{margin-left:auto;white-space:nowrap;font-style:normal;font-weight:600;color:var(--tx3);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+.card .tp em.tk{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:2px 7px 2px 6px;font-weight:700}
+.card .tp em.tk svg{width:13px;height:13px;flex:none}
+.card .tp em.tk small{font-size:inherit;font-weight:600;opacity:.72}
+.card .tp em.tk.tO{background:#E6EDF6;color:#1C3553}
+.card .tp em.tk.tP{background:#EEE9FA;color:#5B3FA6}
+.card .tp em.tk.tD{background:#DDF1F1;color:#0B6B6E}
 .card>b{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .card .ds{font-size:12.5px;line-height:1.45;color:var(--tx2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .card .linha{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:6px}
@@ -621,8 +627,13 @@ function prazoEf(it){
   return '';
 }
 function subAbertas(it){ return subsDe(it).filter(function(x){ return !x.ok; }).sort(function(a, b){ return (a.p || '9999') < (b.p || '9999') ? -1 : (a.p || '9999') > (b.p || '9999') ? 1 : 0; }); }
-function prazoCard(it){ var p = prazoEf(it), sa = it.fechada ? [] : subAbertas(it); if (sa.length && sa[0].p && (!p || sa[0].p < p)) p = sa[0].p; return p; }
-function dias(it){ var p = prazoCard(it); if (!p) return null; return Math.round((Date.parse(p + 'T00:00:00Z') - Date.parse(D.hoje + 'T00:00:00Z')) / 86400000); }
+function prazoUlt(it){ var u = ''; subsDe(it).forEach(function(x){ if (x.p && x.p > u) u = x.p; }); return u; }
+function prazoFim(it){ return prazoUlt(it) || prazoEf(it); }
+function prazoProx(it){ var sa = it.fechada ? [] : subAbertas(it); return sa.length && sa[0].p ? sa[0].p : ''; }
+function prazoCard(it){ return prazoProx(it) || prazoFim(it); }
+function diasDe(p){ return Math.round((Date.parse(p + 'T00:00:00Z') - Date.parse(D.hoje + 'T00:00:00Z')) / 86400000); }
+function evPassou(it){ return !it.fechada && it.evento && it.evento < D.hoje ? -diasDe(it.evento) : 0; }
+function dias(it){ var p = prazoCard(it), n = p ? diasDe(p) : null, e = evPassou(it); if (e && (n === null || -e < n)) n = -e; return n; }
 function aberto(it){ return !it.fechada; }
 function fechadaHoje(it){ return it.fechada && !it.noHist; }
 function aguardaChefe(it){ return !it.fechada && it.evid !== '' && it.val === '' && !filhosAbertos(it).length; }
@@ -713,6 +724,7 @@ function situacao(it){
   if (fa.length) return { c: 's-az', t: (function(){ var sub = fa.filter(function(f){ return f.cx === it.cx; }).length, cxs = []; fa.forEach(function(f){ if (f.cx !== it.cx && cxs.indexOf(f.cx) < 0) cxs.push(f.cx); }); var p = []; if (sub) p.push(sub + (sub > 1 ? ' subtarefas' : ' subtarefa')); if (cxs.length) p.push(cxs.join(', ')); return '📤 Aguardando ' + p.join(' e '); })() };
   if (devolvida(it)) return { c: 's-l', t: '↩️ Devolvida' };
   var n = dias(it);
+  if (evPassou(it)) return { c: 's-v', t: '🔴 Evento passou há ' + evPassou(it) + ' d' };
   if (n === null) return { c: 's-c', t: '⚪ Sem prazo' };
   if (n < 0) return { c: 's-v', t: '🔴 Vencida ' + (-n) + ' d' };
   if (n === 0) return { c: 's-l', t: '🟠 Vence hoje' };
@@ -755,7 +767,7 @@ function itensDaTela(){
     if (st.tp && tipoG(it) !== st.tp) return false;
     if (st.stf && !st.quadro && stt(it) !== st.stf) return false;
     if (st.f === 'pessoa') return ehDe(it, st.quem);
-    if (st.f === 'minhas' || st.f === 'vencidas' || st.f === 'ate3') return passaAba(it, st.f);
+    if (st.f === 'minhas' || st.f === 'vencidas' || st.f === 'ate3' || st.f === 'pri') return passaAba(it, st.f);
     if (st.f === 'falta') return sou(it) && !it.evid;
     if (st.f === 'naoabertas') return naoAberta(it);
     if (st.f === 'novas') return temNovidade(it);
@@ -793,8 +805,10 @@ function desenhar(){
   if (st.tela === 'chefe') desenhaChefe();
   if (st.sel || st.novo) { if (!st.sujo && !(svEstado() || {}).algo) desenhaFicha(); } else fechaFicha(true);
 }
-var TPG = [['', 'Todos'], ['Of.', 'Ofícios'], ['Proc.', 'Processos'], ['Ordem', 'Ordens']], TPNOME = { 'Of.': 'Ofício', 'Proc.': 'Processo', 'Ordem': 'Ordem direta' };
-var ABAS = [['aberto', 'Por status'], ['minhas', 'Minhas tarefas'], ['vencidas', 'Vencidas'], ['ate3', 'Até 3 dias']];
+function SVI(p){ return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+var TIC = { 'Of.': SVI('<rect x="1.8" y="3.3" width="12.4" height="9.4" rx="1.6"/><path d="M2.3 4.6 8 9l5.7-4.4"/>'), 'Proc.': SVI('<path d="M1.8 4.6c0-.8.6-1.4 1.4-1.4h3l1.5 1.7h5.1c.8 0 1.4.6 1.4 1.4v5.1c0 .8-.6 1.4-1.4 1.4H3.2c-.8 0-1.4-.6-1.4-1.4z"/>'), 'Ordem': SVI('<path d="M9 1.6 3.4 9.1h4L6.6 14.4l6-7.7h-4z"/>') };
+var TPG = [['', 'Todos'], ['Of.', 'Ofícios'], ['Proc.', 'Processos'], ['Ordem', 'Ordens']], TPNOME = { 'Of.': 'Ofício', 'Proc.': 'Processo', 'Ordem': 'Ordem' };
+var ABAS = [['aberto', 'Por status'], ['minhas', 'Minhas tarefas'], ['vencidas', 'Vencidas'], ['ate3', 'Até 3 dias'], ['pri', '★ Prioridade']];
 var CORCOL = { af: ['#E4EEF9', '#C9DBF0'], fz: ['#FCEFCB', '#F0DDA0'], ft: ['#DFF0D8', '#C2E0B6'] }, NOMECOL = { af: 'A fazer', fz: 'Fazendo', ft: 'Feito' };
 var SUG = null, XP = {}, ULT = '', EVP = '', MVP = '', MVK = '', CHEG = '', chegT = 0;
 function chega(id){ CHEG = id; clearTimeout(chegT); chegT = setTimeout(function(){ CHEG = ''; var n = document.querySelector('.card.chegou'); if (n) n.classList.remove('chegou'); }, 2600); }
@@ -803,6 +817,7 @@ function colDe(it){ var k = stt(it); return k === 'ag' ? 'fz' : k; }
 function minha(it){ var eu = D.eu.nome.toLowerCase(); return sou(it) || subAbertas(it).some(function(x){ return String(x.q || '').trim().toLowerCase() === eu; }); }
 function passaAba(it, f){
   if (f === 'minhas') return minha(it);
+  if (f === 'pri') return temPri(it);
   var n = dias(it), feita = stt(it) === 'ft';
   if (f === 'vencidas') return !feita && n !== null && n < 0 && !filhosAbertos(it).length;
   if (f === 'ate3') return !feita && n !== null && n >= 0 && n <= 3;
@@ -815,6 +830,7 @@ function pzCard(it, k){
   if (filhosAbertos(it).length) return ['am', situacao(it).t.replace(/^[^A-Za-zÀ-ÿ]+/, '')];
   if (devolvida(it)) return ['la', 'Devolvida'];
   var n = dias(it);
+  if (evPassou(it)) return ['rs', 'Evento passou há ' + evPassou(it) + ' d'];
   if (n === null) return ['am', 'Sem prazo'];
   if (n < 0) return ['rs', 'Venceu há ' + (-n) + ' d'];
   if (n === 0) return ['la', 'Vence hoje'];
@@ -833,7 +849,7 @@ function cartao(it){
   if (u) pe += '<span class="r1 ex" data-ex="c"><i>' + (xc ? '▾' : '▸') + '</i>💬 ' + cv.length + (xc ? ' · Conversa' : ' · <b>' + esc(u.nome) + ':</b> ' + esc(u.txt)) + '</span>' +
     (xc ? '<span class="rec">' + cv.map(function(x){ return '<span class="r2"><b>' + esc(x.nome) + '</b> <small>' + esc(x.quando) + '</small><br>' + esc(x.txt) + '</span>'; }).join('') + '</span>' : '');
   return '<div class="card' + (it.fechada ? ' fech' : '') + (EVP === it.id || MVP === it.id ? ' pede' : '') + (CHEG === it.id ? ' chegou' : '') + '" data-id="' + esc(it.id) + '" tabindex="0" role="button">' +
-    '<span class="tp"><span class="pz ' + p[0] + '">' + esc(p[1]) + '</span>' + (it.evento ? '<span class="evt">evento ' + dm(it.evento) + '</span>' : '') + '<em>' + esc(TPNOME[tipoG(it)]) + ' · ' + esc(it.cx === 'DOP Matriz' ? 'Matriz' : it.cx) + '</em></span>' +
+    '<span class="tp"><span class="pz ' + p[0] + '">' + esc(p[1]) + '</span>' + (it.evento ? '<span class="evt">evento ' + dm(it.evento) + '</span>' : '') + '<em class="tk t' + (tipoG(it) === 'Of.' ? 'O' : tipoG(it) === 'Proc.' ? 'P' : 'D') + '">' + (TIC[tipoG(it)] || '') + esc(TPNOME[tipoG(it)]) + '<small>· ' + esc(it.cx === 'DOP Matriz' ? 'Matriz' : it.cx) + '</small></em></span>' +
     '<b>' + esc(it.num || '—') + '</b><span class="ds">' + esc(it.assunto || it.tarefa || '') + '</span>' +
     '<span class="linha">' + (it.resp ? '<span class="av">' + esc(iniciais(nomes(it.resp)[0] || it.resp)) + '</span><span class="nm">' + esc(it.resp) + '</span>' : '<span class="nm" style="color:var(--tx3)">Sem responsável</span>') + (temPri(it) && !it.fechada ? '<span class="prt">★ Prioridade</span>' : '') + '</span>' +
     (pe ? '<span class="pe2">' + pe + '</span>' : '') +
@@ -872,7 +888,8 @@ function desenhaLista(){
   $('euAv').textContent = iniciais(D.eu.nome);
   $('mig').textContent = hist ? 'Demandas fechadas' : 'Demandas em aberto';
   $('tit').textContent = (st.f === 'pessoa' ? st.quem + ' · ' : '') + (st.tp ? TPG.filter(function(g){ return g[0] === st.tp; })[0][1] + ' · ' : '') + (st.cx || 'Todas as caixas');
-  $('abas').innerHTML = ABAS.map(function(a){ var n = noFiltro.filter(function(it){ return passaAba(it, a[0]); }).length; return '<button type="button" class="aba' + (a[0] === 'vencidas' ? ' al' : a[0] === 'ate3' ? ' at' : '') + '" data-f="' + a[0] + '" aria-pressed="' + (st.f === a[0] ? 'true' : 'false') + '">' + a[1] + '<span>' + n + '</span></button>'; }).join('');
+  if (st.f === 'pri' && !(D.v >= 8)) st.f = 'aberto';
+  $('abas').innerHTML = ABAS.filter(function(a){ return a[0] !== 'pri' || D.v >= 8; }).map(function(a){ var n = noFiltro.filter(function(it){ return passaAba(it, a[0]); }).length; return '<button type="button" class="aba' + (a[0] === 'vencidas' ? ' al' : a[0] === 'ate3' ? ' at' : '') + '" data-f="' + a[0] + '" aria-pressed="' + (st.f === a[0] ? 'true' : 'false') + '">' + a[1] + '<span>' + n + '</span></button>'; }).join('');
   $('ord').value = st.ord; $('ordBox').style.visibility = hist ? 'hidden' : '';
   var l = itensDaTela();
   var chv = [st.cx, st.tp, st.f, st.quem, st.ord].join('|'), suave = chv !== ULT ? ' suave' : ''; ULT = chv;
@@ -968,7 +985,7 @@ function desenhaFicha(){
   if (!st.novo) {
     h += '<h2 class="fT">' + esc(it.assunto || it.tarefa || 'Demanda sem assunto') + '</h2>' +
       '<div class="fM">' + (it.link ? numHtml(it) : '') + '<span class="sit ' + s.c + '">' + s.t + '</span>' + (it.evento ? '<span class="evF">📅 Evento em ' + dm(it.evento) + '</span>' : '') + tagPerg(it) + (ehSub(it) ? '<span class="tag">🧩 Subtarefa</span>' : '') + '</div>' +
-      '<dl class="fR">' + (it.tarefa ? '<dt>Tarefa</dt><dd>' + esc(it.tarefa) + '</dd>' : '') + '<dt>Responsável</dt><dd>' + esc(it.resp || 'sem responsável') + '</dd>' + (prazoEf(it) ? '<dt>Prazo</dt><dd>' + dm(prazoEf(it)) + (it.prazo ? '' : ' <span style="color:var(--tinta2);font-size:12.5px">(2 dias antes do evento)</span>') + '</dd>' : '') + (it.prov ? '<dt>Providência</dt><dd>' + esc(it.prov) + '</dd>' : '') + (D.v >= 8 && !it.fechada && souChefe(it.cx) ? '<dt>Prioridade</dt><dd><button type="button" id="prBt"></button></dd>' : temPri(it) ? '<dt>Prioridade</dt><dd>★ Prioridade</dd>' : '') + '</dl>';
+      '<dl class="fR">' + (it.tarefa ? '<dt>Tarefa</dt><dd>' + esc(it.tarefa) + '</dd>' : '') + '<dt>Responsável</dt><dd>' + esc(it.resp || 'sem responsável') + '</dd>' + (prazoFim(it) ? '<dt>Prazo</dt><dd>' + dm(prazoFim(it)) + ' <span style="color:var(--tinta2);font-size:12.5px">' + (prazoUlt(it) ? 'última tarefa' + (prazoProx(it) ? ' · próxima tarefa ' + dm(prazoProx(it)) : '') : (it.prazo ? '' : '(2 dias antes do evento)')) + '</span></dd>' : '') + (it.prov ? '<dt>Providência</dt><dd>' + esc(it.prov) + '</dd>' : '') + (D.v >= 8 && !it.fechada && souChefe(it.cx) ? '<dt>Prioridade</dt><dd><button type="button" id="prBt"></button></dd>' : temPri(it) ? '<dt>Prioridade</dt><dd>★ Prioridade</dd>' : '') + '</dl>';
   }
   if (!st.novo) { var ka = stt(it), chf = souChefe(it.cx); h += '<div class="grupo" style="border:0;padding-top:0">Status' + (it.fechada ? '' : '') + '</div><div class="seg">' + STO.map(function(k){ var trava = it.fechada || (k === 'vl' && !chf); return '<button type="button" class="' + k + (ka === k ? ' on' : '') + '" data-st="' + k + '"' + (trava ? ' disabled' : '') + '>' + (k === 'vl' && !chf ? '🔒 ' : '') + (k === 'ag' ? '⏸ AGUARDANDO' : STN[k]) + '</button>'; }).join('') + '</div><div id="agBox" hidden style="margin:-4px 0 10px"><label>Aguardando o quê?<input id="agTxt" maxlength="300" placeholder="Ex.: resposta do 3º GBM ao ofício"></label><button class="btn b-ok" type="button" id="agOk" style="margin-top:6px;width:100%">Salvar</button></div>' + (it.fechada ? '' : '<div class="svb" id="svBar"><b id="svMsg">&nbsp;</b><button class="btn salvar" type="button" id="stSalvar">Salvar</button><button class="fechar" type="button" id="svNo">Desfazer</button></div>'); }
   if (it.origem && !it.fechada) h += '<div class="ordem"><b>📤 Ordem do chefe</b>' + esc(it.tarefa) + '<small>Lance abaixo, em Evidência, o que foi feito. A resposta sobe sozinha para a ' + esc((acha(it.origem) || {}).cx || 'caixa de origem') + '.</small></div>';
@@ -1246,7 +1263,7 @@ setInterval(function(){
 }, 60000);
 var _df = desenhaFicha; desenhaFicha = function(){ _df.apply(this, arguments); var it = st.sel && acha(st.sel); $('ficha').setAttribute('data-stt', it ? stt(it) : ''); };
 function desenhaHist(linhas, suave){
-  var TP = { 'Of.': 'Ofício', 'Proc.': 'Processo', 'Ordem': 'Ordem direta' };
+  var TP = { 'Of.': 'Ofício', 'Proc.': 'Processo', 'Ordem': 'Ordem' };
   var l = linhas.slice().sort(function(a, b){ return String(b.it.fechado).localeCompare(String(a.it.fechado)); });
   $('lista').innerHTML = '<div class="hist' + (suave || '') + '"><div class="histTopo"><b>Histórico</b><span id="histN">' + l.length + ' fechadas</span><input id="histQ" type="search" placeholder="Buscar por número, assunto ou responsável" aria-label="Buscar no histórico"></div>' +
     (l.length ? '<div class="tabela"><table><thead><tr><th style="width:110px">Fechada em</th><th style="width:120px">Tipo</th><th>Demanda</th><th style="width:150px">Responsável</th><th style="width:130px">Resultado</th></tr></thead><tbody>' +
