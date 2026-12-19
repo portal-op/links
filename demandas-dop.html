@@ -403,7 +403,8 @@ label.ord{display:flex;flex-direction:row;align-items:center;gap:6px;margin:0 10
 .card .linha{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:6px}
 .card .linha .nm{font-size:12.5px;font-weight:500;min-width:0;overflow-wrap:anywhere}
 .av{width:26px;height:26px;border-radius:50%;background:#EAF0F7;color:#1C3553;display:inline-grid;place-items:center;font-size:10.5px;font-weight:700;flex:none}
-.pe2{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;border-top:1px solid var(--borda);margin-top:6px;padding-top:8px}
+.pe2{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;border-top:0;margin-top:8px;padding-top:0}
+.card .pe2>.r1{border:1px solid #DCE2EA;border-radius:6px;padding:5px 8px;margin:0}
 .r1{font-size:12px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .r1 b{font-weight:600;color:#1C3553}
 .r1.ex{cursor:pointer;border-radius:4px;margin:0 -4px;padding:1px 4px}
@@ -642,7 +643,8 @@ function prazoEf(it){
 }
 function subAbertas(it){ return subsDe(it).filter(function(x){ return !x.ok; }).sort(function(a, b){ return (a.p || '9999') < (b.p || '9999') ? -1 : (a.p || '9999') > (b.p || '9999') ? 1 : 0; }); }
 function prazoUlt(it){ var u = ''; subsDe(it).forEach(function(x){ if (x.p && x.p > u) u = x.p; }); return u; }
-function prazoFim(it){ return prazoUlt(it) || prazoEf(it); }
+function todasFeitas(it){ var sb = subsDe(it); return sb.length > 0 && !sb.some(function(x){ return !x.ok; }); }
+function prazoFim(it){ return (todasFeitas(it) ? '' : prazoUlt(it)) || prazoEf(it); }
 function prazoProx(it){ var sa = it.fechada ? [] : subAbertas(it); return sa.length && sa[0].p ? sa[0].p : ''; }
 function prazoCard(it){ return prazoProx(it) || prazoFim(it); }
 function diasDe(p){ return Math.round((Date.parse(p + 'T00:00:00Z') - Date.parse(D.hoje + 'T00:00:00Z')) / 86400000); }
@@ -708,8 +710,8 @@ function rascGrava(it){ var ops = tkMudou(it) ? tkOps(it) : [], pm = PRP !== nul
 function ultMov(it){ var t = 0; [it.alt, it.criado].forEach(function(x){ var m = String(x || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m) t = Math.max(t, Date.UTC(+m[3], m[2] - 1, +m[1])); }); msgs(it.id).forEach(function(m){ if (m.ts) t = Math.max(t, m.ts); }); return t; }
 function parada(it){ if (it.fechada || stt(it) !== 'af' || aguardaResp(it) || devolvida(it)) return 0; var t = ultMov(it); if (!t) return 0; var n = Math.floor((Date.parse(D.hoje + 'T00:00:00Z') - t) / 864e5); return n > 5 ? n : 0; }
 function subHtml(it){ var l = tkL(it), tr = it.fechada, orig = {}; subsDe(it).forEach(function(x){ orig[x.k] = tkJ(x); }); var feitas = l.filter(function(x){ return x.ok; }).length;
-  if (!l.length && subAberto !== it.id) return tr ? '' : '<button type="button" class="lnkCan" id="subAbre" style="margin:0 0 8px">＋ Dividir em ' + (tipoG(it) === 'Tar.' ? 'subtarefas' : 'tarefas') + '</button>';
-  return '<div class="grupo">' + (tipoG(it) === 'Tar.' ? 'Subtarefas' : 'Tarefas') + (l.length ? ' · ' + feitas + ' de ' + l.length + ' feitas' : '') + '</div><ul class="subL">' + l.map(function(x, i){ return { x: x, i: i }; }).sort(function(a, b){ var pa = a.x.p || '9999', pb = b.x.p || '9999'; return pa < pb ? -1 : pa > pb ? 1 : a.i - b.i; }).map(function(o){ var x = o.x; if (subEd === x.k && !tr) return '<li><div class="subEd"><textarea id="sEdT" rows="2" maxlength="200">' + esc(x.t) + '</textarea><input id="sEdQ" maxlength="80" list="dlSubQuem" placeholder="Quem" value="' + esc(x.q || '') + '"><input id="sEdP" type="date" title="Prazo (obrigatório)" value="' + esc(x.p || '') + '"><button type="button" class="btn salvar" data-subsalva="' + esc(x.k) + '">OK</button></div></li>';
+  if (!l.length && tr) return '';
+  return '<div class="grupo">' + (l.length ? (tipoG(it) === 'Tar.' ? 'Subtarefas' : 'Tarefas') + ' · ' + feitas + ' de ' + l.length + ' feitas' : 'Dividir em ' + (tipoG(it) === 'Tar.' ? 'subtarefas' : 'tarefas') + ' (opcional)') + '</div><ul class="subL">' + l.map(function(x, i){ return { x: x, i: i }; }).sort(function(a, b){ var pa = a.x.p || '9999', pb = b.x.p || '9999'; return pa < pb ? -1 : pa > pb ? 1 : a.i - b.i; }).map(function(o){ var x = o.x; if (subEd === x.k && !tr) return '<li><div class="subEd"><textarea id="sEdT" rows="2" maxlength="200">' + esc(x.t) + '</textarea><input id="sEdQ" maxlength="80" list="dlSubQuem" placeholder="Quem" value="' + esc(x.q || '') + '"><input id="sEdP" type="date" title="Prazo (obrigatório)" value="' + esc(x.p || '') + '"><button type="button" class="btn salvar" data-subsalva="' + esc(x.k) + '">OK</button></div></li>';
     return '<li class="' + (x.ok ? 'ok' : '') + (orig[x.k] === tkJ(x) ? '' : ' pdt') + '"><input type="checkbox" data-subk="' + esc(x.k) + '"' + (x.ok ? ' checked' : '') + (tr ? ' disabled' : '') + ' aria-label="feita"><span' + (tr ? '' : ' data-sube="' + esc(x.k) + '" title="Toque para editar"') + '>' + esc(x.t) + '</span>' + (x.q || x.p ? '<small>' + esc(x.q || '') + (x.q && x.p ? ' · ' : '') + (x.p ? 'até ' + dm(x.p) : '') + '</small>' : '') + (tr ? '' : '<button type="button" class="subX" data-subx="' + esc(x.k) + '" title="Tirar">✕</button>') + '</li>'; }).join('') + '</ul>' +
     (tr ? '' : '<div class="subAdd"><textarea id="subTxt" rows="2" maxlength="200" placeholder="O que fazer"></textarea><input id="subQuem" maxlength="80" list="dlSubQuem" placeholder="Quem"><input id="subPrazo" type="date" min="' + esc(D.hoje) + '" title="Prazo (obrigatório)"><button type="button" class="btn salvar" id="subOk">＋ Incluir</button></div>' + dl('dlSubQuem', militares())); }
 function subRedesenha(foco){ var b = $('subBox'), it = acha(st.sel); if (!b || !it) return; var tx = $('subTxt') ? $('subTxt').value : '', qm = $('subQuem') ? $('subQuem').value : '', pz = $('subPrazo') ? $('subPrazo').value : ''; b.innerHTML = subHtml(it); if (foco !== 'limpa') { if ($('subTxt')) $('subTxt').value = tx; if ($('subQuem')) $('subQuem').value = qm; if ($('subPrazo')) $('subPrazo').value = pz; } if (foco && $('subTxt')) $('subTxt').focus(); svAtualiza(); }
@@ -739,6 +741,7 @@ function situacao(it){
   if (devolvida(it)) return { c: 's-l', t: '↩️ Devolvida' };
   var n = dias(it);
   if (evPassou(it)) return { c: 's-v', t: '🔴 Evento passou há ' + evPassou(it) + ' d' };
+  if (todasFeitas(it) && (n === null || n >= 0)) return { c: 's-c', t: '⚪ Tarefas feitas · falta lançar FEITO' };
   if (n === null) return { c: 's-c', t: '⚪ Sem prazo' };
   if (n < 0) return { c: 's-v', t: '🔴 Vencida ' + (-n) + ' d' };
   if (n === 0) return { c: 's-l', t: '🟠 Vence hoje' };
@@ -845,6 +848,7 @@ function pzCard(it, k){
   if (devolvida(it)) return ['la', 'Devolvida'];
   var n = dias(it);
   if (evPassou(it)) return ['rs', 'Evento passou há ' + evPassou(it) + ' d'];
+  if (todasFeitas(it) && (n === null || n >= 0)) return ['am', 'Tarefas feitas · falta lançar FEITO'];
   if (n === null) return ['am', 'Sem prazo'];
   if (n < 0) return ['rs', 'Venceu há ' + (-n) + ' d'];
   if (n === 0) return ['la', 'Vence hoje'];
@@ -1004,7 +1008,7 @@ function desenhaFicha(){
   if (!st.novo) {
     h += '<h2 class="fT">' + esc(it.assunto || it.tarefa || 'Demanda sem assunto') + '</h2>' +
       '<div class="fM">' + (it.link ? numHtml(it) : '') + '<span class="sit ' + s.c + '">' + s.t + '</span>' + (it.evento ? '<span class="evF">📅 Evento em ' + dm(it.evento) + '</span>' : '') + tagPerg(it) + (ehSub(it) ? '<span class="tag">🧩 Subtarefa</span>' : '') + '</div>' +
-      '<dl class="fR">' + (it.tarefa ? '<dt>Tarefa</dt><dd>' + esc(it.tarefa) + '</dd>' : '') + '<dt>Responsável</dt><dd>' + esc(it.resp || 'sem responsável') + '</dd>' + (prazoFim(it) ? '<dt>Prazo</dt><dd>' + dm(prazoFim(it)) + ' <span style="color:var(--tinta2);font-size:12.5px">' + (prazoUlt(it) ? 'última tarefa' + (prazoProx(it) ? ' · próxima tarefa ' + dm(prazoProx(it)) : '') : (it.prazo ? '' : '(2 dias antes do evento)')) + '</span></dd>' : '') + (it.prov ? '<dt>Providência</dt><dd>' + esc(it.prov) + '</dd>' : '') + (D.v >= 8 && !it.fechada && souChefe(it.cx) ? '<dt>Prioridade</dt><dd><button type="button" id="prBt"></button></dd>' : temPri(it) ? '<dt>Prioridade</dt><dd>★ Prioridade</dd>' : '') + '</dl>';
+      '<dl class="fR">' + (it.tarefa ? '<dt>Tarefa</dt><dd>' + esc(it.tarefa) + '</dd>' : '') + '<dt>Responsável</dt><dd>' + esc(it.resp || 'sem responsável') + '</dd>' + (prazoFim(it) ? '<dt>Prazo</dt><dd>' + dm(prazoFim(it)) + ' <span style="color:var(--tinta2);font-size:12.5px">' + (prazoUlt(it) && !todasFeitas(it) ? 'última tarefa' + (prazoProx(it) ? ' · próxima tarefa ' + dm(prazoProx(it)) : '') : (it.prazo ? '' : '(2 dias antes do evento)')) + '</span></dd>' : '') + (it.prov ? '<dt>Providência</dt><dd>' + esc(it.prov) + '</dd>' : '') + (D.v >= 8 && !it.fechada && souChefe(it.cx) ? '<dt>Prioridade</dt><dd><button type="button" id="prBt"></button></dd>' : temPri(it) ? '<dt>Prioridade</dt><dd>★ Prioridade</dd>' : '') + '</dl>';
   }
   if (!st.novo) { var ka = stt(it), chf = souChefe(it.cx); h += '<div class="grupo" style="border:0;padding-top:0">Status' + (it.fechada ? '' : '') + '</div><div class="seg">' + STO.map(function(k){ var trava = it.fechada || (k === 'vl' && !chf); return '<button type="button" class="' + k + (ka === k ? ' on' : '') + '" data-st="' + k + '"' + (trava ? ' disabled' : '') + '>' + (k === 'vl' && !chf ? '🔒 ' : '') + (k === 'ag' ? '⏸ AGUARDANDO' : STN[k]) + '</button>'; }).join('') + '</div><div id="agBox" hidden style="margin:-4px 0 10px"><label>Aguardando o quê?<input id="agTxt" maxlength="300" placeholder="Ex.: resposta do 3º GBM ao ofício"></label><button class="btn b-ok" type="button" id="agOk" style="margin-top:6px;width:100%">Salvar</button></div>' + (it.fechada ? '' : '<div class="svb" id="svBar"><b id="svMsg">&nbsp;</b><button class="btn salvar" type="button" id="stSalvar">Salvar</button><button class="fechar" type="button" id="svNo">Desfazer</button></div>'); }
   if (it.origem && !it.fechada) h += '<div class="ordem"><b>📤 Ordem do chefe</b>' + esc(it.tarefa) + '<small>Lance abaixo, em Evidência, o que foi feito. A resposta sobe sozinha para a ' + esc((acha(it.origem) || {}).cx || 'caixa de origem') + '.</small></div>';
@@ -1288,8 +1292,8 @@ document.addEventListener('click', function(e){ var t = e.target;
 document.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.target.id === 'subTxt' || e.target.id === 'subQuem')) { e.preventDefault(); subAdd(); } });
 document.addEventListener('change', function(e){ var t = e.target; if (t.hasAttribute && t.hasAttribute('data-subk')) { var it = acha(st.sel), k = t.getAttribute('data-subk'); if (!it) return; tkR(it).forEach(function(x){ if (x.k === k) x.ok = t.checked; }); subRedesenha(false); } });
 document.addEventListener('submit', function(e){ if (e.target.id === 'fForm') salvarFicha(e); });
-document.addEventListener('input', function(e){ if (e.target.closest('#fForm')) st.sujo = true; if (e.target.name === 'num') confereDup(); });
-document.addEventListener('change', function(e){ if (e.target.hasAttribute('data-resp-sel')) { var n = $(e.target.id + 'Novo'); n.hidden = e.target.value !== '__outro'; if (!n.hidden) n.focus(); } if (e.target.closest('#fForm')) st.sujo = true; });
+document.addEventListener('input', function(e){ if (e.target.closest('#fForm') && (st.sel || st.novo)) { st.sujo = true; avisoSair = false; } if (e.target.name === 'num') confereDup(); });
+document.addEventListener('change', function(e){ if (e.target.hasAttribute('data-resp-sel')) { var n = $(e.target.id + 'Novo'); n.hidden = e.target.value !== '__outro'; if (!n.hidden) n.focus(); } if (e.target.closest('#fForm') && (st.sel || st.novo) && document.body.contains(e.target)) st.sujo = true; });
 $('sair').addEventListener('click', function(e){ e.preventDefault(); try { var k = cacheKey(); if (k) localStorage.removeItem(k); } catch (x) {} setTk(null); try { google.accounts.id.disableAutoSelect(); } catch (x) {} location.reload(); });
 var tt;
 function toast(m, erro){ var el = $('toast'); el.textContent = m; el.className = 'toast' + (erro ? ' erro' : ''); el.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ el.hidden = true; }, erro ? 6000 : 2800); }
