@@ -385,6 +385,17 @@ label.ord{display:flex;flex-direction:row;align-items:center;gap:6px;margin:0 10
 .card .tp em.tk.tO{background:#E6EDF6;color:#1C3553}
 .card .tp em.tk.tP{background:#EEE9FA;color:#5B3FA6}
 .card .tp em.tk.tD{background:#DDF1F1;color:#0B6B6E}
+.card .tp em.tk.tR{background:#FBE7F1;color:#9D2468}
+.ndTit{font-size:13px;color:var(--tx2);margin:0 0 5px}
+.tps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.tps4 button{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--borda);background:#fff;color:var(--tx2);border-radius:9px;padding:9px 4px;font:inherit;font-size:13.5px;font-weight:600;min-width:0;cursor:pointer}
+.tps4 button svg{width:15px;height:15px;flex:none}
+.tps4 button[aria-pressed=true]{background:#1C3553;border-color:#1C3553;color:#fff}
+.ndHint{font-size:12.5px;color:var(--tx2);margin:0 0 12px}
+#fForm[data-tp="Tar."] .nDoc{display:none}
+#ndBox .subAdd #ndInc{white-space:nowrap}
+@media (max-width:560px){#ndBox .subAdd #ndInc{grid-column:1/-1}}
+@media (max-width:420px){.tps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card>b{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .card .ds{font-size:12.5px;line-height:1.45;color:var(--tx2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .card .linha{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:6px}
@@ -694,8 +705,8 @@ function rascGrava(it){ var ops = tkMudou(it) ? tkOps(it) : [], pm = PRP !== nul
 function ultMov(it){ var t = 0; [it.alt, it.criado].forEach(function(x){ var m = String(x || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m) t = Math.max(t, Date.UTC(+m[3], m[2] - 1, +m[1])); }); msgs(it.id).forEach(function(m){ if (m.ts) t = Math.max(t, m.ts); }); return t; }
 function parada(it){ if (it.fechada || stt(it) !== 'af' || aguardaResp(it) || devolvida(it)) return 0; var t = ultMov(it); if (!t) return 0; var n = Math.floor((Date.parse(D.hoje + 'T00:00:00Z') - t) / 864e5); return n > 5 ? n : 0; }
 function subHtml(it){ var l = tkL(it), tr = it.fechada, orig = {}; subsDe(it).forEach(function(x){ orig[x.k] = tkJ(x); }); var feitas = l.filter(function(x){ return x.ok; }).length;
-  if (!l.length && subAberto !== it.id) return tr ? '' : '<button type="button" class="lnkCan" id="subAbre" style="margin:0 0 8px">＋ Dividir em tarefas</button>';
-  return '<div class="grupo">Tarefas' + (l.length ? ' · ' + feitas + ' de ' + l.length + ' feitas' : '') + '</div><ul class="subL">' + l.map(function(x, i){ return { x: x, i: i }; }).sort(function(a, b){ var pa = a.x.p || '9999', pb = b.x.p || '9999'; return pa < pb ? -1 : pa > pb ? 1 : a.i - b.i; }).map(function(o){ var x = o.x; if (subEd === x.k && !tr) return '<li><div class="subEd"><textarea id="sEdT" rows="2" maxlength="200">' + esc(x.t) + '</textarea><input id="sEdQ" maxlength="80" list="dlSubQuem" placeholder="Quem" value="' + esc(x.q || '') + '"><input id="sEdP" type="date" title="Prazo (obrigatório)" value="' + esc(x.p || '') + '"><button type="button" class="btn salvar" data-subsalva="' + esc(x.k) + '">OK</button></div></li>';
+  if (!l.length && subAberto !== it.id) return tr ? '' : '<button type="button" class="lnkCan" id="subAbre" style="margin:0 0 8px">＋ Dividir em ' + (tipoG(it) === 'Tar.' ? 'subtarefas' : 'tarefas') + '</button>';
+  return '<div class="grupo">' + (tipoG(it) === 'Tar.' ? 'Subtarefas' : 'Tarefas') + (l.length ? ' · ' + feitas + ' de ' + l.length + ' feitas' : '') + '</div><ul class="subL">' + l.map(function(x, i){ return { x: x, i: i }; }).sort(function(a, b){ var pa = a.x.p || '9999', pb = b.x.p || '9999'; return pa < pb ? -1 : pa > pb ? 1 : a.i - b.i; }).map(function(o){ var x = o.x; if (subEd === x.k && !tr) return '<li><div class="subEd"><textarea id="sEdT" rows="2" maxlength="200">' + esc(x.t) + '</textarea><input id="sEdQ" maxlength="80" list="dlSubQuem" placeholder="Quem" value="' + esc(x.q || '') + '"><input id="sEdP" type="date" title="Prazo (obrigatório)" value="' + esc(x.p || '') + '"><button type="button" class="btn salvar" data-subsalva="' + esc(x.k) + '">OK</button></div></li>';
     return '<li class="' + (x.ok ? 'ok' : '') + (orig[x.k] === tkJ(x) ? '' : ' pdt') + '"><input type="checkbox" data-subk="' + esc(x.k) + '"' + (x.ok ? ' checked' : '') + (tr ? ' disabled' : '') + ' aria-label="feita"><span' + (tr ? '' : ' data-sube="' + esc(x.k) + '" title="Toque para editar"') + '>' + esc(x.t) + '</span>' + (x.q || x.p ? '<small>' + esc(x.q || '') + (x.q && x.p ? ' · ' : '') + (x.p ? 'até ' + dm(x.p) : '') + '</small>' : '') + (tr ? '' : '<button type="button" class="subX" data-subx="' + esc(x.k) + '" title="Tirar">✕</button>') + '</li>'; }).join('') + '</ul>' +
     (tr ? '' : '<div class="subAdd"><textarea id="subTxt" rows="2" maxlength="200" placeholder="O que fazer"></textarea><input id="subQuem" maxlength="80" list="dlSubQuem" placeholder="Quem"><input id="subPrazo" type="date" min="' + esc(D.hoje) + '" title="Prazo (obrigatório)"><button type="button" class="btn salvar" id="subOk">＋ Incluir</button></div>' + dl('dlSubQuem', militares())); }
 function subRedesenha(foco){ var b = $('subBox'), it = acha(st.sel); if (!b || !it) return; var tx = $('subTxt') ? $('subTxt').value : '', qm = $('subQuem') ? $('subQuem').value : '', pz = $('subPrazo') ? $('subPrazo').value : ''; b.innerHTML = subHtml(it); if (foco !== 'limpa') { if ($('subTxt')) $('subTxt').value = tx; if ($('subQuem')) $('subQuem').value = qm; if ($('subPrazo')) $('subPrazo').value = pz; } if (foco && $('subTxt')) $('subTxt').focus(); svAtualiza(); }
@@ -806,13 +817,13 @@ function desenhar(){
   if (st.sel || st.novo) { if (!st.sujo && !(svEstado() || {}).algo) desenhaFicha(); } else fechaFicha(true);
 }
 function SVI(p){ return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
-var TIC = { 'Of.': SVI('<rect x="1.8" y="3.3" width="12.4" height="9.4" rx="1.6"/><path d="M2.3 4.6 8 9l5.7-4.4"/>'), 'Proc.': SVI('<path d="M1.8 4.6c0-.8.6-1.4 1.4-1.4h3l1.5 1.7h5.1c.8 0 1.4.6 1.4 1.4v5.1c0 .8-.6 1.4-1.4 1.4H3.2c-.8 0-1.4-.6-1.4-1.4z"/>'), 'Ordem': SVI('<path d="M9 1.6 3.4 9.1h4L6.6 14.4l6-7.7h-4z"/>') };
-var TPG = [['', 'Todos'], ['Of.', 'Ofícios'], ['Proc.', 'Processos'], ['Ordem', 'Ordens']], TPNOME = { 'Of.': 'Ofício', 'Proc.': 'Processo', 'Ordem': 'Ordem' };
+var TIC = { 'Of.': SVI('<rect x="1.8" y="3.3" width="12.4" height="9.4" rx="1.6"/><path d="M2.3 4.6 8 9l5.7-4.4"/>'), 'Proc.': SVI('<path d="M1.8 4.6c0-.8.6-1.4 1.4-1.4h3l1.5 1.7h5.1c.8 0 1.4.6 1.4 1.4v5.1c0 .8-.6 1.4-1.4 1.4H3.2c-.8 0-1.4-.6-1.4-1.4z"/>'), 'Ordem': SVI('<path d="M9 1.6 3.4 9.1h4L6.6 14.4l6-7.7h-4z"/>'), 'Tar.': SVI('<rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.2"/><path d="m5.1 8.2 2 2 3.8-4.3"/>') };
+var TPG = [['', 'Todos'], ['Of.', 'Ofícios'], ['Proc.', 'Processos'], ['Ordem', 'Ordens'], ['Tar.', 'Tarefas']], TPNOME = { 'Of.': 'Ofício', 'Proc.': 'Processo', 'Ordem': 'Ordem', 'Tar.': 'Tarefa' };
 var ABAS = [['aberto', 'Por status'], ['minhas', 'Minhas tarefas'], ['vencidas', 'Vencidas'], ['ate3', 'Até 3 dias'], ['pri', '★ Prioridade']];
 var CORCOL = { af: ['#E4EEF9', '#C9DBF0'], fz: ['#FCEFCB', '#F0DDA0'], ft: ['#DFF0D8', '#C2E0B6'] }, NOMECOL = { af: 'A fazer', fz: 'Fazendo', ft: 'Feito' };
 var SUG = null, XP = {}, ULT = '', EVP = '', MVP = '', MVK = '', CHEG = '', chegT = 0;
 function chega(id){ CHEG = id; clearTimeout(chegT); chegT = setTimeout(function(){ CHEG = ''; var n = document.querySelector('.card.chegou'); if (n) n.classList.remove('chegou'); }, 2600); }
-function tipoG(it){ return it.tipo === 'Proc.' || it.tipo === 'Ordem' ? it.tipo : 'Of.'; }
+function tipoG(it){ return it.tipo === 'Proc.' || it.tipo === 'Ordem' || it.tipo === 'Tar.' ? it.tipo : 'Of.'; }
 function colDe(it){ var k = stt(it); return k === 'ag' ? 'fz' : k; }
 function minha(it){ var eu = D.eu.nome.toLowerCase(); return sou(it) || subAbertas(it).some(function(x){ return String(x.q || '').trim().toLowerCase() === eu; }); }
 function passaAba(it, f){
@@ -849,7 +860,7 @@ function cartao(it){
   if (u) pe += '<span class="r1 ex" data-ex="c"><i>' + (xc ? '▾' : '▸') + '</i>💬 ' + cv.length + (xc ? ' · Conversa' : ' · <b>' + esc(u.nome) + ':</b> ' + esc(u.txt)) + '</span>' +
     (xc ? '<span class="rec">' + cv.map(function(x){ return '<span class="r2"><b>' + esc(x.nome) + '</b> <small>' + esc(x.quando) + '</small><br>' + esc(x.txt) + '</span>'; }).join('') + '</span>' : '');
   return '<div class="card' + (it.fechada ? ' fech' : '') + (EVP === it.id || MVP === it.id ? ' pede' : '') + (CHEG === it.id ? ' chegou' : '') + '" data-id="' + esc(it.id) + '" tabindex="0" role="button">' +
-    '<span class="tp"><span class="pz ' + p[0] + '">' + esc(p[1]) + '</span>' + (it.evento ? '<span class="evt">evento ' + dm(it.evento) + '</span>' : '') + '<em class="tk t' + (tipoG(it) === 'Of.' ? 'O' : tipoG(it) === 'Proc.' ? 'P' : 'D') + '">' + (TIC[tipoG(it)] || '') + esc(TPNOME[tipoG(it)]) + '<small>· ' + esc(it.cx === 'DOP Matriz' ? 'Matriz' : it.cx) + '</small></em></span>' +
+    '<span class="tp"><span class="pz ' + p[0] + '">' + esc(p[1]) + '</span>' + (it.evento ? '<span class="evt">evento ' + dm(it.evento) + '</span>' : '') + '<em class="tk t' + (tipoG(it) === 'Of.' ? 'O' : tipoG(it) === 'Proc.' ? 'P' : tipoG(it) === 'Tar.' ? 'R' : 'D') + '">' + (TIC[tipoG(it)] || '') + esc(TPNOME[tipoG(it)]) + '<small>· ' + esc(it.cx === 'DOP Matriz' ? 'Matriz' : it.cx) + '</small></em></span>' +
     '<b>' + esc(it.num || '—') + '</b><span class="ds">' + esc(it.assunto || it.tarefa || '') + '</span>' +
     '<span class="linha">' + (it.resp ? '<span class="av">' + esc(iniciais(nomes(it.resp)[0] || it.resp)) + '</span><span class="nm">' + esc(it.resp) + '</span>' : '<span class="nm" style="color:var(--tx3)">Sem responsável</span>') + (temPri(it) && !it.fechada ? '<span class="prt">★ Prioridade</span>' : '') + '</span>' +
     (pe ? '<span class="pe2">' + pe + '</span>' : '') +
@@ -994,19 +1005,20 @@ function desenhaFicha(){
   if (!st.novo) h += '<div id="evBox"' + (it.evid ? '' : ' hidden') + '>' + evH + (it.fechada ? '' : '<button class="btn salvar" type="submit" id="fSalvar">' + (it.evid ? 'Salvar evidência' : 'Salvar como FEITO') + '</button>') + '</div><details class="edt" id="fEdit"><summary>' + (it.fechada ? '📄 Ver dados da demanda (fechada, não dá para editar)' : '✏️ Editar dados da demanda') + '</summary>';
   if (st.novo) h += '<label>Caixa<select name="cx">' + opcoes(D.caixas.filter(function(c){ return c.nome !== 'DPCO' && c.nome !== 'DLO'; }).map(function(c){ return c.nome; }), it.cx) + '</select></label>';
   h += (st.novo ? '<div class="grupo" style="border:0;padding-top:0">Demanda</div>' : '') +
-    '<div class="dois"><label>Tipo<select name="tipo"' + dis + '>' + opcoes(L.tipo.length ? L.tipo : ['Of.','Proc.','Ordem'], it.tipo) + '</select></label>' +
-    '<label>Número<input name="num" value="' + esc(it.num) + '"' + ro + ' placeholder="livre: nº do ofício, do processo ou quem deu a ordem"></label></div><div class="dup" id="fDup" hidden></div>' +
-    '<label>Link do PRODOC (opcional)<input name="link" type="text" value="' + esc(it.link) + '"' + ro + ' placeholder="cole o link: o número vira link"></label>' +
-    '<label>A que se refere<textarea name="assunto"' + ro + ' rows="2">' + esc(it.assunto) + '</textarea></label>' +
-    '<div class="dois"><label>Data do evento (opcional)<input name="evento" type="date" value="' + esc(it.evento) + '"' + ro + '></label>' +
+    (st.novo ? ndTipoHtml() + '<label class="nDoc"><span id="ndLbN">Número</span><input name="num" value="' + esc(it.num) + '" placeholder="livre: nº do ofício, do processo ou quem deu a ordem"></label>' :
+    '<div class="dois"><label>Tipo<select name="tipo"' + dis + '>' + opcoes(tiposL(L), it.tipo) + '</select></label>' +
+    '<label>Número<input name="num" value="' + esc(it.num) + '"' + ro + ' placeholder="livre: nº do ofício, do processo ou quem deu a ordem"></label></div>') + '<div class="dup" id="fDup" hidden></div>' +
+    '<label class="nDoc">Link do PRODOC (opcional)<input name="link" type="text" value="' + esc(it.link) + '"' + ro + ' placeholder="cole o link: o número vira link"></label>' +
+    '<label><span id="ndLbA">A que se refere</span><textarea name="assunto"' + ro + ' rows="2">' + esc(it.assunto) + '</textarea></label>' +
+    '<div class="dois"><label class="nDoc">Data do evento (opcional)<input name="evento" type="date" value="' + esc(it.evento) + '"' + ro + '></label>' +
     '<label>Prazo<input name="prazo" type="date" value="' + esc(it.prazo) + '"' + ro + '></label></div>' +
-    '<p class="dica2">Prazo vazio = 2 dias antes do evento.</p>' +
-    '<label>Responsável' + respSel('resp', it.resp, it.fechada) + '</label>' +
-    '<label>OBM responsável<input name="obm" list="dlObm" value="' + esc(it.obm) + '"' + ro + '></label>' +
-    '<label>Qual providência<input name="prov" list="dlProv" value="' + esc(it.prov) + '"' + ro + '></label>' +
-    '<label>Tarefa<input name="tarefa" list="dlTarefa" value="' + esc(it.tarefa) + '"' + ro + '></label>' +
-    '<p class="dica">Prazo vazio = 2 dias antes do evento.</p>';
-  if (st.novo) h += '<button class="btn salvar" type="submit" id="fSalvar">Criar demanda</button>';
+    '<p class="dica2 nDoc">Prazo vazio = 2 dias antes do evento.</p>' +
+    '<label><span id="ndLbR">Responsável</span>' + respSel('resp', it.resp, it.fechada) + '</label>' +
+    '<label class="nDoc">OBM responsável<input name="obm" list="dlObm" value="' + esc(it.obm) + '"' + ro + '></label>' +
+    '<label class="nDoc">Qual providência<input name="prov" list="dlProv" value="' + esc(it.prov) + '"' + ro + '></label>' +
+    '<label class="nDoc">Tarefa<input name="tarefa" list="dlTarefa" value="' + esc(it.tarefa) + '"' + ro + '></label>' +
+    '<p class="dica nDoc">Prazo vazio = 2 dias antes do evento.</p>';
+  if (st.novo) h += '<div id="ndBox"></div><button class="btn salvar" type="submit" id="fSalvar">Criar demanda</button>';
   else h += (it.fechada ? '' : '<button class="btn salvar" type="submit" style="width:100%;padding:11px">Salvar dados</button>') + '</details>';
   h += '</form>' + dl('dlObm', L.obm) + dl('dlProv', L.prov) + dl('dlTarefa', L.tarefa) + dl('dlResp', L.resp);
   if (!st.novo) {
@@ -1090,7 +1102,24 @@ function salvarFicha(ev){
   if (!st.novo && $('evBox') && !$('evBox').hidden && !c.evid) { toast('Para marcar FEITO, escreva a evidência.', true); fm.elements.evid.focus(); return; }
   var abF = st.novo ? 0 : tkL(acha(st.sel)).filter(function(x){ return !x.ok; }).length; if (!st.novo && c.evid && !(acha(st.sel).evid || '').trim() && abF) { toast('Falta marcar ' + abF + ' tarefa(s) antes do FEITO.', true); return; }
   if (st.novo) {
-    enviar({ acao: 'salvar', cx: fm.elements.cx.value, campos: c }, 'Demanda criada. Está em A FAZER.', function(r){ st.novo = false; st.sel = null; fechaFicha(true); desenhar(); });
+    var nTar = c.tipo === 'Tar.', nOrd = c.tipo === 'Ordem', nErr = function(m, el){ toast(m, true); if (el && el.focus) el.focus(); };
+    if (nTar) ['num','link','evento','prov','obm','tarefa'].forEach(function(k){ c[k] = ''; });
+    if (nTar) c.num = 'TAREFA ' + dm(D.hoje); else if (nOrd && !c.num) c.num = 'ORDEM ' + dm(D.hoje);
+    if ((nTar || nOrd) && !c.assunto) return nErr(nTar ? 'Escreva o que é para fazer.' : 'Escreva qual é a ordem.', fm.elements.assunto);
+    if (nTar && !c.resp) return nErr('Diga quem vai fazer a tarefa.', $('resp'));
+    if (nTar && !c.prazo) return nErr('Coloque o prazo da tarefa.', fm.elements.prazo);
+    if (NV.ed >= 0) return nErr('Há uma edição aberta. Clique em OK antes de criar.', $('ndET'));
+    if ($('ndT') && ($('ndT').value.trim() || $('ndQ').value.trim() || $('ndP').value)) return nErr('Há uma tarefa escrita e não incluída. Clique em ＋ Incluir ou apague o texto.', $('ndT'));
+    if (c.evento && c.evento < D.hoje) return nErr('A data do evento não pode ser uma data que já passou.', fm.elements.evento);
+    if (c.prazo && c.prazo < D.hoje) return nErr('O prazo não pode ser uma data que já passou.', fm.elements.prazo);
+    if (c.prazo && c.evento && c.prazo > c.evento) return nErr('O prazo não pode ser depois do evento (' + dm(c.evento) + ').', fm.elements.prazo);
+    var nLim = c.prazo || c.evento, nFora = nLim ? NV.tk.filter(function(x){ return x.p > nLim; })[0] : null;
+    if (nFora) return nErr('A tarefa "' + nFora.t + '" (até ' + dm(nFora.p) + ') passa do ' + (c.prazo ? 'prazo da demanda' : 'evento') + ' (' + dm(nLim) + '). Ajuste a data ou tire a tarefa.', fm.elements.prazo);
+    var nTks = NV.tk.slice(), nQ = nTks.length;
+    enviar({ acao: 'salvar', cx: fm.elements.cx.value, campos: c }, (nTar ? 'Tarefa criada' : nOrd ? 'Ordem criada' : 'Demanda criada') + (nQ ? ' com ' + nQ + (nTar ? ' sub' : ' ') + (nQ > 1 ? 'tarefas' : 'tarefa') : '') + '. Está em A FAZER.', function(r){ st.novo = false; st.sel = null; fechaFicha(true);
+      var nId = r && r.ok && r.ok.id;
+      if (nId && nQ) { receber(r); nTks.forEach(function(x, i){ var k = 'n' + Date.now().toString(36) + i; subEnviar({ acao: 'subs', id: nId, op: 'incluir', k: k, t: x.t, q: x.q, p: x.p }); if (x.ok) subEnviar({ acao: 'subs', id: nId, op: 'marcar', k: k, ok: true }); }); }
+      desenhar(); });
   } else {
     var it = acha(st.sel);
     var idS = st.sel; rascGrava(it); chega(idS);
@@ -1261,9 +1290,50 @@ setInterval(function(){
   var digitando = pendente() || ($('fMsg') && $('fMsg').value) || ($('dOrdem') && $('dOrdem').value) || ($('fObs') && $('fObs').value) || Array.prototype.some.call(document.querySelectorAll('.obsCh'), function(x){ return x.value; });
   if (!digitando) buscar(true);
 }, 60000);
-var _df = desenhaFicha; desenhaFicha = function(){ _df.apply(this, arguments); var it = st.sel && acha(st.sel); $('ficha').setAttribute('data-stt', it ? stt(it) : ''); };
+var _df = desenhaFicha; desenhaFicha = function(){ _df.apply(this, arguments); var it = st.sel && acha(st.sel); $('ficha').setAttribute('data-stt', it ? stt(it) : ''); if (st.novo) ndAplica(); };
+/* Nova demanda: tipo em botões (com Tarefa) e dividir em tarefas já na criação */
+var NV = { tp: 'Of.', tk: [], ed: -1 }, NTIPOS = [['Of.', 'Ofício'], ['Proc.', 'Processo'], ['Ordem', 'Ordem'], ['Tar.', 'Tarefa']];
+function tiposL(L){ var l = (L.tipo.length ? L.tipo : ['Of.', 'Proc.', 'Ordem']).slice(); if (l.indexOf('Tar.') < 0) l.push('Tar.'); return l; }
+function ndTipoHtml(){ return '<div class="ndTit">Tipo</div><div class="tps4">' + NTIPOS.map(function(b){ return '<button type="button" data-ndt="' + b[0] + '" aria-pressed="false">' + TIC[b[0]] + b[1] + '</button>'; }).join('') + '</div><input type="hidden" name="tipo" value="Of."><p class="ndHint" id="ndHint"></p>'; }
+function ndAplica(){ var fm = $('fForm'); if (!fm || !st.novo || !$('ndHint')) return; var t = NV.tp, tar = t === 'Tar.', ord = t === 'Ordem';
+  fm.setAttribute('data-tp', t); fm.elements.tipo.value = t;
+  [].forEach.call(fm.querySelectorAll('[data-ndt]'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-ndt') === t)); });
+  $('ndHint').textContent = tar ? 'Tarefa: um serviço direto, com responsável e prazo. Sem número e sem documento. Pode ser dividida em subtarefas.' : ord ? 'Ordem: determinação do chefe. Tem um responsável pela ordem e pode ser dividida em tarefas.' : 'Documento do PRODOC que chegou para a seção. Pode ser dividido em tarefas.';
+  $('ndLbN').textContent = ord ? 'Número (opcional)' : 'Número'; $('ndLbA').textContent = tar ? 'O que fazer' : ord ? 'Qual é a ordem' : 'A que se refere'; $('ndLbR').textContent = ord ? 'Responsável pela ordem' : 'Responsável';
+  fm.elements.prazo.min = D.hoje; fm.elements.evento.min = D.hoje;
+  ndDesenha(); }
+function ndLim(){ var fm = $('fForm'); return fm.elements.prazo.value || (NV.tp === 'Tar.' ? '' : fm.elements.evento.value); }
+function ndDesenha(foco){ var b = $('ndBox'); if (!b) return; var tar = NV.tp === 'Tar.', tx = $('ndT') ? $('ndT').value : '', qm = $('ndQ') ? $('ndQ').value : '', pz = $('ndP') ? $('ndP').value : '', n = NV.tk.length, lim = ndLim();
+  b.innerHTML = '<div class="grupo">Dividir em ' + (tar ? 'subtarefas' : 'tarefas') + ' (opcional)' + (n ? ' · ' + n : '') + '</div><ul class="subL">' + NV.tk.map(function(x, j){
+    if (NV.ed === j) return '<li><div class="subEd"><textarea id="ndET" rows="2" maxlength="200">' + esc(x.t) + '</textarea><input id="ndEQ" maxlength="80" list="dlNdQuem" placeholder="Quem" value="' + esc(x.q) + '"><input id="ndEP" type="date" min="' + esc(D.hoje) + '" max="' + esc(lim) + '" title="Prazo (obrigatório)" value="' + esc(x.p) + '"><button type="button" class="btn salvar" id="ndEOk">OK</button></div></li>';
+    return '<li class="' + (x.ok ? 'ok' : '') + '"><input type="checkbox" data-ndc="' + j + '"' + (x.ok ? ' checked' : '') + ' aria-label="feita"><span data-nde="' + j + '" title="Toque para editar" style="cursor:pointer">' + esc(x.t) + '</span><small>' + esc(x.q) + ' · até ' + dm(x.p) + '</small><button type="button" class="subX" data-ndx="' + j + '" title="Tirar">✕</button></li>'; }).join('') + '</ul>' +
+    '<div class="subAdd"><textarea id="ndT" rows="2" maxlength="200" placeholder="O que fazer"></textarea><input id="ndQ" maxlength="80" list="dlNdQuem" placeholder="Quem"><input id="ndP" type="date" min="' + esc(D.hoje) + '" max="' + esc(lim) + '" title="Prazo (obrigatório)"><button type="button" class="btn salvar" id="ndInc">＋ Incluir</button></div>' + dl('dlNdQuem', militares());
+  if (foco !== 'limpa') { $('ndT').value = tx; $('ndQ').value = qm; $('ndP').value = pz; }
+  var ord = NV.tp === 'Ordem'; if ($('fSalvar')) $('fSalvar').textContent = (tar ? 'Criar tarefa' : ord ? 'Criar ordem' : 'Criar demanda') + (n ? ' com ' + n + (tar ? ' sub' : ' ') + (n > 1 ? 'tarefas' : 'tarefa') : '');
+  if (foco && foco !== 'limpa' && $(foco)) $(foco).focus(); else if (foco === 'limpa') $('ndT').focus(); }
+function ndErro(m, id){ toast(m, true); if ($(id)) $(id).focus(); return false; }
+function ndDataOk(v, id){ var fm = $('fForm'), pz = fm.elements.prazo.value, ev = NV.tp === 'Tar.' ? '' : fm.elements.evento.value;
+  if (!v) return ndErro('Coloque o prazo.', id); if (v < D.hoje) return ndErro('O prazo não pode ser uma data que já passou.', id);
+  if (pz && v > pz) return ndErro('O prazo não pode passar do prazo da demanda (' + dm(pz) + ').', id); if (!pz && ev && v > ev) return ndErro('O prazo não pode passar da data do evento (' + dm(ev) + ').', id); return true; }
+function ndOrdena(){ NV.tk.sort(function(a, b){ return a.p < b.p ? -1 : a.p > b.p ? 1 : 0; }); }
+function ndInclui(){ var t = $('ndT').value.trim(), q = $('ndQ').value.trim(), p = $('ndP').value; if (!t) return ndErro('Escreva o que é para fazer.', 'ndT'); if (!q) return ndErro('Diga quem vai fazer.', 'ndQ'); if (!ndDataOk(p, 'ndP')) return false;
+  NV.tk.push({ t: t, q: q, p: p, ok: false }); ndOrdena(); st.sujo = true; ndDesenha('limpa'); return true; }
+function ndGuarda(){ var x = NV.tk[NV.ed], t = $('ndET').value.trim(), q = $('ndEQ').value.trim(), p = $('ndEP').value; if (!x) return; if (!t) return ndErro('Escreva o que é para fazer.', 'ndET'); if (!q) return ndErro('Diga quem vai fazer.', 'ndEQ'); if (!ndDataOk(p, 'ndEP')) return false;
+  x.t = t; x.q = q; x.p = p; NV.ed = -1; ndOrdena(); st.sujo = true; ndDesenha(); return true; }
+document.addEventListener('click', function(ev){ var t = ev.target; if (!t.closest) return;
+  if (t.closest('#btNovo')) { NV = { tp: (st.tp && st.tp !== '' ? st.tp : 'Of.'), tk: [], ed: -1 }; return; }
+  if (!st.novo || !t.closest('#fForm')) return;
+  var bt = t.closest('[data-ndt]'); if (bt) { NV.tp = bt.getAttribute('data-ndt'); st.sujo = true; ndAplica(); return; }
+  if (t.id === 'ndInc') { ndInclui(); return; }
+  if (t.id === 'ndEOk') { ndGuarda(); return; }
+  if (t.getAttribute('data-nde') !== null) { if (NV.ed >= 0) { ndErro('Clique em OK na que está em edição primeiro.', 'ndET'); return; } NV.ed = +t.getAttribute('data-nde'); ndDesenha('ndET'); return; }
+  if (t.getAttribute('data-ndx') !== null) { NV.tk.splice(+t.getAttribute('data-ndx'), 1); NV.ed = -1; ndDesenha(); return; }
+  if (t.getAttribute('data-ndc') !== null) { NV.tk[+t.getAttribute('data-ndc')].ok = t.checked; ndDesenha(); return; }
+}, true);
+document.addEventListener('keydown', function(ev){ if (ev.key !== 'Enter' || !st.novo) return; var id = ev.target.id; if (id === 'ndQ' || id === 'ndP') { ev.preventDefault(); ndInclui(); } else if (id === 'ndEQ' || id === 'ndEP') { ev.preventDefault(); ndGuarda(); } }, true);
+document.addEventListener('change', function(ev){ if (st.novo && ev.target.name && (ev.target.name === 'prazo' || ev.target.name === 'evento') && $('ndBox')) ndDesenha(); });
 function desenhaHist(linhas, suave){
-  var TP = { 'Of.': 'Ofício', 'Proc.': 'Processo', 'Ordem': 'Ordem' };
+  var TP = { 'Of.': 'Ofício', 'Proc.': 'Processo', 'Ordem': 'Ordem', 'Tar.': 'Tarefa' };
   var l = linhas.slice().sort(function(a, b){ return String(b.it.fechado).localeCompare(String(a.it.fechado)); });
   $('lista').innerHTML = '<div class="hist' + (suave || '') + '"><div class="histTopo"><b>Histórico</b><span id="histN">' + l.length + ' fechadas</span><input id="histQ" type="search" placeholder="Buscar por número, assunto ou responsável" aria-label="Buscar no histórico"></div>' +
     (l.length ? '<div class="tabela"><table><thead><tr><th style="width:110px">Fechada em</th><th style="width:120px">Tipo</th><th>Demanda</th><th style="width:150px">Responsável</th><th style="width:130px">Resultado</th></tr></thead><tbody>' +
