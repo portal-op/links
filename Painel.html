@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><base target="_top"><meta charset="utf-8"><?!= include('Estilo') ?></head>
+<body><div class="wrap"><?!= include('Cabecalho') ?><div id="app"><div class="card"><span class="spin"></span> Carregando…</div></div>
+<p class="hint" style="text-align:center;margin-top:16px">Painel aberto do inventário da DOP. Sem nomes de quem conferiu e sem fotos. Toque num cartão ou num tipo para ver os itens.</p></div>
+<style>.sg{display:flex;gap:8px;margin:10px 0}.sg button{flex:1;padding:12px 8px;border:1.5px solid #1C3553;background:#fff;color:#1C3553;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}.sg button.on{background:#1C3553;color:#fff}</style>
+<script>
+var TIT={L:'Localizados',NR:'Não localizados',R:'Necessitam providência',P:'Ainda sem resposta',B:'Fora do patrimônio'};
+var COR={L:'var(--ok-fg)',R:'var(--rd-fg)',N:'#B26A00',P:'var(--muted)'};
+var SEL='DOP';
+function chave(s){return String(s.rotulo).split(' ')[0]}
+function sets(){return window.D.setores.filter(function(s){return SEL==='TODOS'||chave(s)===SEL})}
+function bs(){return (window.D.b||[]).filter(function(b){return SEL==='TODOS'||b[2]===SEL})}
+function abre(c){var f=c.getAttribute('data-f'),box=document.getElementById('kl'),ja=c.classList.contains('on');
+  document.querySelectorAll('.kc').forEach(function(x){x.classList.remove('on')});
+  if(ja){box.innerHTML='';return}c.classList.add('on');var h='',n=0,ss=sets();
+  if(f==='B'){bs().forEach(function(b){n++;h+='<div class="li"><span class="mono">'+esc(b[0])+'</span><span class="ln">'+esc(b[1])+(b[2]&&SEL==='TODOS'?'<br><b style="color:var(--muted)">'+esc(b[2])+'</b>':'')+'</span></div>'})}
+  else{ss.forEach(function(s){s.grupos.forEach(function(g){var its=g.itens.filter(function(i){return f==='NR'?(i[2]==='N'||i[2]==='R'):i[2]===f});if(!its.length)return;
+    h+='<div class="lbl" style="margin-top:10px">'+esc(g.grupo)+(ss.length>1?' · '+esc(chave(s)):'')+'</div>';
+    its.forEach(function(i){n++;h+='<div class="li"><span class="mono">'+i[0]+'</span><span class="ln">'+esc(i[1])+'<br><b style="color:'+COR[i[2]]+'">'+esc(i[3])+'</b></span></div>'})})})}
+  box.innerHTML='<div class="card"><h2 style="margin:0 0 4px">'+TIT[f]+' · '+(SEL==='TODOS'?'DOP + DIN':SEL)+' ('+n+')</h2>'+(n?h:'<p class="hint">Nenhum item.</p>')+'<p class="hint" style="margin-top:10px">Toque de novo no cartão para fechar.</p></div>';
+  box.scrollIntoView({behavior:'smooth',block:'start'})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function desenha(){var d=window.D,ss=sets(),c={t:0,l:0,n:0,r:0,p:0};
+  ss.forEach(function(s){s.grupos.forEach(function(g){g.itens.forEach(function(i){c.t++;if(i[2]==='L')c.l++;else if(i[2]==='P')c.p++;else{c.n++;if(i[2]==='R')c.r++}})})});
+  var nb=bs().length,nm=SEL==='TODOS'?'DOP + DIN':SEL;
+  var h='<div class="card first"><h2>Painel do inventário da DOP</h2><p class="hint">Conferência nº '+d.conf+' em andamento'+(d.atualizado?' · última atualização em '+d.atualizado:' · ainda sem envio')+'.'+(d.ultimaAssinada?' Última conferência assinada: nº '+d.ultimaAssinada.n+(d.ultimaAssinada.em?' em '+d.ultimaAssinada.em:'')+'.':'')+'</p></div>'+
+  '<div class="sg">'+['DOP','DIN','TODOS'].map(function(k){return '<button data-s="'+k+'"'+(k===SEL?' class="on"':'')+'>'+(k==='TODOS'?'Todos':k)+'</button>'}).join('')+'</div>'+
+  '<div class="k"><div class="kc" data-f="L"><b>'+c.l+'</b><span>localizados de '+c.t+' ('+nm+')</span></div><div class="kc" data-f="NR"><b>'+c.n+'</b><span>não localizados</span></div><div class="kc" data-f="R"><b style="color:var(--rd-fg)">'+c.r+'</b><span>necessitam providência</span></div><div class="kc" data-f="P"><b>'+c.p+'</b><span>ainda sem resposta</span></div><div class="kc" data-f="B"><b>'+nb+'</b><span>fora do patrimônio</span></div></div><div id="kl"></div>';
+  ss.forEach(function(s){h+='<div class="card"><div class="lbl">'+s.rotulo+'</div>'+s.grupos.map(function(g){var p=function(x){return (100*x/g.total).toFixed(1)+'%'};var ic={L:'✓',R:'✗',N:'✗',P:'–'};return '<details class="gi"><summary><div class="row"><span class="l">'+g.grupo+'</span><div class="bar"><span style="width:'+p(g.loc)+';background:var(--ok-fg)"></span><span style="width:'+p(g.nao)+';background:var(--rd-fg)"></span></div><span class="mono">'+(g.loc+g.nao)+'/'+g.total+'</span></div></summary>'+g.itens.map(function(i){return '<div class="li"><span class="mono">'+i[0]+'</span><span class="ln">'+esc(i[1])+'<br><b style="color:'+COR[i[2]]+'">'+ic[i[2]]+' '+esc(i[3])+'</b></span></div>'}).join('')+'</details>'}).join('')+'</div>'});
+  h+='<p class="hint">Toque no tipo para abrir a lista. Verde: localizado. Vermelho: não localizado. Cinza: ainda sem resposta.</p>';
+  document.getElementById('app').innerHTML=h;
+  document.querySelectorAll('.kc').forEach(function(x){x.onclick=function(){abre(x)}});
+  document.querySelectorAll('.sg button').forEach(function(x){x.onclick=function(){SEL=x.getAttribute('data-s');desenha()}});
+}
+google.script.run.withSuccessHandler(function(d){window.D=d;desenha()}).withFailureHandler(function(e){document.getElementById('app').innerHTML='<div class="card">Não foi possível carregar: '+(e.message||e)+'</div>'}).painelDados();
+</script></body></html>
