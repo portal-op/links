@@ -4289,6 +4289,8 @@ window.MF_TOUR=function(){visto?avisoC():iniT()};
 </script>
 
 </html>
+<style>/* restos do espelho que não existem no sistema: troca de versão e de perfil. Somem desde a abertura, mesmo sem servidor */
+#vrs{display:none!important}#unb{pointer-events:none}#unb>svg{display:none}</style>
 <script>
 /* NOME DO GBM: a página fechada escreve "0º GBM" (exemplo). Com servidor, o código dela fica guardado como texto e só roda
    depois de trocado pelo GBM de quem entrou (guardado no aparelho na primeira entrada; a ponte confere a cada abertura). */
@@ -4298,7 +4300,8 @@ window.MF_TOUR=function(){visto?avisoC():iniT()};
  if(g){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,l=[];while(n=w.nextNode())if(n.nodeValue.indexOf('0º GBM')>=0)l.push(n);l.forEach(function(n){n.nodeValue=tr(n.nodeValue)})}
  [].slice.call(document.querySelectorAll('script[type="text/mf"]')).forEach(function(o){var s=document.createElement('script');s.text=tr(o.text);o.parentNode.replaceChild(s,o)})})();
 </script>
-<script>window.MF_CONFIG=window.MF_CONFIG||{url:'https://servidor.teste/exec',clientId:''};</script>
+<script>window.MF_CONFIG=window.MF_CONFIG||{url:'https://script.google.com/macros/s/AKfycbxKsOKIv8unZaROkTWE23RUYQi62H59SfylNvSCnAYtFX2l7SFTx0Rp6ebroxBEEGqH/exec',clientId:'82506745618-nm6333a61jkugrb7hhltum50o6nsipp5.apps.googleusercontent.com'};</script>
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script>
 /**
  * MAPA DA FORÇA · versão 1.0 do GBM · REGRAS
