@@ -6149,7 +6149,7 @@ if (typeof module !== 'undefined') module.exports = Entrada;
       var ms = foi[r.militar]; if (r.acao !== 'saiu' || !ms || deId[r.militar]) return;
       delete foi[r.militar];
       var m = Traducao.paraTela(ms, [], D.length, hj);
-      SAI.push({ m: m, q: (r.depois || {}).obm && r.depois.obm !== d.eu.obm ? r.depois.obm : 'fora dos GBMs', d: (r.depois || {}).saida_data || r.quando.slice(0, 10), i: D.length, d0: null, vs: [Object.assign({}, m)], _srv: 1, _qm: e(r.quem) + ', ' + r.quando.slice(8, 10) + '/' + r.quando.slice(5, 7) + ', ' + hm(r.quando) });
+      SAI.push({ m: m, q: (r.depois || {})._para || ((r.depois || {}).obm && r.depois.obm !== d.eu.obm ? r.depois.obm : 'fora dos GBMs'), d: (r.depois || {})._em || (r.depois || {}).saida_data || r.quando.slice(0, 10), i: D.length, d0: null, vs: [Object.assign({}, m)], _srv: 1, _qm: e(r.quem) + ', ' + r.quando.slice(8, 10) + '/' + r.quando.slice(5, 7) + ', ' + hm(r.quando) });
       saidos[ms.id] = r.registro;
     });
     VS = [{ d: u ? MFBR(u.em.slice(0, 10)) : '', h: u ? hm(u.em) : '', w: u ? u.por : '', at: u ? !u.noPrazo : false, nv: 1, s: snap, rc: u ? u.recado || '' : '', nt: u ? +u.nota || 0 : 0, sa: [] }];
