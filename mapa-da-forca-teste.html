@@ -855,9 +855,9 @@ function oriV2(m,a){Object.keys(a).forEach(function(k){if(a[k]===undefined)delet
 function oriV(m,a){OK_.forEach(function(k){if(!(k in a))return;if(a[k]===undefined)delete m[k];else m[k]=a[k]})}
 function oriD(v){if(!ORI)return;var m=ORI.m;oriV(m,ORI.a);ORI=null;fechaP();contas();des();dizG(m.p+' '+m.n+' voltou como estava.')}
 function sitN(m){return S[m.s]+(m.q?', '+m.q:'')+(m.ate?', até '+m.ate:'')}
-function abreO(b){var m=D[b.dataset.ob],p=$('#pa'),ag=agMao(m),ca;fechaP();PM=m;AB=Date.now();b.classList.add('ab');bal();ca='<button id="pf" aria-label="Fechar">✕</button><h2>'+m.p+femT(m)+' '+esc(m.n)+'</h2><p>'+S[m.s]+(m.q?' · '+m.q+(m.q=='Férias'&&m.ex?' '+m.ex:''):'')+'</p>';
+function abreO(b){var m=D[b.dataset.ob],p=$('#pa'),ag=agMao(m),ca;fechaP();PM=m;AB=Date.now();b.classList.add('ab');bal();ca='<button id="pf" aria-label="Fechar">✕</button><h2>'+m.p+femT(m)+' '+esc(m.n)+'</h2><p>'+S[m.s]+(m.q?' · '+m.q+(m.q=='Férias'&&m.ex?', exercício '+MFEX(m.ex):''):'')+'</p>';
  if(ag){p.innerHTML=ca+'<p class="av2">Já existe agendamento de '+esc(nPx(ag))+', de '+brR(ag[1],ag[2])+'. É este que começou?</p><p id="pm" role="alert"></p><div class="ac"><button id="ogn">Não, é outro</button><button class="ok" id="ogs">Sim, começou</button></div>'+(ORI&&ORI.m==m?'<div class="ac acd"><button id="oc" title="Volta como estava antes de você mexer">Cancelar</button></div>':'');poe(p,b);$('#ogs').focus({preventScroll:true});return}
- p.innerHTML=ca+(m.q=='Férias'?'<label>De qual exercício?<select id="oex"><option value="">Escolha</option>'+['2027','2026','2025','2024'].map(function(y){return '<option value="'+y+'"'+(m.ex==y?' selected':'')+'>'+y+(y=='2027'?' (plano atual)':' (exercício anterior)')+'</option>'}).join('')+'</select></label><p class="av2" id="oen" hidden></p>':'')+(m.q=='Férias'?'<label id="pdl"'+(m.ex=='2027'?'':' hidden')+'><input type="checkbox" id="ode"'+(pxs(m).some(function(y){return y[0]=='Dispensa especial'&&m.ate&&y[1]==dMs(iso(m.ate),1)})?' checked':'')+'><span>Vai tirar a dispensa especial em seguida<small id="odt">15 dias logo depois das férias</small></span></label>':'')+(m.s==3?'<label>Prazo<select id="opz"><option value="">Com data</option><option value="s"'+(m.pz=='s'?' selected':'')+'>Sem data prevista</option><option value="p"'+(m.pz=='p'?' selected':'')+'>Permanente</option></select></label>':'')+(m.s?'<div class="du"><label>Desde<input type="date" id="od" max="'+HJ+'" value="'+(function(){var d=m.de?iso(m.de):HJ;return d>HJ?'2026'+d.slice(4):d})()+'"></label><label'+(m.s==3&&m.pz?' hidden':'')+'>Até quando'+(m.s==1||m.s==3?'':' (se souber)')+'<input type="date" id="oa" min="'+HJ+'" value="'+iso(m.ate)+'"></label></div>':'')+(TPS[m.q]?'<label>Tipo da '+m.q.toLowerCase()+'<select id="ox">'+LIC(m.ob,m.q)+'</select></label>':semOb(m)?'<p class="av2">'+m.q+': só o tipo e as datas. Sem observação.</p>':'<label>Observação<textarea id="ox" maxlength="200" rows="2" placeholder="'+(dica(m.q)||(m.s==2?'Ofício ou BG. Obrigatório se não tiver data':'Opcional'))+'">'+esc(m.ob)+'</textarea></label><p class="obd">Só o que completa a situação do militar. Outro assunto? Crie uma coluna'+(innerWidth>860?'':', no computador')+'.</p>'+(prN(m.q,m.s)?PRB:''))+'<p id="pm" role="alert"></p><div class="ac'+(ORI&&ORI.m==m?' acd"><button id="oc" title="Volta como estava antes de você mexer">Cancelar</button>':'">')+'<button class="ok" id="og">Salvar</button></div>';exN(m,m.ex);poe(p,b);($('#oex')&&!m.ex?$('#oex'):m.s&&!m.ate&&m.s!=2&&!m.pz||!$('#ox')?$('#oa'):$('#ox')).focus({preventScroll:true})}
+ p.innerHTML=ca+(m.q=='Férias'?'<label>De qual exercício?<select id="oex"><option value="">Escolha</option>'+['2027','2026','2025'].map(function(y){return '<option value="'+y+'"'+(m.ex==y?' selected':'')+'>'+MFEX(y)+(y=='2027'?' (atual, plano de 2027)':' (exercício anterior)')+'</option>'}).join('')+'</select></label><p class="av2" id="oen" hidden></p>':'')+(m.q=='Férias'?'<label id="pdl"'+(m.ex=='2027'?'':' hidden')+'><input type="checkbox" id="ode"'+(pxs(m).some(function(y){return y[0]=='Dispensa especial'&&m.ate&&y[1]==dMs(iso(m.ate),1)})?' checked':'')+'><span>Vai tirar a dispensa especial em seguida<small id="odt">15 dias logo depois das férias</small></span></label>':'')+(m.s==3?'<label>Prazo<select id="opz"><option value="">Com data</option><option value="s"'+(m.pz=='s'?' selected':'')+'>Sem data prevista</option><option value="p"'+(m.pz=='p'?' selected':'')+'>Permanente</option></select></label>':'')+(m.s?'<div class="du"><label>Desde<input type="date" id="od" max="'+HJ+'" value="'+(function(){var d=m.de?iso(m.de):HJ;return d>HJ?'2026'+d.slice(4):d})()+'"></label><label'+(m.s==3&&m.pz?' hidden':'')+'>Até quando'+(m.s==1||m.s==3?'':' (se souber)')+'<input type="date" id="oa" min="'+HJ+'" value="'+iso(m.ate)+'"></label></div>':'')+(TPS[m.q]?'<label>Tipo da '+m.q.toLowerCase()+'<select id="ox">'+LIC(m.ob,m.q)+'</select></label>':semOb(m)?'<p class="av2">'+m.q+': só o tipo e as datas. Sem observação.</p>':'<label>Observação<textarea id="ox" maxlength="200" rows="2" placeholder="'+(dica(m.q)||(m.s==2?'Ofício ou BG. Obrigatório se não tiver data':'Opcional'))+'">'+esc(m.ob)+'</textarea></label><p class="obd">Só o que completa a situação do militar. Outro assunto? Crie uma coluna'+(innerWidth>860?'':', no computador')+'.</p>'+(prN(m.q,m.s)?PRB:''))+'<p id="pm" role="alert"></p><div class="ac'+(ORI&&ORI.m==m?' acd"><button id="oc" title="Volta como estava antes de você mexer">Cancelar</button>':'">')+'<button class="ok" id="og">Salvar</button></div>';exN(m,m.ex);poe(p,b);($('#oex')&&!m.ex?$('#oex'):m.s&&!m.ate&&m.s!=2&&!m.pz||!$('#ox')?$('#oa'):$('#ox')).focus({preventScroll:true})}
 function guardaO(){if(!PM)return;var X=$('#ox'),o=X?X.value.trim():'',m=PM,A=$('#oa'),Z=$('#opz'),pz=Z?Z.value:'',a=A&&!pz?A.value:'',v={ob:m.ob,ate:m.ate,pz:m.pz,ex:m.ex,px:m.px,pxs:m.pxs,de:m.de,aj:m.aj,ak:m.ak},OD=$('#od'),EX=$('#oex'),e=function(x,t){x.classList.add('fa');if(!$('#pm').textContent)$('#pm').textContent=t};$('#pm').textContent='';if(X)X.classList.remove('fa');if(OD){OD.classList.remove('fa');if(!OD.value)e(OD,'Diga desde quando.');else if(OD.value>HJ)e(OD,'Data futura: use o Próximo afastamento.')}if(EX){EX.classList.remove('fa');if(!EX.value)e(EX,'Diga de qual exercício são as férias.')}if(A)A.classList.remove('fa');
  if((m.s==1||m.s==3&&!pz)&&!a)e(A,m.s==3?'Diga até quando, ou escolha Sem data prevista.':'Diga até quando, mesmo que seja provável.');else if(a&&a<HJ)e(A,'Essa data já passou.');if(!$('#pm').textContent&&m.q=='Dispensa'&&o=='Dispensa especial'&&a>dMs(OD&&OD.value||HJ,14))e(A,'A dispensa especial é de até 15 dias.');var DE=$('#ode')&&$('#ode').checked&&EX&&EX.value=='2027'&&a?['Dispensa especial',dMs(a,1),dMs(a,15),'']:null,LP=pxs(m).filter(function(y){return !(y[0]=='Dispensa especial'&&m.ate&&y[1]==dMs(iso(m.ate),1))});if(!$('#pm').textContent&&m.s==1&&a){var cz=LP.filter(function(y){return y[1]<=(DE?DE[2]:a)&&!cuF(m.q,y)})[0];if(cz&&!imP(m.q,o))e(A,'Até lá já tem '+nPx(cz)+' agendado, de '+brR(cz[1],cz[2])+'. Mude a data ou o agendamento.')}if(X&&dica(m.q)&&o.length<3)e(X,dica(m.q));else if(X&&m.s==2&&!a&&o.length<3)e(X,'Sem data: diga o ofício ou o BG.');if($('#pm').textContent)return;
  if($('#ode')){if(DE)LP.push(DE);poePx(m,LP)}if(OD)m.de=brY(OD.value);m.ob=o;m.ate=a?brY(a):'';m.pz=pz;m.ex=EX?EX.value:'';if(ORI&&ORI.m==m)v=ORI.a;fechaP();des();avisa(m.p+' '+esc(m.n)+': '+esc(sitN(m))+'.',m,v,'ed')}
@@ -865,7 +865,7 @@ function pBal(b,t){var e=$('#bal'),z=+getComputedStyle(document.documentElement)
 function bal(b){var e=$('#bal');if(!b){e.hidden=true;return}var m=D[b.dataset.ob],ft=falta(m);pBal(b.querySelector('svg')||b,ft?'Falta '+ft+'. Clique para lançar.':semOb(m)?'Mudar a data':m.ob||'Lançar observação')}
 D.forEach(function(m){if(m.s==1&&m.q=='Férias')m.ex='2026';if(m.q=='Dispensa especial'){m.q='Dispensa';m.ob='Dispensa especial'}});
 function agMao(m){return m.s==1&&m.q&&!m.ate&&!m.np?pxs(m).filter(function(y){return y[0]==m.q||m.q=='Dispensa'&&y[0]=='Dispensa especial'})[0]:null}
-function exN(m,v){var e=$('#oen');if(!e)return;e.hidden=!v;e.textContent=!v?'':m.fe===''?semD(m)?sdT(m):(v=='2027'?'As férias de 2027 dele ainda não foram lançadas.':'Férias de '+v+'.'):v=='2027'?'No plano 2027 as férias dele são de '+PF[m.fe]+'. Data diferente fica como mudança e aguarda sair em BG.':'Férias de '+v+'. As do plano 2027 continuam.'}
+function exN(m,v){var e=$('#oen');if(!e)return;e.hidden=!v;e.textContent=!v?'':m.fe===''?semD(m)?sdT(m):(v=='2027'?'As férias de 2027 dele ainda não foram lançadas.':'Férias do exercício '+MFEX(v)+'.'):v=='2027'?'No plano 2027 as férias dele são de '+PF[m.fe]+'. Data diferente fica como mudança e aguarda sair em BG.':'Férias do exercício '+MFEX(v)+'. As do plano 2027 continuam.'}
 function imP(q,o){return q=='Luto'||/^(Dispensa médica|LTSM|LTSPF|Licença maternidade|Licença paternidade|Licença adotante)$/.test(o||'')}/* 24/12 16h26: o que ninguém programa */
 function semOb(m){return m.s==1&&m.q=='Luto'}
 function dica(q){return q=='Operação'?'Qual operação?':q=='Curso'?'Qual curso e onde?':q=='Licença'?'Escolha o tipo da licença':q=='Dispensa'?'Escolha o tipo da dispensa':q=='Outro'?'Qual afastamento?':q=='Outro órgão'?'Qual órgão, e o ofício ou o BG':q=='Outra'?'Qual restrição? Não informe doença':''}
@@ -876,14 +876,14 @@ function LIC(v,q){return '<option value="">Escolha</option>'+TPS[q||'Licença'].
 /* 22/12 17h20: o militar pode ter mais de um afastamento lançado. m.px = o mais próximo; m.pxs = os outros, em ordem de data */
 var PJ=0,PXB=null;
 /* 22/12 18h33 (Jairo): férias de exercício anterior. x[4] = o ano do exercício; vazio = plano de 2027. Tirar duas no ano: um lançamento de cada exercício. Mudança do plano: substitui o lançamento de 2027 que já existe */
-function nPx(x){return x[0]+(x[4]?' '+x[4]:'')}function ePl(x){return x[0]=='Férias'&&!x[4]}
+function nPx(x){return x[0]+(x[4]?', exercício '+MFEX(x[4]):'')}function ePl(x){return x[0]=='Férias'&&!x[4]}
 function pxs(m){return (m.px?[m.px]:[]).concat(m.pxs||[])}
 function poePx(m,l){l.sort(function(a,b){return a[1]<b[1]?-1:a[1]>b[1]?1:0});m.px=l[0]||null;m.pxs=l.slice(1)}
 function antPx(m){return {px:m.px,pxs:m.pxs,fn:m.fn,fx:m.fx,fd:m.fd}}
 function abreP(b,jj){var m=D[b.dataset.px],l=pxs(m),j=jj===undefined?+b.dataset.j||0:jj,x=l[j]||['','','',''],p=$('#pa'),ed=!!l[j];fechaP();PM=m;PJ=j;PXB=b;AB=Date.now();b.classList.add('ab');
- p.innerHTML='<button id="pf" aria-label="Fechar">✕</button><h2>'+m.p+femT(m)+' '+esc(m.n)+'</h2><p>'+(ed?'Já agendado. Mude o que precisar.':l.length?'Mais um afastamento':'Próximo afastamento')+'</p>'+(l.length?'<div class="pxt">'+l.map(function(y,i){return '<button data-pt="'+i+'" aria-pressed="'+(i==j)+'">'+nPx(y)+' '+brY(y[1])+'</button>'}).join('')+'<button data-pt="'+l.length+'" aria-pressed="'+!ed+'">＋ Outro</button></div>':'')+'<label>Qual<select id="pq"><option value="">Escolha</option>'+QL[1].filter(function(q){return q!='Luto'}).map(function(q){return '<option'+(q==x[0]||q=='Dispensa'&&x[0]=='Dispensa especial'?' selected':'')+'>'+q+'</option>'}).join('')+'</select></label><label id="pel" hidden>De qual exercício?<select id="pe"><option value="">Escolha</option><option value="2027">2027 (mudança do plano atual)</option>'+[2026,2025,2024].map(function(y){return '<option value="'+y+'">'+y+' (exercício anterior)</option>'}).join('')+'</select></label><label id="ppl" hidden>Período<select id="pp">'+pers(m).map(function(i){return '<option value="'+i+'">'+(i+1)+'º · '+PF[i]+(i==m.fe?' (no plano)':'')+'</option>'}).join('')+'<option value="x">Outras datas</option></select></label><div class="du" id="pdu"><label><span id="psl">Sai em</span><input type="date" id="ps" min="2026-12-22" value="'+x[1]+'"></label><label><span id="pvl">Volta em</span><input type="date" id="pv" value="'+x[2]+'"></label></div><label id="pdl" hidden><input type="checkbox" id="pde"'+(l.some(dLk(m))?' checked':'')+'><span>Vai tirar a dispensa especial em seguida<small id="pdt"></small></span></label><p id="ppn" class="av2" hidden></p><label id="pol">Observação<textarea id="po" maxlength="200" rows="2">'+esc(x[3]||'')+'</textarea></label>'+PRB+'<p class="av2" id="pon" hidden>Dispensa médica: só o tipo e as datas. Sem observação.</p><p id="pm" role="alert"></p><div class="ac">'+(ed?'<button id="pt">Não vai mais sair</button>':'')+'<button class="ok" id="pg">'+(ed?'Salvar':'Agendar')+'</button></div>';
+ p.innerHTML='<button id="pf" aria-label="Fechar">✕</button><h2>'+m.p+femT(m)+' '+esc(m.n)+'</h2><p>'+(ed?'Já agendado. Mude o que precisar.':l.length?'Mais um afastamento':'Próximo afastamento')+'</p>'+(l.length?'<div class="pxt">'+l.map(function(y,i){return '<button data-pt="'+i+'" aria-pressed="'+(i==j)+'">'+nPx(y)+' '+brY(y[1])+'</button>'}).join('')+'<button data-pt="'+l.length+'" aria-pressed="'+!ed+'">＋ Outro</button></div>':'')+'<label>Qual<select id="pq"><option value="">Escolha</option>'+QL[1].filter(function(q){return q!='Luto'}).map(function(q){return '<option'+(q==x[0]||q=='Dispensa'&&x[0]=='Dispensa especial'?' selected':'')+'>'+q+'</option>'}).join('')+'</select></label><label id="pel" hidden>De qual exercício?<select id="pe"><option value="">Escolha</option><option value="2027">2026 (atual, mudança do plano de 2027)</option>'+[2026,2025].map(function(y){return '<option value="'+y+'">'+MFEX(y)+' (exercício anterior)</option>'}).join('')+'</select></label><label id="ppl" hidden>Período<select id="pp">'+pers(m).map(function(i){return '<option value="'+i+'">'+(i+1)+'º · '+PF[i]+(i==m.fe?' (no plano)':'')+'</option>'}).join('')+'<option value="x">Outras datas</option></select></label><div class="du" id="pdu"><label><span id="psl">Sai em</span><input type="date" id="ps" min="2026-12-22" value="'+x[1]+'"></label><label><span id="pvl">Volta em</span><input type="date" id="pv" value="'+x[2]+'"></label></div><label id="pdl" hidden><input type="checkbox" id="pde"'+(l.some(dLk(m))?' checked':'')+'><span>Vai tirar a dispensa especial em seguida<small id="pdt"></small></span></label><p id="ppn" class="av2" hidden></p><label id="pol">Observação<textarea id="po" maxlength="200" rows="2">'+esc(x[3]||'')+'</textarea></label>'+PRB+'<p class="av2" id="pon" hidden>Dispensa médica: só o tipo e as datas. Sem observação.</p><p id="pm" role="alert"></p><div class="ac">'+(ed?'<button id="pt">Não vai mais sair</button>':'')+'<button class="ok" id="pg">'+(ed?'Salvar':'Agendar')+'</button></div>';
  var pi=x[0]=='Férias'?pers(m).filter(function(i){return pIso(i)[0]==x[1]&&pIso(i)[1]==x[2]})[0]:m.fn===''?m.fe:m.fn;$('#pp').value=pi===undefined||pers(m).indexOf(pi)<0&&pi!=='x'?'x':pi;if(x[0]!='Férias'&&m.fn==='x')p.dataset.fx=m.fx.join();else delete p.dataset.fx;
- var j7=l.some(ePl);$('#pe').value=ed&&x[0]=='Férias'?x[4]||'2027':j7?'':'2027';if(!j7||ed&&ePl(x))$('#pe').options[1].textContent='2027 (plano atual)';
+ var j7=l.some(ePl);$('#pe').value=ed&&x[0]=='Férias'?x[4]||'2027':j7?'':'2027';if(!j7||ed&&ePl(x))$('#pe').options[1].textContent='2026 (atual, plano de 2027)';
  if(x[0]=='Dispensa especial')$('#po').value='Dispensa especial';mObs();mPer();poe(p,b);$('#pq').focus()}
 /* 22/12 17h15: Férias se lança pelo período do plano; "Outras datas" quando for diferente, e aí vira mudança que aguarda BG */
 function cnhT(c){return c.length>3?'não tem CNH':'CNH '+c}
@@ -947,7 +947,7 @@ function someA(t){clearTimeout(TM);TM=setTimeout(function(){$('#av').hidden=true
 $('#av').addEventListener('mouseenter',function(){clearTimeout(TM)});$('#av').addEventListener('mouseleave',function(){someA(10000)});$('#av').addEventListener('click',function(e){if(e.target.id=='avx'){e.stopPropagation();$('#av').hidden=true}});
 function guarda(){var q=$('#pq').value,a=$('#ps').value,b=$('#pv').value,o=$('#po').value.trim(),f=[];if(q=='Dispensa'&&o=='Dispensa especial'){q=o;o=''}['pq','pe','pp','ps','pv','po','pde'].forEach(function(i){$('#'+i).classList.remove('fa')});var fa=function(i,t){$('#'+i).classList.add('fa');f.push(t)},F=q=='Férias',ex=F?$('#pe').value:'',an7=F&&ex&&ex!='2027',k=F&&!an7?$('#pp').value:'';if(k&&k!='x'){a=pIso(+k)[0];b=pIso(+k)[1]}
  if(!q)fa('pq','Escolha qual.');if(F&&!ex)fa('pe','Diga de qual exercício são as férias.');if(!a)fa('ps',F?'Diga o primeiro dia.':'Diga quando sai.');else if(a<=HJ)fa('ps',F?'O primeiro dia tem que ser depois de hoje.':'A saída tem que ser depois de hoje.');if(!b)fa('pv',F?'Diga o último dia.':'Diga quando volta, mesmo que seja provável.');else if(a&&b<a)fa('pv',F?'O último dia é antes do primeiro.':'A volta é antes da saída.');if(dica(q)&&o.length<3)fa('po',dica(q));
- var l=pxs(PM),lk=dLk(PM),tr=F&&!an7,ou=l.filter(function(y,i){return i!=PJ&&!(tr&&(ePl(y)||lk(y)))}),de=tr&&$('#pde').checked&&b?['Dispensa especial',dMs(b,1),dMs(b,15),'']:null;if(!f.length&&q=='Dispensa especial'&&b>dMs(a,14))fa('pv','A dispensa especial é de até 15 dias.');if(!f.length&&an7){if(ou.some(function(y){return y[4]==ex}))fa('pe','As férias de '+ex+' já estão lançadas. Mude no lançamento que já existe.');else{var d7=fDt(PM);if(!ou.some(ePl)&&a<=d7[1]&&b>=d7[0])fa('ps','Cruza com as férias do plano 2027, de '+brR(d7[0],d7[1])+'.')}}if(!f.length){var ch=ou.filter(function(y){return a<=y[2]&&b>=y[1]&&!cuF(q,y)&&!(cuQ(q)&&lk(y))})[0];if(ch)fa(F&&k!='x'?'pp':'ps','Nessas datas já tem '+nPx(ch)+', de '+brR(ch[1],ch[2])+'.');else if(de){ch=ou.filter(function(y){return de[1]<=y[2]&&de[2]>=y[1]})[0];if(ch)fa('pde','A dispensa cruza com '+nPx(ch)+', de '+brR(ch[1],ch[2])+'.')}}
+ var l=pxs(PM),lk=dLk(PM),tr=F&&!an7,ou=l.filter(function(y,i){return i!=PJ&&!(tr&&(ePl(y)||lk(y)))}),de=tr&&$('#pde').checked&&b?['Dispensa especial',dMs(b,1),dMs(b,15),'']:null;if(!f.length&&q=='Dispensa especial'&&b>dMs(a,14))fa('pv','A dispensa especial é de até 15 dias.');if(!f.length&&an7){if(ou.some(function(y){return y[4]==ex}))fa('pe','As férias do exercício '+MFEX(ex)+' já estão lançadas. Mude no lançamento que já existe.');else{var d7=fDt(PM);if(!ou.some(ePl)&&a<=d7[1]&&b>=d7[0])fa('ps','Cruza com as férias do plano 2027, de '+brR(d7[0],d7[1])+'.')}}if(!f.length){var ch=ou.filter(function(y){return a<=y[2]&&b>=y[1]&&!cuF(q,y)&&!(cuQ(q)&&lk(y))})[0];if(ch)fa(F&&k!='x'?'pp':'ps','Nessas datas já tem '+nPx(ch)+', de '+brR(ch[1],ch[2])+'.');else if(de){ch=ou.filter(function(y){return de[1]<=y[2]&&de[2]>=y[1]})[0];if(ch)fa('pde','A dispensa cruza com '+nPx(ch)+', de '+brR(ch[1],ch[2])+'.')}}
  if(f.length){$('#pm').textContent=f[0];return}var m=PM,v=antPx(m),di=0;if(tr){var no=pIso(m.fe);if(a==no[0]&&b==no[1]){m.fn='';m.fx=null;m.fd=''}else{di=1;var ig=pers(m).filter(function(i){return pIso(i)[0]==a&&pIso(i)[1]==b})[0];m.fn=ig===undefined?'x':ig;m.fx=ig===undefined?[a,b]:null;if(m.fe===''&&ig!==undefined){v.fe='';m.fe=ig;m.fn='';di=0}}}ou.push([q,a,b,o].concat(an7?[ex]:[]));if(de)ou.push(de);poePx(m,ou);fechaP();des();avisa(m.p+' '+esc(m.n)+': '+(F?'férias '+(an7?'de '+ex+', ':'')+'de '+brR(a,b)+(di?', aguarda BG':'')+(de?'. Dispensa especial até '+brY(de[2]):'')+'.':q+' em '+brY(a)+'.'),m,v,'ed')}
 function contas(){var a=$('#fs').value;$('#fs').innerHTML='<option value="">Todas as situações · '+D.length+'</option>'+S.map(function(s,i){return '<option value="'+i+'">'+s+' · '+D.filter(function(m){return m.s==i}).length+'</option>'}).join('');$('#fs').value=a}
 function tam(){var w=innerWidth;document.documentElement.style.setProperty('--z',w>860&&w<1366?Math.max(w/1366,Math.min(.9,w/1218)):1)/* 24/12 15h20: antes encolhia até 0,8 e quem usa o Windows em 125% perdia a letra maior */;if(w!=tam.w){tam.w=w;$('#pop').hidden=true;fechaP()}if(cel1!=w<861){cel1=w<861;des()}}
@@ -1001,7 +1001,7 @@ function gNm(x){return x=='~'?'Em branco':x=='+'?'Preenchida':x}
 /* 24/12 17h31 (Jairo): já tirou, não tirou as férias de 2026. Quem está de férias de 2026 hoje fica só em De férias hoje */function f6K(m){return ferH(m)&&m.ex=='2026'?'':m.f6=='Sim'?'s':m.f6=='Não'?'n':m.f6?'d':'?'}var F6N={s:'Já tirou',n:'Não tirou',d:'Sem direito ainda','?':'Falta informar'};function ferK(m){return m.fn!==''?'x':m.fe===undefined||m.fe===''?'':''+m.fe}function ferH(m){return m.s==1&&m.q=='Férias'}
 /* 20h01 (Jairo): saber se as férias são de hoje ou previstas. h = de férias hoje, pela Situação */
 /* 24/12 17h36 (Jairo): exercício anterior = férias tiradas num ano depois do exercício delas, hoje ou agendadas */
-function ferA(m){var r=pxs(m).filter(function(y){return y[0]=='Férias'&&y[4]&&y[4]<y[1].slice(0,4)}).map(function(y){return y[4]+', '+brR(y[1],y[2])});if(ferH(m)&&m.ex&&m.ex<HJ.slice(0,4))r.unshift(m.ex+', hoje'+(m.ate?', até '+m.ate:''));return r}
+function ferA(m){var r=pxs(m).filter(function(y){return y[0]=='Férias'&&y[4]&&y[4]<y[1].slice(0,4)}).map(function(y){return MFEX(y[4])+', '+brR(y[1],y[2])});if(ferH(m)&&m.ex&&m.ex<HJ.slice(0,4))r.unshift(MFEX(m.ex)+', hoje'+(m.ate?', até '+m.ate:''));return r}
 function ferV(m){return !!(FI.p.h&&ferH(m)||FI.p.a&&ferA(m).length||FI.p[ferK(m)])}
 function ferC(m){var r=[],d;if(FI.p.h&&ferH(m))r.push('Hoje'+(m.ate?', até '+m.ate:''));if(FI.p.a)r=r.concat(ferA(m).map(function(x){return 'Exercício '+x}));if(FI.p[ferK(m)]&&ferK(m)!==''){d=fDt(m);r.push((FI.p.h?'Plano, ':'')+br(d[0])+' a '+br(d[1])+(m.fn===''?'':' *'))}return r.join('<br>')}
 /* 20h03 (Jairo): os filtros se cruzam. Dentro do mesmo grupo soma (B ou AD); entre grupos, só quem atende a todos. A quantidade ao lado já conta com o que está marcado nos outros grupos */
@@ -1024,7 +1024,7 @@ var kV=$('#vk'),kG=kV.hidden?[]:[].filter.call(kV.querySelectorAll('details[open
 $('#vm').hidden=MP||!!K;$('#q2').hidden=!FM;$('#vm').innerHTML=[['','Por antiguidade','Todos, na ordem do pecúlio'],['s','Por situação','Todos, separados por situação. Dentro de cada uma, por antiguidade']]/* 26/12 15h02 (Jairo): "se já tem filtro de unidade, o botão Por unidade sobra" */.map(function(x){return '<button data-vf="'+x[0]+'" title="'+x[2]+'" aria-pressed="'+(VF==x[0])+'">'+x[1]+'</button>'}).join('');
 var L=l.map(function(m,x){return '<tbody>'+(gs&&(!x||gk(l[x-1])!=gk(m))?'<tr class="gp"><td colspan="'+T.length+'">'+(VF=='u'?m.un:S[m.s])+' <span>'+l.filter(function(y){return gk(y)==gk(m)}).length+'</span></td></tr>':'')+'<tr>'+CO.map(function(c){return '<td'+(c[4]?' class="'+(c[4]==1?'qb':c[4])+'"':'')+'>'+c[3](m)+'</td>'}).join('')+'</tr>'+(temO&&m.ob.length>LO?'<tr class="oo"><td></td><td colspan="'+(T.length-1)+'"><b>Observação:</b> '+esc(m.ob)+'</td></tr>':'')+'</tbody>'});
 var dn=$('#nd2').value.trim(),dt=$('#nt2').value.trim();nomes();var tf=FM&&nf?'<b class="tfi">'+dvTx(fi).concat([fi.x.length?'Sexo: '+fi.x.join(', '):'',fi.f.length?'Função: '+fi.f.map(esc).join(', '):'',fi.c.length?'CNH: '+fi.c.map(function(x){return x=='Falta informar'?'falta informar':x}).join(', '):'',fi.y.length?'Férias de 2026: '+fi.y.map(function(x){return F6N[x].toLowerCase()}).join(', '):'',FI.p.h?'De férias hoje':'',FI.p.a?'Férias de exercício anterior':'',fi.p.some(function(x){return x!='h'&&x!='a'})?'Plano de férias: '+fi.p.filter(function(x){return x!='h'&&x!='a'}).map(function(x){return ferN(x).toLowerCase()}).join(', '):''].concat(gKs().map(function(k){return fi[k].length?esc(C[k][0])+': '+fi[k].map(function(x){return esc(x=='~'||x=='+'?gNm(x).toLowerCase():x)}).join(', '):''}))).filter(Boolean).join(' · ')+'</b>':'';
-var folha=function(tr,i,n,u){return '<section class="fo'+(ma?' ma':'')+(MP?' pe':'')+(ret?' re':'')+(kz<1?' kz" style="--kz:'+kz.toFixed(4):'')+'"><div><header><img src="'+document.querySelector('.topo img').src+'" alt=""><div><b>'+(K?esc(K.nm)+(K.un?' · '+K.un:''):(MP?'Pecúlio por antiguidade':'Mapa da Força')+' · 0º GBM'+(l.length==D.length?'':' · '+l.length+' de '+D.length+' militares'))+'</b><span>'+(K?K.sub:'Último Conferi: '+VS[0].d+', '+VS[0].h+'. '+(ret?'<i></i>':'')+'Último lançamento: 21/12/2026, 9h05, por SD Dayse.')+'</span></div><div class="rs">'+(K?K.tot:(MP?'Oficiais: <strong>'+l.filter(ofi).length+'</strong> &nbsp; Praças: <strong>'+l.filter(function(m){return !ofi(m)}).length+'</strong> &nbsp; FEM: <strong>'+l.filter(function(m){return m.fem}).length+'</strong>':S.map(function(x,s){return x+': <strong>'+l.filter(function(m){return m.s==s}).length+'</strong>'}).join(' &nbsp; '))+'<br>Total: <strong>'+l.length+'</strong>')+'</div></header>'+(i==0&&(dn||dt||tf)?'<div class="tx">'+tf+(dn?'<b>'+esc(dn)+'</b>':'')+esc(dt)+'</div>':'')+'</div><table><colgroup>'+W.map(function(w){return '<col'+(w?' style="width:'+w+'px"':'')+'>'}).join('')+'</colgroup><thead><tr>'+T.map(function(t,i){return '<th'+(CO[i][4]=='rt'?' class="rt"':'')+'>'+t+'</th>'}).join('')+'</tr></thead>'+(l.length||!FM?tr.join(''):'<tbody><tr><td class="vzf" colspan="'+T.length+'">'+(nf?'Ninguém atende a todos os filtros marcados.':'Ninguém com esse nome ou matrícula.')+'</td></tr></tbody>')+'</table>'+(u&&as.length?'<div class="as">'+as.map(function(x){return '<div><strong>'+esc($('#'+x[1]).value.trim())+'</strong>'+x[2]+' do 0º GBM</div>'}).join('')+'</div>':'<div></div>')+'<footer><span><b>Gerado pelo Mapa da Força em 21/12/2026, às 9h12.</b>'+(ast?' &nbsp; * Mudança de férias pedida, aguarda BG.':'')+'</span><span>Página '+(i+1)+' de '+n+'</span></footer></section>'};
+var folha=function(tr,i,n,u){return '<section class="fo'+(ma?' ma':'')+(MP?' pe':'')+(ret?' re':'')+(kz<1?' kz" style="--kz:'+kz.toFixed(4):'')+'"><div><header><img src="'+document.querySelector('.topo img').src+'" alt=""><div><b>'+(K?esc(K.nm)+(K.un?' · '+K.un:''):(MP?'Pecúlio por antiguidade':'Mapa da Força')+' · 0º GBM'+(l.length==D.length?'':' · '+l.length+' de '+D.length+' militares'))+'</b><span>'+(K?K.sub:(VS[0].w?'Último Conferi: '+VS[0].d+', '+VS[0].h+'. ':'Ainda sem Conferi no sistema. ')+(ret?'<i></i>':'')+(window.MF_UL||''))+'</span></div><div class="rs">'+(K?K.tot:(MP?'Oficiais: <strong>'+l.filter(ofi).length+'</strong> &nbsp; Praças: <strong>'+l.filter(function(m){return !ofi(m)}).length+'</strong> &nbsp; FEM: <strong>'+l.filter(function(m){return m.fem}).length+'</strong>':S.map(function(x,s){return x+': <strong>'+l.filter(function(m){return m.s==s}).length+'</strong>'}).join(' &nbsp; '))+'<br>Total: <strong>'+l.length+'</strong>')+'</div></header>'+(i==0&&(dn||dt||tf)?'<div class="tx">'+tf+(dn?'<b>'+esc(dn)+'</b>':'')+esc(dt)+'</div>':'')+'</div><table><colgroup>'+W.map(function(w){return '<col'+(w?' style="width:'+w+'px"':'')+'>'}).join('')+'</colgroup><thead><tr>'+T.map(function(t,i){return '<th'+(CO[i][4]=='rt'?' class="rt"':'')+'>'+t+'</th>'}).join('')+'</tr></thead>'+(l.length||!FM?tr.join(''):'<tbody><tr><td class="vzf" colspan="'+T.length+'">'+(nf?'Ninguém atende a todos os filtros marcados.':'Ninguém com esse nome ou matrícula.')+'</td></tr></tbody>')+'</table>'+(u&&as.length?'<div class="as">'+as.map(function(x){return '<div><strong>'+esc($('#'+x[1]).value.trim())+'</strong>'+x[2]+' do 0º GBM</div>'}).join('')+'</div>':'<div></div>')+'<footer><span><b>Gerado pelo Mapa da Força em '+MFBR(HJ)+', às '+MFHR()+'.</b>'+(ast?' &nbsp; * Mudança de férias pedida, aguarda BG.':'')+'</span><span>Página '+(i+1)+' de '+n+'</span></footer></section>'};
 document.documentElement.style.setProperty('--fz',1/z);
 /* mede a altura de cada militar em tamanho real e reparte nas folhas */
 $('#vf').innerHTML=folha(L,0,1,false);var fo=$('#vf .fo'),AX=ret?198:0,es=(ret?1123:794)/fo.getBoundingClientRect().height,al=[].map.call(fo.querySelectorAll('tbody'),function(r){return r.getBoundingClientRect().height*es}),pg=[[]],h=0,cb=(ma?632:638)+AX,ca=(ma?556:566)+AX,tq=fo.querySelector('.tx'),tH=tq?tq.getBoundingClientRect().height*es:0;
@@ -1047,7 +1047,7 @@ function edita(a){if(a)abreC(false);$('#ve').hidden=!a;$('#ved').setAttribute('a
 function abreV(p,k){KD=k||null;$('#asl').checked=false;MP=p;edita(false);abreC(false);PO={};limpaF();if(p){PO={c3:1,c4:1};$('#vmo').after($('#vkw'))}else $('#vmo').before($('#vkw'));$('#q2').value=$('#nd2').value=$('#nt2').value='';VF='';fechaP();dorme();$('#vp').hidden=false;document.body.classList.add('vp');document.documentElement.style.overflow='hidden';folhas();$('#vf').scrollTop=0;$('#vx').focus({preventScroll:true})}
 function fechaV(){$('#vp').hidden=true;document.body.classList.remove('vp');document.documentElement.style.overflow='';$('#av').hidden=true;$(KD?'[data-cp]':MP?innerWidth>860?'[data-t="Pecúlio"]':'#abre':'#pdf').focus({preventScroll:true})}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='pdf')abreV(false);if(b.id=='vco'&&b.getAttribute('aria-disabled')!='true'){edita(false);abreC($('#vk').hidden)}if(b.dataset.pm){var pm=b.dataset.pm,fp=FI.p;PO={};limpaF();FI.p=fp;/* férias vale nos dois modos */abreC(false);$('#vk').innerHTML='';if(pm=='b')BAS.forEach(function(k){PO[k]=1});folhas();$('[data-pm='+pm+']').focus()}if(b.id=='ved'){edita($('#ve').hidden);if(!$('#ve').hidden)$('#nc2').focus()}if(b.id=='vpr'){edita(false);$('#ved').focus()}if(b.id=='vx')fechaV();if(b.dataset.vf!=null){VF=b.dataset.vf;folhas();$('#vf').scrollTop=0;$('[data-vf="'+VF+'"]').focus({preventScroll:true})}
-if(b.id=='vb'||b.id=='vi'){try{window.print()}catch(x){}$('#av').textContent=b.id=='vi'?'No espelho não imprime. No sistema, abre a janela para escolher a impressora.':'No espelho o PDF não baixa. No sistema, este botão baixa o arquivo.';$('#av').style.zIndex=16;$('#av').hidden=false;clearTimeout(TM);TM=setTimeout(function(){$('#av').hidden=true},6000)}});
+if(b.id=='vb'||b.id=='vi'){var tt=document.title;document.title=(MP?'Pecúlio':'Mapa da Força')+' '+((window.MF_EU||{}).obm||'')+' '+MFBR(HJ).replace(/\//g,'-');if(b.id=='vb'){$('#av').textContent='Na janela que abriu, em Destino, escolha “Salvar como PDF”.';$('#av').style.zIndex=16;$('#av').hidden=false;clearTimeout(TM);TM=setTimeout(function(){$('#av').hidden=true},8000)}setTimeout(function(){try{window.print()}catch(x){}document.title=tt},80)}});
 document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!$('#vp').hidden){if(!$('#vk').hidden){abreC(false);$('#vco').focus()}else fechaV()}});addEventListener('resize',function(){if(!$('#vp').hidden)folhas()});
 /* Conferi: resumo do que mudou, confirmar, versões e voltar por militar */
 var CK=['s','q','de','ate','ob','px','pxs','f','c','fn','fx','fd','fe','sd'],copia=function(){return D.map(function(m){var o={};CK.forEach(function(k){o[k]=m[k]});return o})},
@@ -1084,20 +1084,20 @@ function mudou(a,b){return D.map(function(m,i){return [i,difs(a[i],b[i],m)]}).fi
 /* 24/12 13h20 (Jairo: sim): até as 10h corrige e faz o Conferi de novo, vale o último; às 10h fecha e o que mudar entra no da segunda seguinte; quem não fez ainda pode fazer, marcado como atrasado. TARDE: horário de mentira, só no espelho */
 var TARDE=false,HRX=0,HRG=null;
 /* só no espelho: monta cada momento do Conferi. Nos exemplos já feitos, as voltas vencidas entram como resolvidas; em A fazer tudo volta */
-function simH(k){if(!HRG)HRG={d:copia(),v:VS.slice(),s:SAI.slice()};D.forEach(function(m,i){if(HRG.d[i])CK.forEach(function(c){m[c]=HRG.d[i][c]})});VS=HRG.v.slice();SAI=HRG.s.slice();HRX=k;TARDE=k>1;CO=false;RC='';NT=0;if(!k)HRG=null;else{D.forEach(function(m){if(venc(m)){m.s=0;m.q=m.de=m.ate=m.ob=''}});if(k!=3){if(VS[0].d=='21/12/2026')VS.shift();VS.unshift({d:'21/12/2026',h:k==4?'10h05':'9h12',at:k==4,nv:1,w:'SD Dayse',s:copia(),rc:'',nt:0,sa:SAI.map(function(o){return o.m.n})});SAI=[]}else if(VS[0].d=='21/12/2026')VS.shift()}des();conf()}
-function conf(){if(CED&&(!D[CED.i]||/^[fc]$/.test(CED.k)&&D[CED.i][CED.k]!=CED.v))CED=null;var U=VS[0],hoje=U.d=='21/12/2026',fec=hoje&&(TARDE||U.at),h='',r='';if(fec)CO=false;$('#pn').textContent=CV=='h'?'Segunda, 21/12, até 10h':'';
+function simH(k){if(!HRG)HRG={d:copia(),v:VS.slice(),s:SAI.slice()};D.forEach(function(m,i){if(HRG.d[i])CK.forEach(function(c){m[c]=HRG.d[i][c]})});VS=HRG.v.slice();SAI=HRG.s.slice();HRX=k;TARDE=k>1;CO=false;RC='';NT=0;if(!k)HRG=null;else{D.forEach(function(m){if(venc(m)){m.s=0;m.q=m.de=m.ate=m.ob=''}});if(k!=3){if(VS[0].d==CFD)VS.shift();VS.unshift({d:CFD,h:k==4?'10h05':'9h12',at:k==4,nv:1,w:'SD Dayse',s:copia(),rc:'',nt:0,sa:SAI.map(function(o){return o.m.n})});SAI=[]}else if(VS[0].d==CFD)VS.shift()}des();conf()}
+function conf(){if(CED&&(!D[CED.i]||/^[fc]$/.test(CED.k)&&D[CED.i][CED.k]!=CED.v))CED=null;var U=VS[0],hoje=U.d==CFD,fec=hoje&&(TARDE||U.at),h='',r='';if(fec)CO=false;$('#pn').textContent=CV=='h'?CFT:'';
 $('#cft').innerHTML=(CV=='h'?'<span class="hrm" role="group" aria-label="Exemplos, só no espelho"><i>Só no espelho</i>'+['A fazer','Feito às 9h12','Fechou às 10h','Não fez até as 10h','Feito às 10h05'].map(function(x,i){return '<button data-hr="'+i+'" aria-pressed="'+(HRX==i)+'">'+x+'</button>'}).join('')+'</span>':'');
 if(CV=='h'){var mu=mudou(U.s,D),nm=mu.length+SAI.length,G=pends().filter(function(k){return k[1].length}),ob=G.filter(function(k){return k[2]}),op=G.filter(function(k){return !k[2]}),so=function(l){return l.reduce(function(a,k){return a+k[1].length},0)},no=so(ob),np=so(op);if(no)CO=false;
-h=(no?'<section class="cfo"><b>'+(fec?'Para resolver até o Conferi de 28/12: ':'Resolva para liberar o Conferi: ')+no+(no>1?' militares':' militar')+'</b><table class="ct"><colgroup><col style="width:190px"><col><col style="width:390px"></colgroup><tbody>'+ob.map(function(k){return k[1].map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td><td>'+l[2]+'</td></tr>'}).join('')}).join('')+'</tbody></table></section>':'')+
+h=(no?'<section class="cfo"><b>'+(fec?'Para resolver até o Conferi da próxima semana: ':'Resolva para liberar o Conferi: ')+no+(no>1?' militares':' militar')+'</b><table class="ct"><colgroup><col style="width:190px"><col><col style="width:390px"></colgroup><tbody>'+ob.map(function(k){return k[1].map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td><td>'+l[2]+'</td></tr>'}).join('')}).join('')+'</tbody></table></section>':'')+
 (np?'<div class="cfn"><span><b>Só aviso, não impede:</b> '+op.map(function(k){return k[0].toLowerCase().replace('cnh','CNH')+', '+k[1].length}).join('; ')+'.</span><button class="vo" data-pdv title="Abrir as pendências">Ver pendências</button></div>':'')+
 (function(){var na=mu.filter(function(x){return AUTO[x[0]]&&!D[x[0]].s}).length;return na?'<div class="cfn"><span><b>'+na+(na>1?' voltaram sozinhos':' voltou sozinho')+':</b> operação, baixa ou férias com a data vencida. Se alguém continua fora, use "Desfazer" e prorrogue.</span></div>':''})()+cinco(U.s.concat(SAI.map(function(o){return o.vs[0]})),D)+
-'<h2>'+(nm?nm+(nm>1?' militares mudaram':' militar mudou'):'Nenhuma mudança')+(hoje?' depois do Conferi de hoje':' desde o último Conferi')+'</h2><p>'+(hoje?'Hoje':U.d)+', '+U.h+', por '+U.w+'.'+(nm?'<span class="cei"> Editar corrige aqui mesmo. Desfazer volta o militar ao último Conferi.</span>':hoje?'':' O que você mudar em Atualizar aparece aqui.')+'</p>'+
-(nm?'<table class="ct"><colgroup><col style="width:190px"><col><col style="width:178px"><col style="width:160px"></colgroup><thead><tr><th>Militar</th><th>O que mudou</th><th>Quem lançou</th><th></th></tr></thead><tbody>'+mu.map(function(x){return '<tr data-cx="'+x[0]+'"><td>'+nomeM(D[x[0]])+'</td><td>'+mudL(x,U.s[x[0]])+'</td><td class="qm">'+quem(x[0])+'</td><td>'+(U.s[x[0]]?'<button class="vo" data-vo="'+x[0]+'" title="Volta este militar ao que era no último Conferi">'+(x[1].length>1?'Desfazer tudo':'Desfazer')+'</button>':'<button class="vo" data-tc="'+x[0]+'" title="Tira da lista quem foi lançado por engano">Desfazer chegada</button>')+'</td></tr>'}).join('')+SAI.map(function(o,j){return '<tr><td>'+nomeM(o.m)+'</td><td><div class="li"><b>Saiu do GBM</b> em '+brY(o.d)+'. Foi para: <span class="nt">'+o.q+'</span>.</div></td><td class="qm">SD Dayse, hoje, 9h12</td><td><button class="vo" data-ts="'+j+'" title="Põe de volta na lista quem foi tirado por engano">Desfazer saída</button></td></tr>'}).join('')+'</tbody></table>':'');
+'<h2>'+(nm?nm+(nm>1?' militares mudaram':' militar mudou'):'Nenhuma mudança')+(hoje?' depois do Conferi desta semana':U.w?' desde o último Conferi':' desde a carga inicial')+'</h2><p>'+(U.w?(U.d==MFBR(HJ)?'Hoje':U.d)+', '+U.h+', por '+U.w+'.':'Este GBM ainda não fez o Conferi no sistema. Abaixo, o que mudou desde a carga inicial.')+(nm?'<span class="cei"> Editar corrige aqui mesmo. Desfazer volta o militar ao último Conferi.</span>':hoje?'':' O que você mudar em Atualizar aparece aqui.')+'</p>'+
+(nm?'<table class="ct"><colgroup><col style="width:190px"><col><col style="width:178px"><col style="width:160px"></colgroup><thead><tr><th>Militar</th><th>O que mudou</th><th>Quem lançou</th><th></th></tr></thead><tbody>'+mu.map(function(x){return '<tr data-cx="'+x[0]+'"><td>'+nomeM(D[x[0]])+'</td><td>'+mudL(x,U.s[x[0]])+'</td><td class="qm">'+quem(x[0])+'</td><td>'+(U.s[x[0]]?'<button class="vo" data-vo="'+x[0]+'" title="Volta este militar ao que era no último Conferi">'+(x[1].length>1?'Desfazer tudo':'Desfazer')+'</button>':'<button class="vo" data-tc="'+x[0]+'" title="Tira da lista quem foi lançado por engano">Desfazer chegada</button>')+'</td></tr>'}).join('')+SAI.map(function(o,j){return '<tr><td>'+nomeM(o.m)+'</td><td><div class="li"><b>Saiu do GBM</b> em '+brY(o.d)+'. Foi para: <span class="nt">'+o.q+'</span>.</div></td><td class="qm">'+(window.MF_EU?esc(MF_EU.nome)+', hoje':'')+'</td><td><button class="vo" data-ts="'+j+'" title="Põe de volta na lista quem foi tirado por engano">Desfazer saída</button></td></tr>'}).join('')+'</tbody></table>':'');
 var ic='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="m6.600 10.200 2.300 2.300 4.500-4.700"/></svg>',cb=function(t,s,x,k){return '<div class="cfr'+(k||'')+'"><div role="status"><b>'+t+'</b><span>'+s+'</span></div>'+x+'</div>'},bt='<button class="bt cfi" id="cfi"'+(no?' aria-disabled="true"':'')+' title="'+(no?'Resolva primeiro as pendências obrigatórias':'Fazer o Conferi da semana')+'">'+ic+(hoje?'Conferi de novo':'Conferi')+'</button>',fal=''/* 24/12: a caixa logo abaixo já diz quantas faltam */;
-r=fec?cb('✓ Conferi feito às '+U.h+(U.at?', com atraso':''),'Por '+U.w+'. '+(U.at?'Perde ponto no placar. ':'Fechou às 10h. ')+'O que mudar agora entra no Conferi de 28/12.'+(fbV(U)?'</span><span>Obrigado pelo feedback. '+fbV(U)+'.':''),'',U.at?' ok atr':' ok'):
+r=fec?cb('✓ Conferi feito '+(U.d==MFBR(HJ)?'':'em '+U.d.slice(0,5)+', ')+'às '+U.h+(U.at?', com atraso':''),'Por '+U.w+'. '+(U.at?'Perde ponto no placar. ':'Fechou às 10h. ')+'O que mudar agora entra no Conferi da próxima semana.'+(fbV(U)?'</span><span>Obrigado pelo feedback. '+fbV(U)+'.':''),'',U.at?' ok atr':' ok'):
 no?cb(hoje?'A lista mudou depois do Conferi das '+U.h:TARDE?'Conferi atrasado':'Conferi da semana',(hoje?'Continua valendo o das '+U.h+'. Para valer a correção, faça de novo até as 10h.':TARDE?'O prazo era até as 10h. Ainda dá para fazer, mas perde ponto no placar.':DIC)+fal,bt):
-CO?cb('Confirma o Conferi de hoje?',D.length+' militares na lista. '+(nm?nm+(nm>1?' mudanças':' mudança'):'Nenhuma mudança')+' desde '+(hoje?'o Conferi de hoje':U.d.slice(0,5))+'.'+(np?' <b class="nav">'+np+(np>1?' avisos':' aviso')+' sem resolver.</b>':'')+'</span>'+PRB.replace(/<b>Lance.*(?=<\/span><\/span>)/,'<b>Confira as observações antes de confirmar.</b> A situação do militar pode, o detalhe não: doença, CID, laudo, CPF, telefone, endereço, família, disciplina e inteligência.')+'<div class="fbk"><strong>Seu feedback (opcional)</strong><div class="est" role="group" aria-label="Nota de 1 a 5">'+[1,2,3,4,5].map(function(i){return '<button data-nt="'+i+'" aria-label="'+i+' de 5, '+NTX[i]+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.600 2.300 4.700 5.100.7-3.700 3.600.9 5.100-4.600-2.400-4.600 2.400.9-5.100L2.600 8l5.100-.7z"/></svg></button>'}).join('')+'<em id="ntx"></em></div></div><label class="rcd"><input aria-label="Recado para a DOP, opcional" id="rcd" maxlength="200" autocomplete="off" placeholder="Sugestão, dificuldade ou recado à DOP"></label><span>','<span class="cfb"><button class="bt" id="cok" title="Faz o Conferi e guarda a versão">Sim, confirmar</button><button class="bt co" id="cno">Cancelar</button></span>',' pe'):
-hoje&&!nm?cb('✓ Conferi feito às '+U.h,'Por '+U.w+'. Se precisar corrigir, você tem até as 10h.'+(fbV(U)?'</span><span>Obrigado pelo feedback. '+fbV(U)+'.':''),'',' ok'):
+CO?cb('Confirma o Conferi de hoje?',D.length+' militares na lista. '+(nm?nm+(nm>1?' mudanças':' mudança'):'Nenhuma mudança')+' desde '+(hoje?'o Conferi desta semana':U.w?U.d.slice(0,5):'a carga inicial')+'.'+(np?' <b class="nav">'+np+(np>1?' avisos':' aviso')+' sem resolver.</b>':'')+'</span>'+PRB.replace(/<b>Lance.*(?=<\/span><\/span>)/,'<b>Confira as observações antes de confirmar.</b> A situação do militar pode, o detalhe não: doença, CID, laudo, CPF, telefone, endereço, família, disciplina e inteligência.')+'<div class="fbk"><strong>Seu feedback (opcional)</strong><div class="est" role="group" aria-label="Nota de 1 a 5">'+[1,2,3,4,5].map(function(i){return '<button data-nt="'+i+'" aria-label="'+i+' de 5, '+NTX[i]+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.600 2.300 4.700 5.100.7-3.700 3.600.9 5.100-4.600-2.400-4.600 2.400.9-5.100L2.600 8l5.100-.7z"/></svg></button>'}).join('')+'<em id="ntx"></em></div></div><label class="rcd"><input aria-label="Recado para a DOP, opcional" id="rcd" maxlength="200" autocomplete="off" placeholder="Sugestão, dificuldade ou recado à DOP"></label><span>','<span class="cfb"><button class="bt" id="cok" title="Faz o Conferi e guarda a versão">Sim, confirmar</button><button class="bt co" id="cno">Cancelar</button></span>',' pe'):
+hoje&&!nm?cb('✓ Conferi feito '+(U.d==MFBR(HJ)?'':'em '+U.d.slice(0,5)+', ')+'às '+U.h,'Por '+U.w+'. Se precisar corrigir, você tem até as 10h.'+(fbV(U)?'</span><span>Obrigado pelo feedback. '+fbV(U)+'.':''),'',' ok'):
 hoje?cb('A lista mudou depois do Conferi das '+U.h,'Continua valendo o das '+U.h+'. Para valer a correção, faça de novo até as 10h.',bt):
 TARDE?cb('Conferi atrasado','O prazo era até as 10h. Ainda dá para fazer, mas perde ponto no placar.',bt):cb('Conferi da semana',DIC,bt)}
 h=r+'<div id="cfx">'+h+'</div>';if(CH2!=h||!$('#cfx')){CH2=h;$('#cf').innerHTML=h;if($('#rcd'))$('#rcd').value=RC;estr()}}
@@ -1110,11 +1110,11 @@ if(b.id=='cfi'){if(b.getAttribute('aria-disabled')){$('#cfx').scrollTop=0;var fo
 if(b.dataset.vo){var m=D[b.dataset.vo],v=VS[0].s[m.i],a=Object.assign({},m),y=$('#cfx').scrollTop;CK.forEach(function(k){m[k]=v[k]===undefined?'':v[k]});des();CED=null;avisa(m.p+' '+esc(m.n)+' voltou como estava.',m,a,'ed');conf();$('#cfx').scrollTop=y}
 if(b.dataset.tc){if(b.dataset.ct){tiraChegada(+b.dataset.tc);conf()}else{b.dataset.ct=1;b.textContent='Desfazer mesmo'}}
 if(b.dataset.hr){var hk=+b.dataset.hr;simH(hk);$('[data-hr="'+hk+'"]').focus({preventScroll:true})}
-if(b.id=='cok'){CO=false;var an=VS[0].d=='21/12/2026'?VS[0]:null;VS=an?VS.slice(1):VS.slice();VS.unshift({d:'21/12/2026',h:TARDE?'10h05':an?'9h40':'9h12',at:TARDE,nv:an?an.nv+1:1,w:'SD Dayse',s:copia(),rc:RC.trim()||(an?an.rc:''),nt:NT||(an?an.nt:0),sa:(an?an.sa:[]).concat(SAI.map(function(o){return o.m.n}))});SAI=[];RC='';NT=0;$('#av').hidden=true;conf();$('#cfx').scrollTop=0}});
+if(b.id=='cok'){CO=false;var an=VS[0].d==CFD?VS[0]:null;VS=an?VS.slice(1):VS.slice();VS.unshift({d:CFD,h:MFHR(),at:TARDE,nv:an?an.nv+1:1,w:window.MF_EU?MF_EU.nome:'',s:copia(),rc:RC.trim()||(an?an.rc:''),nt:NT||(an?an.nt:0),sa:(an?an.sa:[]).concat(SAI.map(function(o){return o.m.n}))});SAI=[];RC='';NT=0;$('#av').hidden=true;conf();$('#cfx').scrollTop=0}});
 if(voltaS()){try{contas();des()}catch(e){}}
 
 /* a se apresentar */
-var ESP=[];function espera(){var x=$('#esp');x.hidden=!ESP.length;document.querySelector('.pal').classList.toggle('te',!!ESP.length);x.innerHTML='<b>A se apresentar</b>'+ESP.map(function(o,i){var t=o.a<='2026-12-21'&&!o.sa;return '<button data-ei="'+i+'" class="'+(t?'at':'')+'" title="Clique para confirmar, mudar a data ou tirar">'+o.p+' <strong>'+o.n+'</strong> · <span class="nt">'+o.d+'</span> · '+(o.sa?'saiu em ':t?'era ':'')+br(o.a)+'</button>'}).join('')}
+var ESP=[];function espera(){var x=$('#esp');x.hidden=!ESP.length;document.querySelector('.pal').classList.toggle('te',!!ESP.length);x.innerHTML='<b>A se apresentar</b>'+ESP.map(function(o,i){var t=o.a<=HJ&&!o.sa;return '<button data-ei="'+i+'" class="'+(t?'at':'')+'" title="Clique para confirmar, mudar a data ou tirar">'+o.p+' <strong>'+o.n+'</strong> · <span class="nt">'+o.d+'</span> · '+(o.sa?'saiu em ':t?'era ':'')+br(o.a)+'</button>'}).join('')}
 /* função digitada na lista */
 document.addEventListener('change',function(e){var t=e.target;if(t.dataset.c!='f'||!/^Outra/.test(t.value))return;e.stopImmediatePropagation();var m=D[t.closest('tr').dataset.i],n=document.createElement('input'),ok=false;n.className='fdg';n.maxLength=40;n.placeholder='Digite a função';n.setAttribute('aria-label','Função de '+m.n);t.replaceWith(n);n.focus();
 function fim(g){if(ok)return;ok=true;var v=n.value.replace(/[<>&"]/g,'').trim(),a={f:m.f,c:m.c};if(g&&v.length>2){v=FN.filter(function(x){return sem(x)==sem(v)})[0]||v[0].toUpperCase()+v.slice(1);m.f=v;des();avisa(m.p+' '+esc(m.n)+': '+v+'.',m,a,'ed')}else des()}
@@ -1127,12 +1127,12 @@ var m={p:p,n:n,s:0,q:'',de:'',ate:'',ob:'',px:null,f:f,c:'',fe:3,fn:'',fd:'',fx:
 D.splice(x,0,m);D0.splice(x,0,null);VS.forEach(function(v){v.s.splice(x,0,null)});var g={};Object.keys(LG).forEach(function(q){g[+q>=x?+q+1:q]=LG[q]});LG=g;reindexa();contas();des();return x}
 function tiraChegada(i){D.splice(i,1);D0.splice(i,1);VS.forEach(function(v){v.s.splice(i,1)});var g={};Object.keys(LG).forEach(function(q){g[+q>i?+q-1:q]=LG[q]});LG=g;reindexa();contas();des()}
 (function(){
-var $=function(i){return document.getElementById('cg-'+i)},FN=['Comandante','Subcomandante','Chefe de Operações','Chefe dos Serviços Técnicos','Chefe de Pessoal','Chefe de Logística','Oficial Chefe de Socorro','Graduado','Condutor','Membro de equipe','Especialista (mergulhador, piloto, motonáutica)','Auxiliar administrativo','Escalante','Projeto Social','Não exerce função no GBM','Outra (digitar)'],HJ='2026-12-21',
-G=[['3º SGT','Silvano','3º GBM'],['CB','Silveira','5º GBM'],['SD','Marsil','9º GBM'],['CB','Basílio','1º GBM'],['SD','Cordeiro','2º GBM'],['2º SGT','Lacerda','6º GBM'],['CB','Moraes','8º GBM'],['SD','Teles','10º GBM']],S=null,novo=false,av=false,MO=0,EI=-1,AM='2026-12-22';
+var $=function(i){return document.getElementById('cg-'+i)},FN=['Comandante','Subcomandante','Chefe de Operações','Chefe dos Serviços Técnicos','Chefe de Pessoal','Chefe de Logística','Oficial Chefe de Socorro','Graduado','Condutor','Membro de equipe','Especialista (mergulhador, piloto, motonáutica)','Auxiliar administrativo','Escalante','Projeto Social','Não exerce função no GBM','Outra (digitar)'],
+G=[],S=null,novo=false,av=false,MO=0,EI=-1,AM='2026-12-22';
 $('f').innerHTML='<option value="">Ainda não sei</option>'+FN.map(function(x){return '<option>'+x+'</option>'}).join('');
 var sem=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()},esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
 function msg(t,c){$('ms').textContent=t;$('ms').className=c||''}
-function lista(){var q=sem($('n').value.trim()),l=G.map(function(x,i){return[x,i]}).filter(function(x){return !q||sem(x[0].join(' ')).indexOf(q)>=0});$('li').innerHTML=l.map(function(x){return '<button type="button" data-g="'+x[1]+'"><b>'+x[0][0]+' '+x[0][1]+'</b><small>'+x[0][2]+'</small></button>'}).join('')+'<button type="button" class="nl" data-g="n">Não está na lista</button>';$('li').hidden=false}
+window.MF_GSET=function(l){G=l;if(!novo&&!S)lista()};function lista(){var q=sem($('n').value.trim()),l=G.map(function(x,i){return[x,i]}).filter(function(x){return !q||sem(x[0].join(' ')).indexOf(q)>=0});$('li').innerHTML=l.map(function(x){return '<button type="button" data-g="'+x[1]+'"><b>'+x[0][0]+' '+x[0][1]+'</b><small>'+x[0][2]+'</small></button>'}).join('')+(q.length<3?'<p class="cgd">Digite pelo menos 3 letras do nome ou 4 números da matrícula.</p>':window.MF_GBUSCA?'<p class="cgd">Procurando…</p>':l.length?'':'<p class="cgd">Ninguém com esse nome ou matrícula.</p>')+'<button type="button" class="nl" data-g="n">Não está na lista</button>';$('li').hidden=false}
 function modo(x,d){MO=x;document.querySelectorAll('#cg [data-mo]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mo==x)});$('la').textContent=x?'Vai se apresentar em':'Apresentou-se em';$('a').min=x?AM:'';$('a').max=x?'':HJ;$('a').value=d||(x?'':HJ);$('sf').hidden=$('se').hidden=!!x;$('sv').textContent=x?'Salvar previsão':'Salvar chegada';limpa();aviso()}
 function aviso(){var d=$('d').value.trim(),m=S&&d&&sem(d)!=sem(S[2]);$('av').className='cgn'+(m?' am':'');$('av').textContent=m?'Na lista está no '+S[2]+'. Pode salvar: a DOP confere a origem.':MO?'Só entra na lista e nos números quando você confirmar que se apresentou.':'Vale o dia em que se apresentou no GBM, não a data do BG.'}
 function sujo(){return !!($('n').value||$('fo').value||$('f6').value||$('f7').value||$('ch').value||$('d').value||$('f').value||$('np').value||$('nm2').value)}
@@ -1146,8 +1146,8 @@ function salva(){var r=[],e=function(k,t){$(k).classList.add('fa');r.push([k,t])
  if(MO){var o={p:S?S[0]:$('np').value,n:S?S[1]:$('n').value.replace(/[<>&"]/g,'').trim(),mt:$('nm2').value,d:$('d').value.replace(/[<>&"]/g,'').trim(),a:$('a').value,S:S,fem:$('fem').checked};if(EI>=0)ESP[EI]=o;else ESP.push(o);if(S)G=G.filter(function(x){return x!=S});espera();
  $('ok').innerHTML='<b>'+o.p+' '+o.n+' vai se apresentar em '+brY(o.a)+'.</b><p>Fica no aviso “A se apresentar”, em cima da lista. Quando chegar, clique no nome e confirme.'+(S?' Até lá, continua contando no '+S[2]+'.':'')+'</p><button class="li" id="cg-ou">Lançar outra chegada</button>';$('ok').hidden=false;$('fm').hidden=true;$('sv').hidden=$('dz').hidden=true;msg('Salvo','ok');return}
  if(EI>=0){ESP.splice(EI,1);espera()}
- var nov=chega(S?S[0]:$('np').value,S?S[1]:$('n').value.trim(),S?'':$('nm2').value.replace(/\D/g,''),$('d').value.trim(),$('a').value,/^Outra/.test($('f').value)?fo():$('f').value);D[nov].fem=S?FEMN.test(S[1]):$('fem').checked;D[nov].f6=$('f6').value;D[nov].c=$('ch').value;var sd=$('f7').value=='s';D[nov].fe=sd||$('f7').value===''?'':+$('f7').value;if(sd)D[nov].sd=$('fs').value;des();if(S)G=G.filter(function(x){return x!=S});
- var q=S?S[0]+' '+S[1]:$('np').value+' '+$('n').value.trim();$('ok').innerHTML='<b>'+esc(q)+' já está na lista do 0º GBM, em serviço.</b><p>'+(S?'A saída do '+S[2]+' fechou sozinha. O '+S[2]+' não precisa lançar nada.':'A DOP recebe um aviso para conferir a matrícula.')+'</p><button class="li" id="cg-ou">Lançar outra chegada</button> <button class="li" id="cg-vt" data-n="'+nov+'">Ver na lista</button>';
+ var nov=chega(S?S[0]:$('np').value,S?S[1]:$('n').value.trim(),S?S[3]||'':$('nm2').value.replace(/\D/g,''),$('d').value.trim(),$('a').value,/^Outra/.test($('f').value)?fo():$('f').value);D[nov].fem=S?(S[6]===undefined?FEMN.test(S[1]):!!S[6]):$('fem').checked;if(S&&S[4])D[nov].nt=S[4];if(S&&S[5])D[nov].qd=S[5];D[nov].f6=$('f6').value;D[nov].c=$('ch').value;var sd=$('f7').value=='s';D[nov].fe=sd||$('f7').value===''?'':+$('f7').value;if(sd)D[nov].sd=$('fs').value;des();if(S)G=G.filter(function(x){return x!=S});
+ var q=S?S[0]+' '+S[1]:$('np').value+' '+$('n').value.trim();$('ok').innerHTML='<b>'+esc(q)+' já está na lista do 0º GBM, em serviço.</b><p>A chegada fica no registro, com o seu nome e a hora.</p><button class="li" id="cg-ou">Lançar outra chegada</button> <button class="li" id="cg-vt" data-n="'+nov+'">Ver na lista</button>';
  $('ok').hidden=false;$('fm').hidden=true;$('sv').hidden=$('dz').hidden=true;msg('Salvo','ok')}
 document.addEventListener('click',function(e){if(!e.target.closest('#cg')&&!e.target.closest('#cgf'))return;if(e.target.id=='cgf')return $('fx').click();var b=e.target.closest('button');if(!e.target.closest('.bu'))$('li').hidden=true;if(!b)return;
  if(b.dataset.g){e.preventDefault();if(b.dataset.g=='n'){S=null;novo=true;$('nv').hidden=false;$('d').value=''}else{S=G[b.dataset.g];novo=false;$('nv').hidden=true;$('n').value=S[0]+' '+S[1];$('d').value=S[2]}$('li').hidden=true;limpa();aviso();msg('Ainda não salvo')}
@@ -1563,7 +1563,7 @@ function agCa(m,d){fechaP();$('#q').value='';$('#fs').value='';OC.px=0;delete FE
 function agBk(){fechaP();tela(document.querySelector('[data-t="Calendário"]'))}
 var abrAg=abreP;abreP=function(b,jj){var dd=b.dia;abrAg(b,jj);if(!dd)return;b.dia=dd;$('#pa').insertAdjacentHTML('afterbegin','<button class="agv" data-aq="vc">‹ Voltar ao Calendário</button>');if(PJ>=pxs(PM).length){var d=b.dia,k=pers(PM).filter(function(i){return pIso(i)[0]<=d&&pIso(i)[1]>=d})[0];$('#pp').value=k===undefined?'x':k;$('#ps').value=d;$('#pv').min=d;mPer()}poe($('#pa'),b)};
 function agSa(){var n=$('#agn').value.trim(),a=$('#aga').value,b=$('#agz').value,E=[],er=function(i,t){$('#'+i).classList.add('fa');E.push(t)};['agn','aga','agz'].forEach(function(i){$('#'+i).classList.remove('fa')});var S=!!$('#agxm');if(n.length<3)er('agn',S?'Diga qual é o emprego.':(AGOU&&!AGE?'Diga o que é.':'Dê um nome ao evento.'));if(!a)er('aga','Diga quando começa.');else if(a<=AHJ()&&!(AGE&&AGE.a==a))er('aga','Só datas depois de hoje.');else if(a<'2027'||a>'2027-12-31')er('aga','Este calendário é de 2027.');if(!b)er('agz','Diga quando termina.');else if(a&&b<a)er('agz','O fim é antes do começo.');else if(b<AHJ())er('agz','O fim não pode ser antes de hoje.');else if(b>'2027-12-31')er('agz','Este calendário vai até 31/12/2027.');var H=[$('#agi').value,$('#agj').value];$('#agi').classList.remove('fa');$('#agj').classList.remove('fa');if(!H[0]&&(S||H[1]))er('agi','Diga a hora em que começa.');if(S&&!H[1])er('agj','Diga a hora em que termina.');if(H[0]&&H[0]==H[1])er('agj','O início e o fim estão iguais.');if(S){$('#agw').classList.remove('fa');if(!$('#agw').value.trim())er('agw','Diga o local.');var N=function(i){var x=$('#'+i),n=+x.value;x.classList.remove('fa');if(x.value&&(n<0||n%1||n>999))er(i,'Use só números inteiros.');return n||0},M={q:AGQ.map(function(_,i){return N('agxm'+(i||''))}),v:AGV.map(function(_,i){return N('agxv'+i)})};M.m=M.q.reduce(function(x,y){return x+y},0);if(!M.m)er('agxm','Diga quantos militares.');if(!E.length){var K=agCx({a:a,b:b,h:H}),sg=[a,b]+H;if(K&&AGC!=sg){AGC=sg;$('#pm').textContent='Já tem '+K.n+(K.dp?' (DOP)':'')+' nesse horário. Se for outro emprego, confirme.';$('[data-aq=s]').textContent=AGE?'Salvar mesmo assim':'Lançar mesmo assim';return}}}if(E.length){$('#pm').textContent=E[0];return}
-var G=agd(),v={l:G.l},i=AGE?G.l.indexOf(AGE):-1,c=AGE?AGE.c:ACO.slice(0,8).map(function(_,j){return [G.l.filter(function(e){return e.c==j}).length,j]}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1]})[0][1],e={n:n,a:a,b:b,c:c,o:$('#ago').value.trim()};if(H[0])e.h=H;if(S){e.em=M;e.lo=$('#agw').value.trim();e.re=$('#agr').value.trim()};G.l=G.l.slice();if(i<0)G.l.push(e);else G.l[i]=e;fechaP();agF();avisa((S?'Emprego ':'')+esc(n)+(i<0?': lançado':': salvo')+(a==b?', '+br(a):', '+br(a)+' a '+br(b))+(e.h?', '+agHo(e):'')+'.',G,v,'ed')}
+var G=agd(),v={l:G.l},i=AGE?G.l.indexOf(AGE):-1,c=AGE?AGE.c:ACO.slice(0,8).map(function(_,j){return [G.l.filter(function(e){return e.c==j}).length,j]}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1]})[0][1],e={n:n,a:a,b:b,c:c,o:$('#ago').value.trim()};if(H[0])e.h=H;if(S){e.em=M;e.lo=$('#agw').value.trim();e.re=$('#agr').value.trim()};G.l=G.l.slice();if(i<0)G.l.push(e);else{e._id=G.l[i]._id;e._rev=G.l[i]._rev;G.l[i]=e}fechaP();agF();avisa((S?'Emprego ':'')+esc(n)+(i<0?': lançado':': salvo')+(a==b?', '+br(a):', '+br(a)+' a '+br(b))+(e.h?', '+agHo(e):'')+'.',G,v,'ed')}
 var guaAg=guarda;guarda=function(){var c=PXB&&PXB.dia,i=PM&&PM.i;guaAg();if(c&&$('#pa').hidden){PXB=null;var z=$('#avx'),t=document.querySelector('#rol tr[data-i="'+i+'"]');if(z)z.insertAdjacentHTML('beforebegin','<button data-aq="vc">Voltar ao Calendário</button>');if(t){t.classList.add('agrl');t.scrollIntoView({block:'center'})}}};
 document.addEventListener('click',function(e){var b=e.target.closest('[data-dy],[data-ag],[data-aq],[data-am],[data-di]');if(!b)return;e.stopImmediatePropagation();dorme();var s=b.dataset;
 /* 23/12 15h19 (Jairo: sim): com o mouse, no Ano, o quadradinho do dia abre o dia e o espaço livre da coluna lança */if(s.dy&&e.target==b&&e.detail&&MQM.matches&&/\b(fm|mw)\b/.test(b.parentNode.className)){if(s.dy>AHJ())agLn(s.dy,b);return}
@@ -1967,8 +1967,8 @@ if(GA=='d')h='<h2>Dúvidas comuns</h2><p>Clique na dúvida para ver o caminho.</
 ['Nome, matrícula, posto ou FEM está errado','Em Atualizar, passe o mouse no nome do militar para ver o nome completo e a matrícula. Para mudar, clique no nome, aperte <b>Corrigir dados</b>, arrume e salve. Vale na hora, aparece em Conferir como as outras mudanças, com Desfazer, e a DOP recebe um aviso com o antes e o depois.'],
 ['A função dele não está na lista','Na Função, escolha <b>Outra (digitar)</b>, escreva e aperte Enter. Para desistir, Esc.'],
 ['Ver só uma turma, ou outra coluna que o GBM criou','Em Pecúlio, abra Filtrar. As colunas criadas aparecem ali: clique no nome para abrir as opções. Marque T1, por exemplo, e a folha mostra só a T1, com a coluna junto.'],
-['Ver quem já tirou e quem não tirou férias','Em Pecúlio, abra Filtrar, Férias. Em <b>Férias de 2026</b>, marque Já tirou ou Não tirou. Quem está fora agora aparece em De férias hoje. Para corrigir um militar, em Atualizar clique nas férias dele e mude a resposta. <b>Exercício anterior</b> mostra quem tira, agora ou em data marcada, férias de outro ano.'],
-['Lançar férias de exercício anterior','Em Atualizar, clique nas férias do militar. Em <b>Exercício anterior</b>, use Lançar: escolha o ano e as datas. As férias de 2027 continuam no plano.'],
+['Ver quem já tirou e quem não tirou férias','Em Pecúlio, abra Filtrar, Férias. Em <b>Férias de 2026</b>, marque Já tirou ou Não tirou. Quem está fora agora aparece em De férias hoje. Para corrigir um militar, em Atualizar clique nas férias dele e mude a resposta. <b>Exercício anterior</b> mostra quem tira, agora ou em data marcada, férias de um exercício que já passou. O exercício é o ano em que o militar ganhou o direito, sempre um ano antes: as férias do plano de 2027 são do exercício 2026, que é o atual. Exercício anterior é de 2025 para trás.'],
+['Lançar férias de exercício anterior','Em Atualizar, clique nas férias do militar. Em <b>Exercício anterior</b>, use Lançar: escolha o exercício e as datas. As férias de 2027 continuam no plano.'],
 ['Mostrar uma coluna na folha do Pecúlio, sem tirar ninguém','Em Pecúlio, abra Filtrar, clique no grupo (Função, CNH, Férias ou a coluna do GBM) e marque Todos.'],
 ['Militar sem período de férias','Se ainda não completou 1 ano de serviço, escolha "Sem direito ainda" e ponha a data em que completa. Quando ela chegar, vira pendência para lançar o período.'],
 ['Segunda é feriado','O Conferi fica para o próximo dia útil, até 10h.']])+'</div>';
@@ -2159,7 +2159,7 @@ var fbR=fbV;fbV=function(v){return PFL=='c'?'':fbR(v)};
 /* 17: colunas só do GBM: o que mudou desde o último Conferi, com quem lançou. Não conta no placar nem trava */
 var gCs=function(){return Object.keys(C).filter(function(k){return C[k].g})},copR=copia;copia=function(){var r=copR(),K=gCs();r.forEach(function(o,i){K.forEach(function(k){o[k]=D[i][k]||''})});return r};
 function gMud(){return gCs().map(function(k){return [k,D.filter(function(m){var a=VS[0].s[m.i];return (a&&a[k]||'')!=(m[k]||'')})]}).filter(function(x){return x[1].length})}
-function gSec(){var G=gMud();return G.length?'<section id="cgb"><h2>Colunas só do GBM</h2><p>Só para registro. Não travam o Conferi nem contam no placar.</p>'+G.map(function(x){var k=x[0],n=x[1].length;return '<details><summary><b>'+esc(C[k][0])+'</b>: '+n+(n>1?' militares mudaram':' militar mudou')+'</summary><table class="ct"><colgroup><col style="width:190px"><col><col style="width:178px"></colgroup><thead><tr><th>Militar</th><th>O que mudou</th><th>Quem lançou</th></tr></thead><tbody>'+x[1].map(function(m){var a=VS[0].s[m.i];return '<tr><td>'+nomeM(m)+'</td><td><div class="li"><span class="an">'+(esc(vG(k,a&&a[k]||''))||'vazio')+'</span><span class="se" aria-label="mudou para">→</span>'+(esc(vG(k,m[k]||''))||'vazio')+'</div></td><td class="qm">SD Dayse, hoje, 9h12</td></tr>'}).join('')+'</tbody></table></details>'}).join('')+'</section>':''}
+function gSec(){var G=gMud();return G.length?'<section id="cgb"><h2>Colunas só do GBM</h2><p>Só para registro. Não travam o Conferi nem contam no placar.</p>'+G.map(function(x){var k=x[0],n=x[1].length;return '<details><summary><b>'+esc(C[k][0])+'</b>: '+n+(n>1?' militares mudaram':' militar mudou')+'</summary><table class="ct"><colgroup><col style="width:190px"><col><col style="width:178px"></colgroup><thead><tr><th>Militar</th><th>O que mudou</th><th>Quem lançou</th></tr></thead><tbody>'+x[1].map(function(m){var a=VS[0].s[m.i];return '<tr><td>'+nomeM(m)+'</td><td><div class="li"><span class="an">'+(esc(vG(k,a&&a[k]||''))||'vazio')+'</span><span class="se" aria-label="mudou para">→</span>'+(esc(vG(k,m[k]||''))||'vazio')+'</div></td><td class="qm">'+(window.MF_EU?esc(MF_EU.nome)+', hoje':'')+'</td></tr>'}).join('')+'</tbody></table></details>'}).join('')+'</section>':''}
 var confR=conf;conf=function(){var c=$('#cf'),ro=PFL=='c',x;if(ro){CO=false;CH2=''}else if(c.dataset.ro){delete c.dataset.ro;CH2=''}confR();x=$('#cgb');var gh=CV=='h'?gSec():'';if(x&&x.dataset.h!=gh.length+gh.slice(-400)){x.remove();x=null}if(!x&&gh&&$('#cfx')){$('#cfx').insertAdjacentHTML('beforeend',gh);$('#cgb').dataset.h=gh.length+gh.slice(-400)}if(!ro)return;c.dataset.ro=1;
 c.querySelectorAll('.cfo td:nth-child(3),.cfo col:nth-child(3),#cfi,.cei,.ced,.vo:not([data-pdv]),'+(CV=='h'||VA!==null?'#cfx>.ct th:nth-child(4),#cfx>.ct col:nth-child(4)':'#nada')).forEach(function(e){e.remove()});c.querySelectorAll('#cfx>.ct td:nth-child(4)').forEach(function(e){if(!e.textContent.trim())e.remove()});
 [[DIC,'Ainda não foi feito. O prazo é hoje, até as 10h. Quem faz é o digitador do GBM.'],['Resolva para liberar o Conferi','O digitador precisa resolver antes'],['Se precisar corrigir, você tem até as 10h.','Se precisar corrigir, o digitador tem até as 10h.'],['Para valer a correção, faça de novo até as 10h.','Para valer a correção, o digitador faz de novo até as 10h.'],['Se alguém continua fora, use "Desfazer" e prorrogue.','Se alguém continua fora, avise o digitador.'],[' O que você mudar em Atualizar aparece aqui.',' O que o digitador mudar aparece aqui.']].forEach(function(t){c.querySelectorAll('.cfr span,.cfo b,.cfn span,#cfx p').forEach(function(e){if(e.textContent.indexOf(t[0])>=0)e.innerHTML=e.innerHTML.replace(t[0].replace(/"/g,'"'),t[1])})})};
@@ -2727,7 +2727,7 @@ t.innerHTML='<b>'+x[0]+'</b><p>'+(x[3]&&innerWidth<861?'Fica neste menu. ':'')+x
 W=t.offsetWidth;H=t.offsetHeight;la=x[3]&&innerWidth>860;l=la?r.right/z+14:Math.max(12,Math.min((r.left+r.width/2)/z-W/2,innerWidth/z-W-12));y=la?r.top/z-6:r.bottom/z+14;var ci=!la&&y+H>innerHeight/z-8;if(ci)y=r.top/z-H-14;t.className=la?'la':ci?'ci':'';t.style.left=l+'px';t.style.top=y+'px';t.style.setProperty('--x',(la?0:(r.left+r.width/2)/z-l)+'px');$('#tn').focus({preventScroll:true})}
 function fimT(){$('#tb').hidden=$('#an').hidden=$('#tu').hidden=true;try{localStorage.setItem('mf_dicas','1')}catch(e){}avisoC()}
 function iniT(){menu(false);tela(document.querySelector('[data-t=Atualizar]'));$('#avc').hidden=true;passo(0)}
-var visto=false,jaC=false;function avisoC(){if(!jaC&&new Date(HJ+'T12:00').getDay()==1)$('#avc').hidden=false}
+var visto=false,jaC=false;function avisoC(){if(!jaC&&window.MF_CFA)$('#avc').hidden=false}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='tn')pt<PT.length-1?passo(pt+1):fimT();if(b.id=='tp')fimT();if(b.id=='rev')iniT();if(b.id=='ave'||b.id=='avi'){jaC=true;$('#avc').hidden=true;if(b.id=='avi')tela(document.querySelector('[data-t=Conferi]'))}if(b.dataset.t=='Conferi')jaC=true});
 addEventListener('resize',function(){if(!$('#tu').hidden)passo(pt)});
 try{visto=!!localStorage.getItem('mf_dicas')}catch(e){}
@@ -5472,13 +5472,21 @@ window.MF_TOUR=function(){visto?avisoC():iniT()};
 <style>/* restos do espelho que não existem no sistema: troca de versão e de perfil. Somem desde a abertura, mesmo sem servidor */
 #vrs{display:none!important}#unb{pointer-events:none}#unb>svg{display:none}
 /* nome de guerra de verdade é mais comprido que o de exemplo ("Eduardo Neves", "Kledison Sousa"): não quebra para a linha de baixo; se não couber, corta com reticências */
-#rol td.mi{white-space:nowrap}#rol td.mi .nmb{max-width:calc(100% - 88px);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}</style>
+#rol td.mi{white-space:nowrap}#rol td.mi .nmb{max-width:calc(100% - 88px);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+/* só do espelho: botões de exemplo do Conferir e do Calendário. Calendário e sino ficam fora até o servidor guardar evento (27/12) */
+.hrm,#exs{display:none!important}
+/* 27/12 20h43 (Jairo: "muito colado embaixo"): folga no fim da lista, para a última linha não encostar na borda da janela */
+#rol .pn{padding-bottom:18px;box-sizing:border-box}
+@media print{#av{display:none!important}}
+#cg .cgd{margin:0;padding:9px 12px;font-size:12.5px;color:#5B6B82}</style>
 <script>
 /* NOME DO GBM: a página fechada escreve "0º GBM" (exemplo). Com servidor, o código dela fica guardado como texto e só roda
    depois de trocado pelo GBM de quem entrou (guardado no aparelho na primeira entrada; a ponte confere a cada abertura). */
 (function(){var g='';try{g=localStorage.getItem('mf_obm')||''}catch(e){}
  if(!/^([1-9]|10)º GBM$/.test(g))g='';window.MF_OBM=g;
- function tr(t){return g?t.split('0º GBM').join(g):t}
+ function tr(t){return g?t.replace(/(^|[^0-9])0º GBM/g,function(x,a){return a+g}):t}   /* não mexe em "10º GBM" */
+ window.MFEX=function(y){return y?String(y-1):''}; window.MFBR=function(d){return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):''};window.MFHR=function(){var d=new Date();return d.getHours()+'h'+('0'+d.getMinutes()).slice(-2)};
+ window.CFD='21/12/2026';window.CFT='Segunda, 21/12, até 10h';   /* dia do Conferi: a ponte troca pelo do servidor */
  if(g){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,l=[];while(n=w.nextNode())if(n.nodeValue.indexOf('0º GBM')>=0)l.push(n);l.forEach(function(n){n.nodeValue=tr(n.nodeValue)})}
  [].slice.call(document.querySelectorAll('script[type="text/mf"]')).forEach(function(o){var s=document.createElement('script');s.text=tr(o.text);o.parentNode.replaceChild(s,o)})})();
 </script>
@@ -5592,7 +5600,7 @@ var Regras = (function () {
 
   /** Um afastamento agendado pede as mesmas coisas, com início no futuro. */
   function confereAgendado(militar, g, hoje) {
-    var r = confereSituacao(militar, { situacao: 'Afastado', tipo: g.tipo, subtipo: g.subtipo, desde: hoje, ate: g.fim, obs: g.obs, exercicio: g.exercicio }, hoje);
+    var r = confereSituacao(militar, { situacao: 'Afastado', tipo: g.tipo, subtipo: g.subtipo, desde: hoje, ate: g.fim, obs: g.obs, exercicio: g.exercicio || (g.tipo === 'Férias' && ehData(g.inicio) ? String(+g.inicio.slice(0, 4) - 1) : '') }, hoje);
     var e = r.erros.filter(function (x) { return !/"desde"/.test(x); });
     if (g.tipo === 'Luto') e.push('Luto não se agenda.');
     if (!ehData(g.inicio)) e.push('Falta a data de saída.');
@@ -5782,6 +5790,9 @@ var Traducao = (function () {
     return (a[2] || hoje.slice(0, 4)) + '-' + a[1] + '-' + a[0];
   }
 
+  /** Exercício das férias = período aquisitivo, um ano antes do gozo (Jairo, 27/12). A tela guarda o ano do plano (2027); o servidor guarda o exercício (2026). */
+  function exServ(v) { return /^\d{4}$/.test(String(v || '')) ? String(+v - 1) : ''; }
+  function exTela(v) { return /^\d{4}$/.test(String(v || '')) ? String(+v + 1) : ''; }
   /** Situação da tela para o servidor. */
   function situacao(m, hoje) {
     var s = +m.s || 0, q = m.q || '', ob = m.ob || '', sub = '';
@@ -5789,7 +5800,7 @@ var Traducao = (function () {
     else if (COM_SUBTIPO[q]) { sub = ob; ob = ''; }
     if (!s) return { situacao: S[0], tipo: '', subtipo: '', desde: '', ate: '', prazo: '', obs: '', exercicio: '' };
     return { situacao: S[s], tipo: q, subtipo: sub, desde: dataIso(m.de, hoje), ate: dataIso(m.ate, hoje),
-      prazo: s === 3 ? PZ[m.pz || ''] : '', obs: ob, exercicio: s === 1 && q === 'Férias' ? String(m.ex || '') : '' };
+      prazo: s === 3 ? PZ[m.pz || ''] : '', obs: ob, exercicio: s === 1 && q === 'Férias' ? exServ(m.ex) : '' };
   }
   /** Próximos afastamentos da tela (px e pxs) para o servidor. */
   function agendados(m) {
@@ -5797,7 +5808,7 @@ var Traducao = (function () {
       var t = x[0], sub = '', ob = x[3] || '';
       if (t === 'Dispensa especial') { t = 'Dispensa'; sub = 'Dispensa especial'; }
       else if (COM_SUBTIPO[t]) { sub = ob; ob = ''; }
-      return { tipo: t, subtipo: sub, inicio: x[1], fim: x[2], obs: ob, exercicio: String(x[4] || '') };
+      return { tipo: t, subtipo: sub, inicio: x[1], fim: x[2], obs: ob, exercicio: exServ(x[4]) };
     });
   }
   function chaveAg(g) { return [g.tipo, g.subtipo, g.inicio, g.fim, g.obs, g.exercicio].join('|'); }
@@ -5808,12 +5819,12 @@ var Traducao = (function () {
     if (ms.subtipo) ob = ms.subtipo;   // na tela, o tipo de licença ou de dispensa fica no lugar da observação
     var l = (ags || []).filter(function (g) { return g.militar === ms.id; }).map(function (g) {
       var t = g.subtipo === 'Dispensa especial' ? g.subtipo : g.tipo;
-      var x = [t, g.inicio, g.fim, g.subtipo && t === g.tipo ? g.subtipo : g.obs, g.exercicio || ''];
+      var x = [t, g.inicio, g.fim, g.subtipo && t === g.tipo ? g.subtipo : g.obs, exTela(g.exercicio)];
       x.id = g.id; x.aj = !!g.ajustar; return x;
     }).sort(function (a, b) { return a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0; });
     return { i: i, id: ms.id, rev: ms.rev, p: ms.posto, qd: ms.quadro, n: ms.guerra, nt: ms.nome, m: ms.matricula, fem: !!ms.fem,
       f: ms.funcao, c: ms.cnh, s: s, q: s ? q : '', de: s ? dataTela(ms.desde, hoje) : '', ate: s ? dataTela(ms.ate, hoje) : '',
-      ob: s ? ob : '', pz: s === 3 ? PZV[ms.prazo] || '' : '', ex: ms.exercicio || '', px: l[0] || null, pxs: l.slice(1),
+      ob: s ? ob : '', pz: s === 3 ? PZV[ms.prazo] || '' : '', ex: exTela(ms.exercicio), px: l[0] || null, pxs: l.slice(1),
       fe: ms.f27_periodo ? +ms.f27_periodo - 1 : '', sd: ms.f27_direito || '', fn: ms.f27_pedido === 'x' ? 'x' : ms.f27_pedido ? +ms.f27_pedido - 1 : '',
       fx: ms.f27_pedido === 'x' ? [ms.f27_pedido_inicio, ms.f27_pedido_fim] : null, fd: ms.f27_pedido_doc || '', rv: ms.revisto === hoje.slice(0, 7) ? 1 : 0,
       g1: ms.g1 || '', g2: ms.g2 || '', g3: ms.g3 || '',
@@ -6048,6 +6059,7 @@ if (typeof module !== 'undefined') module.exports = Entrada;
   }
   /* o que a tela da 1.0 espera achar em cada militar, além do que a tradução traz */
   function completa(m, ms) {
+    if (!m.n && m.nt) m.n = m.nt.trim().split(/\s+/)[0];   // sem nome de guerra na carga: mostra o primeiro nome, até o GBM corrigir
     var e = window.esc || function (x) { return x; }, g = m.n, nt = m.nt || g, k = nt.toLowerCase().indexOf(g.toLowerCase());
     m.nc = k < 0 ? e(nt) : e(nt.slice(0, k)) + '<u>' + e(nt.slice(k, k + g.length)) + '</u>' + e(nt.slice(k + g.length));
     m.aj = null; m.ak = ''; m.np = 0;
@@ -6070,7 +6082,7 @@ if (typeof module !== 'undefined') module.exports = Entrada;
       (d.aApresentar || []).forEach(function (ms) { ESP.push({ p: ms.posto, n: ms.guerra, mt: ms.matricula, d: ms.obm_anterior, a: ms.saida_data || d.hoje, sa: 1, id: ms.id }); });
       if (window.espera) espera();
     }
-    window.MF_EU = d.eu; pronto = true;
+    window.MF_EU = d.eu; conferir(d); pronto = true;
     if (window.MF_TOUR && D.length) { var tour = window.MF_TOUR; window.MF_TOUR = null; setTimeout(function () { try { tour(); } catch (e) {} }, 500); }   // dicas da primeira visita, uma vez, já com a lista
     selo(L.estado());
     /* quem entrou, no alto; e some o que é só do espelho (troca de versão e de digitador) */
@@ -6078,11 +6090,125 @@ if (typeof module !== 'undefined') module.exports = Entrada;
     if (u) u.innerHTML = '<i>' + e(d.eu.perfil) + ' · </i>' + e(d.eu.obm);
     var av = document.getElementById('una'); if (av) av.textContent = ((d.eu.nome || '').trim().split(/\s+/).pop() || '').slice(0, 2).toUpperCase() || 'MF';   // iniciais do nome de guerra, não do posto
     if (!document.getElementById('mfcss')) document.head.insertAdjacentHTML('beforeend', '<style id="mfcss">#vrs{display:none!important}#unb{pointer-events:none}#unb>svg{display:none}' +
-      /* enquanto a tela Conferir não lê o servidor (etapa 4d), um aviso fixo diz que ali é exemplo */
-      'body:has(#cf:not([hidden]))::after{content:"Tela Conferir ainda de exemplo: os dados daqui não são os do servidor.";position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:#FCEBCB;color:#7A4A00;border:1px solid #E9C58A;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px;box-shadow:0 6px 18px rgba(20,35,55,.2)}</style>');
+      /* enquanto o servidor não guarda evento do calendário, um aviso fixo diz que o lançado ali não fica gravado */
+      'body.mfcalx:has(.lado [data-t="Calendário"][aria-current])::after{content:"Calendário em teste: o que for lançado aqui ainda não fica gravado no servidor.";position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:#FCEBCB;color:#7A4A00;border:1px solid #E9C58A;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px;box-shadow:0 6px 18px rgba(20,35,55,.2)}</style>');
     if (window.contas) contas();
     des();
+    if (window.pnd) { try { pnd(); } catch (x) {} }   // o número de pendências do menu, já com a lista real
   }
+
+  /* CONFERIR com o que o servidor guarda: o último Conferi (quem, quando), o retrato da lista naquele momento e quem lançou cada mudança.
+     O retrato é refeito de trás para a frente: parte do militar de hoje e desfaz, uma a uma, as gravações do REGISTRO desde o último Conferi. */
+  var QM = {}, hm = function (t) { return (+t.slice(11, 13)) + 'h' + t.slice(14, 16); };
+  function conferir(d) {
+    var c = d.conferi || {}, hj = d.hoje, u = (c.historico || [])[0], e = window.esc || String, porId = {}, deId = {};
+    var DS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+    if (c.dia) window.CFT = DS[new Date(c.dia + 'T12:00:00Z').getUTCDay()] + ', ' + c.dia.slice(8) + '/' + c.dia.slice(5, 7) + ', até 10h';
+    window.CFD = MFBR(c.feito && u ? u.em.slice(0, 10) : c.dia || hj);     // a tela chama de "hoje" o Conferi desta semana
+    TARDE = hj > c.dia || (hj === c.dia && (d.hora || '') >= '10:00');
+    window.MF_CFA = !c.feito && hj === c.dia && (d.hora || '') < '10:00';   // aviso "Falta o Conferi de hoje"
+    var cg = document.getElementById('cg-a'); if (cg) { cg.max = hj; cg.value = hj; }
+    try { calendario(d); } catch (x) {}
+    d.militares.forEach(function (ms) { deId[ms.id] = ms; });
+    (c.mudou || []).forEach(function (r) { (porId[r.militar] = porId[r.militar] || []).push(r); });
+    QM = {}; AUTO = {}; LG = {}; D0 = window.copia();
+    var snap = window.copia(), ult = null;
+    (c.mudou || []).forEach(function (r) { if (!ult || r.quando >= ult.quando) ult = r; });
+    window.MF_UL = ult ? 'Último lançamento: ' + MFBR(ult.quando.slice(0, 10)) + ', ' + hm(ult.quando) + ', por ' + e(ult.quem) + '.' : '';
+    D.forEach(function (m, i) {
+      var l = porId[m.id]; if (!l || !deId[m.id]) return;
+      var antes = Object.assign({}, deId[m.id]), ags = (d.agendados || []).filter(function (g) { return g.militar === m.id; }), novo = false;
+      for (var k = l.length - 1; k >= 0; k--) {
+        var r = l[k], a = r.acao;
+        if (a === 'incluir') { novo = true; m.veio = (r.depois && r.depois.veio) || 'não informado'; m.dia = Traducao.dataTela((r.depois && r.depois.data) || r.quando.slice(0, 10), hj); }
+        else if (a === 'agendar') ags = ags.filter(function (g) { return g.id !== (r.depois || {}).id; });
+        else if (a === 'cancelar agendado' || a === 'agendado passou') { var g = Object.assign({}, r.antes); g.militar = m.id; ags.push(g); }
+        else Object.assign(antes, r.antes || {});
+        if (a === 'volta automática') AUTO[i] = 1;
+      }
+      var f = l[l.length - 1], dia = f.quando.slice(0, 10);
+      QM[m.id] = e(f.quem) + ', ' + (dia === hj ? 'hoje' : dia.slice(8) + '/' + dia.slice(5, 7)) + ', ' + hm(f.quando);
+      if (novo) { snap[i] = null; return; }
+      var t = Traducao.paraTela(antes, ags, i, hj);
+      Object.keys(snap[i]).concat(['g1', 'g2', 'g3']).forEach(function (k) { if (k in snap[i] || (window.C && C[k])) snap[i][k] = t[k]; });
+    });
+    VS = [{ d: u ? MFBR(u.em.slice(0, 10)) : '', h: u ? hm(u.em) : '', w: u ? u.por : '', at: u ? !u.noPrazo : false, nv: 1, s: snap, rc: u ? u.recado || '' : '', nt: u ? +u.nota || 0 : 0, sa: [] }];
+    quem = function (i) {
+      var m = D[i]; if (AUTO[i] && !m.s) return '<b>Voltou sozinho</b>: a data chegou';
+      if (!D0[i] || difs(D0[i], m, m).length) return e((window.MF_EU || {}).nome || '') + ', hoje';   // mexido nesta sessão
+      return QM[m.id] || '';
+    };
+    CH2 = ''; var cf = document.getElementById('cf'); if (cf && !cf.hidden && window.conf) conf();
+  }
+  /* CALENDÁRIO: o que o GBM lança (evento, emprego, outro) e as anotações ficam no servidor.
+     A tela guarda tudo em agd().l e agd().nt. A ponte compara com o que o servidor confirmou e manda a diferença, um pedido por vez.
+     Servidor antigo (sem calendário): não manda nada e a tela avisa que ali não grava. */
+  var calOn = false, calConf = {}, notaConf = {}, calOcupado = false;
+  var soEv = function (e) { var o = {}; Object.keys(e).sort().forEach(function (k) { if (k.charAt(0) !== '_' && k !== 'xs') o[k] = e[k]; }); return JSON.stringify(o); };
+  function calendario(d) {
+    var G = window.agd ? agd() : null; if (!G) return;
+    G.l = G.l.filter(function (x) { return !x.xs; }); G.lx = 4; delete G.vx; AHJ = function () { return HJ; };   // sem os exemplos do espelho; hoje de verdade
+    calOn = !!d.calendario; document.body.classList.toggle('mfcalx', !calOn);
+    if (calOn) {
+      calConf = {}; notaConf = {};
+      G.l = d.calendario.eventos.map(function (x) { var e = Object.assign({}, x.e); e._id = x.id; e._rev = x.rev; calConf[x.id] = soEv(e); return e; });
+      G.xl = (d.calendario.excluidos || []).map(function (x) { return { n: x.n, a: x.a, b: x.b, mx: x.mx, q: d.eu.obm, em: x.em }; });
+      G.nt = Object.assign({}, d.calendario.notas); Object.keys(G.nt).forEach(function (k) { notaConf[k] = G.nt[k]; });
+    }
+    if (window.agF) { try { agF(); } catch (x) {} }
+  }
+  function calSync() {
+    if (!pronto || !calOn || calOcupado || !window.agd) return;
+    var G = agd(), l = G.l.filter(function (e) { return !e.xs && !e.dp && !e.ec; }), vivos = {}, passo = null;
+    var erro = function (r) { return (r && (r.erros || [r.msg]).join(' ')) || ''; };
+    l.forEach(function (e) { if (e._id) vivos[e._id] = e; });
+    l.some(function (e) {
+      if (e._falhou === soEv(e)) return false;                          // já recusado deste jeito: espera a pessoa corrigir
+      if (!e._id) { passo = ['evento', { evento: JSON.parse(soEv(e)) }, e]; return true; }
+      if (calConf[e._id] !== soEv(e)) { passo = ['evento', { id: e._id, rev: e._rev, evento: JSON.parse(soEv(e)) }, e]; return true; }
+      return false;
+    });
+    if (!passo) Object.keys(calConf).some(function (id) {
+      if (vivos[id]) return false;
+      var x = JSON.parse(calConf[id]), m = (G.xl || []).filter(function (z) { return z.n === x.n && z.a === x.a && z.b === x.b; }).pop();
+      passo = ['eventoExcluir', { id: id, motivo: m ? m.mx : 'Desfeito' }, null, id]; return true;
+    });
+    if (!passo) Object.keys(Object.assign({}, notaConf, G.nt || {})).some(function (k) {
+      var t = (G.nt || {})[k] || ''; if (t === (notaConf[k] || '')) return false;
+      var el = document.activeElement; if (el && el.dataset && el.dataset.anot === k) return false;   // ainda digitando
+      passo = ['anotacao', { chave: k, texto: t }, null, k]; return true;
+    });
+    if (!passo) return;
+    calOcupado = true;
+    var e = passo[2], enviado = e ? soEv(e) : '';
+    L.grava(passo[0], passo[1]).then(function (r) {
+      calOcupado = false;
+      if (passo[0] === 'anotacao') { if (r && r.ok) notaConf[passo[3]] = passo[1].texto; else { notaConf[passo[3]] = passo[1].texto; diz('A anotação não foi gravada. ' + erro(r)); } }
+      else if (passo[0] === 'eventoExcluir') { delete calConf[passo[3]]; if (!(r && r.ok)) diz('A exclusão não foi gravada. ' + erro(r)); }
+      else if (r && r.ok && r.evento) { e._id = r.evento.id; e._rev = r.evento.rev; calConf[e._id] = enviado; }
+      else if (r && r.ok && r.repetido) { return L.le().then(function (d) { calendario(d); calSync(); }); }   // a resposta se perdeu e o pedido já tinha entrado: relê
+      else if (r && r.conflito && r.evento) {                           // outra pessoa mudou antes: fica o dela
+        var k = G.l.indexOf(e), n = Object.assign({}, r.evento.e); n._id = r.evento.id; n._rev = r.evento.rev;
+        if (r.evento.estado === 'ativo') { if (k >= 0) G.l[k] = n; calConf[n._id] = soEv(n); } else { if (k >= 0) G.l.splice(k, 1); delete calConf[n._id]; }
+        diz(e.n + ': outra pessoa mudou este lançamento antes de você. Ficou o que está gravado.'); if (window.agF) agF();
+      }
+      else { e._falhou = enviado; diz(e.n + ': não foi gravado no calendário. ' + erro(r)); }
+      calSync();
+    });
+  }
+
+  /* "Sim, confirmar": a tela guarda a versão; a ponte grava o Conferi no servidor. Se o servidor recusar, a versão sai e a tela diz o motivo. */
+  var cfAntes = null;
+  document.addEventListener('click', function (ev) { if (pronto && ev.target.closest && ev.target.closest('#cok')) { cfAntes = { VS: VS.slice(), CFD: window.CFD }; window.CFD = MFBR(HJ); } }, true);
+  document.addEventListener('click', function (ev) {
+    if (!pronto || !cfAntes || !(ev.target.closest && ev.target.closest('#cok'))) return;
+    var antes = cfAntes, v = VS[0]; cfAntes = null;
+    L.grava('conferi', { nota: v.nt ? String(v.nt) : '', recado: v.rc || '' }).then(function (r) {
+      if (r && r.ok) { v.h = hm(r.conferi.em); v.w = r.conferi.por; v.at = !r.conferi.noPrazo; QM = {}; AUTO = {}; D0 = window.copia(); window.MF_UL = ''; window.MF_CFA = false; var a = document.getElementById('avc'); if (a) a.hidden = true; }
+      else { VS = antes.VS; window.CFD = antes.CFD; diz('O Conferi não foi gravado. ' + ((r && (r.erros || [r.msg]).join(' ')) || 'Tente de novo.')); }
+      CH2 = ''; if (window.conf) conf();
+    });
+  });
 
   /* selo no alto: Salvando, Salvo, Sem conexão */
   function selo(e) {
@@ -6186,15 +6312,35 @@ if (typeof module !== 'undefined') module.exports = Entrada;
       if (m.id || m._indo) return;
       m._indo = true;
       var mat = /^000\d+0$/.test(m.m || '') ? '' : m.m;   // matrícula inventada pelo espelho quando ficava em branco: no programa é obrigatória
-      L.grava('incluir', { posto: m.p, guerra: m.n, matricula: mat, veio: m.veio || '', data: Traducao.dataIso(m.dia || '', HJ), funcao: m.f || '' }).then(function (r) {
+      // um instante depois: a tela termina de preencher o militar (nome completo, quadro, FEM) logo após pô-lo na lista
+      new Promise(function (ok) { setTimeout(ok, 0); }).then(function () { return L.grava('incluir', { posto: m.p, guerra: m.n, matricula: mat, veio: m.veio || '', data: Traducao.dataIso(m.dia || '', HJ), funcao: m.f || '', nome: m.nt || '', quadro: m.qd || '', fem: !!m.fem }); }).then(function (r) {
         m._indo = false;
         if (r && r.ok) { m.id = r.militar.id; m.rev = r.militar.rev; m.nt = r.militar.nome; m.qd = r.militar.quadro; confirmado[m.id] = copia(m); des0(); return; }
         if (window.tiraChegada) tiraChegada(m.i); else { D.splice(D.indexOf(m), 1); des0(); }
         var av = document.getElementById('av'); if (av) av.hidden = true;
         diz(m.p + ' ' + m.n + ': não entrou na lista. ' + ((r && (r.erros || [r.msg]).join(' ')) || ''));
+        var okc = document.getElementById('cg-ok');   // o quadro "já está na lista" do Chegou alguém passa a dizer que não entrou, e por quê
+        if (okc && !okc.hidden) okc.innerHTML = '<b>' + (window.esc || String)(m.p + ' ' + m.n) + ' não entrou na lista.</b><p>' + (window.esc || String)((r && (r.erros || [r.msg]).join(' ')) || 'O servidor não gravou.') + '</p><button class="li" id="cg-ou">Lançar outra chegada</button>';
       });
     });
   }
+
+  /* "Chegou alguém": a busca é no servidor (Mapa inteiro e pecúlio), a partir de 3 letras ou 4 números. A página só mostra o que voltou. */
+  var buscaT = null, buscaQ = '';
+  document.addEventListener('input', function (ev) {
+    if (!pronto || ev.target.id !== 'cg-n' || !window.MF_GSET) return;
+    var q = ev.target.value.trim(); clearTimeout(buscaT);
+    if (q.length < 3) { buscaQ = ''; window.MF_GBUSCA = false; MF_GSET([]); return; }
+    window.MF_GBUSCA = true; MF_GSET([]);
+    buscaT = setTimeout(function () {
+      buscaQ = q;
+      L.pede('buscar', { q: q }).then(function (r) {
+        if (buscaQ !== q) return;
+        window.MF_GBUSCA = false;
+        MF_GSET(((r && r.lista) || []).map(function (x) { return [x.posto, x.guerra || String(x.nome || '').split(/\s+/)[0], x.obm || 'fora do Mapa', x.matricula, x.nome, x.quadro, !!x.fem]; }));
+      }, function () { if (buscaQ === q) { window.MF_GBUSCA = false; MF_GSET([]); } });
+    }, 350);
+  });
 
   /* "Já saiu": a tela tira o militar da lista e guarda em SAI. A ponte manda a saída confirmada.
      Se o digitador desfaz, o militar volta para a lista e a ponte desfaz no servidor. */
@@ -6226,7 +6372,7 @@ if (typeof module !== 'undefined') module.exports = Entrada;
   function confere() {
     if (!pronto || window.ORI) return;              // edição pela metade: espera o Salvar ou o Cancelar
     if (colunas()) return;
-    saidas(); chegadas();
+    saidas(); chegadas(); calSync();
     D.forEach(function (m) {
       if (!m.id || ocupado[m.id] || !confirmado[m.id]) return;
       var l = Traducao.diferenca(confirmado[m.id], m, HJ);
@@ -6247,6 +6393,8 @@ if (typeof module !== 'undefined') module.exports = Entrada;
     });
   }
 
+  /* 27/12 20h57 (Jairo): as pendências de CNH vão para o fim da fila */
+  if (window.pends) { var pends0 = pends; pends = function () { var g = pends0(), c = g.filter(function (x) { return /CNH/.test(x[0]); }); return g.filter(function (x) { return !/CNH/.test(x[0]); }).concat(c); }; }
   var des0 = des;
   des = function () { des0(); confere(); };
   /* o Salvar da tela redesenha antes de dar a edição por terminada; por isso a conferência roda também depois do aviso,
