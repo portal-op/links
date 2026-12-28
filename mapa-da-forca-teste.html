@@ -403,7 +403,7 @@ select.lab{outline:2px solid var(--nav);outline-offset:1px}
 /* 24/12 13h13 (Jairo): o Conferi tem cor própria, verde, para achar na hora */
 .cfr .cfi:not([aria-disabled]),.cfr .cfb .bt:not(.co){background:#1B7A43;border-color:#1B7A43;color:#fff}.cfr .cfi:not([aria-disabled]):hover,.cfr .cfb .bt:not(.co):hover{background:#146235;border-color:#146235}
 /* a barra para sempre no começo de uma coluna */
-@media(min-width:861px){#rol .pn{scroll-snap-type:x mandatory;scroll-padding-left:calc(226px*var(--tz,1))}#rol .pn tbody tr:first-child td:nth-child(n+3){scroll-snap-align:start}}
+@media(min-width:861px){#rol .pn{scroll-snap-type:x mandatory;scroll-padding-left:calc(270px*var(--tz,1))}#rol .pn tbody tr:first-child td:nth-child(n+3){scroll-snap-align:start}}
 /* 24/12 13h16 (Jairo): zoom do Mapa e do Pecúlio */
 @media screen{.fo{zoom:calc(var(--fz)*var(--zm,1))}#vf.zo{padding:0!important}
 #vf.zo .fo{overflow:clip}#vf.zo .fo thead th{position:sticky;top:0;z-index:2;background:#1C3553}#vf.zo .fo .zn{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 #D5DCE6}#vf.zo .fo tbody:nth-of-type(even) .zn{background:#F5F7FA}#vf.zo .fo thead .zn{z-index:3;background:#1C3553}}
@@ -3136,7 +3136,7 @@ select.lab{outline:2px solid var(--nav);outline-offset:1px}
 /* 24/12 13h13 (Jairo): o Conferi tem cor própria, verde, para achar na hora */
 .cfr .cfi:not([aria-disabled]),.cfr .cfb .bt:not(.co){background:#1B7A43;border-color:#1B7A43;color:#fff}.cfr .cfi:not([aria-disabled]):hover,.cfr .cfb .bt:not(.co):hover{background:#146235;border-color:#146235}
 /* a barra para sempre no começo de uma coluna */
-@media(min-width:861px){#rol .pn{scroll-snap-type:x mandatory;scroll-padding-left:calc(226px*var(--tz,1))}#rol .pn tbody tr:first-child td:nth-child(n+3){scroll-snap-align:start}}
+@media(min-width:861px){#rol .pn{scroll-snap-type:x mandatory;scroll-padding-left:calc(270px*var(--tz,1))}#rol .pn tbody tr:first-child td:nth-child(n+3){scroll-snap-align:start}}
 /* 24/12 13h16 (Jairo): zoom do Mapa e do Pecúlio */
 @media screen{.fo{zoom:calc(var(--fz)*var(--zm,1))}#vf.zo{padding:0!important}
 #vf.zo .fo{overflow:clip}#vf.zo .fo thead th{position:sticky;top:0;z-index:2;background:#1C3553}#vf.zo .fo .zn{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 #D5DCE6}#vf.zo .fo tbody:nth-of-type(even) .zn{background:#F5F7FA}#vf.zo .fo thead .zn{z-index:3;background:#1C3553}}
@@ -6090,6 +6090,9 @@ if (typeof module !== 'undefined') module.exports = Entrada;
       if (window.espera) espera();
     }
     window.MF_EU = d.eu; conferir(d); pronto = true; document.body.classList.add('mfpr');   // só agora os avisos do calendário aparecem (antes disso a tela ainda tem os exemplos do espelho)
+    /* comandante, subcomandante e chefes: a tela entra no modo de ver (Mapa, Pecúlio, Pendências só para acompanhar); o servidor já recusa qualquer gravação deles */
+    var soVe = !/^Digitador/.test(d.eu.perfil || '');
+    if (soVe) { window.MF_TOUR = null; var pf = document.querySelector('#unl [data-pf]'); if (pf && window.PFL !== 'c') pf.click(); }
     if (window.MF_TOUR && D.length) { var tour = window.MF_TOUR; window.MF_TOUR = null; setTimeout(function () { try { tour(); } catch (e) {} }, 500); }   // dicas da primeira visita, uma vez, já com a lista
     selo(L.estado());
     /* quem entrou, no alto; e some o que é só do espelho (troca de versão e de digitador) */

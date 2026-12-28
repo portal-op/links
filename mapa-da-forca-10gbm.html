@@ -403,7 +403,7 @@ select.lab{outline:2px solid var(--nav);outline-offset:1px}
 /* 24/12 13h13 (Jairo): o Conferi tem cor própria, verde, para achar na hora */
 .cfr .cfi:not([aria-disabled]),.cfr .cfb .bt:not(.co){background:#1B7A43;border-color:#1B7A43;color:#fff}.cfr .cfi:not([aria-disabled]):hover,.cfr .cfb .bt:not(.co):hover{background:#146235;border-color:#146235}
 /* a barra para sempre no começo de uma coluna */
-@media(min-width:861px){#rol .pn{scroll-snap-type:x mandatory;scroll-padding-left:calc(226px*var(--tz,1))}#rol .pn tbody tr:first-child td:nth-child(n+3){scroll-snap-align:start}}
+@media(min-width:861px){#rol .pn{scroll-snap-type:x mandatory;scroll-padding-left:calc(270px*var(--tz,1))}#rol .pn tbody tr:first-child td:nth-child(n+3){scroll-snap-align:start}}
 /* 24/12 13h16 (Jairo): zoom do Mapa e do Pecúlio */
 @media screen{.fo{zoom:calc(var(--fz)*var(--zm,1))}#vf.zo{padding:0!important}
 #vf.zo .fo{overflow:clip}#vf.zo .fo thead th{position:sticky;top:0;z-index:2;background:#1C3553}#vf.zo .fo .zn{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 #D5DCE6}#vf.zo .fo tbody:nth-of-type(even) .zn{background:#F5F7FA}#vf.zo .fo thead .zn{z-index:3;background:#1C3553}}
@@ -2041,7 +2041,7 @@ document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!$('#cel').h
 var PTA=null,EMC=false,PTC=[['Três jeitos de ver','Ano mostra o ano inteiro. Mês mostra cada lançamento no seu dia. Semana mostra o detalhe, em lista. Sempre abre no Ano.',function(){return $('#vts')}],['Clique no nome do mês','Troca entre dois modos, e o nome do modo fica escrito aqui. Só o início: cada lançamento aparece no dia em que começa. Do início ao fim: aparece esticado, e a setinha na ponta mostra que vem de antes ou continua depois, e a barra grossa, onde termina.',function(){return [].filter.call(document.querySelectorAll('.vd[data-vd]'),function(x){var r=x.getBoundingClientRect();return r.width>0&&r.top>60&&r.bottom<innerHeight-200})[0]}],['Lançar','Evento, emprego ou outro. Também dá para clicar direto no dia.',function(){return $('#lcb')}],['O que já passou','Os dias passados ficam escondidos. Aqui você mostra de novo.',function(){return $('#pmb')}],['Avisos','O sino avisa 7 dias antes de um lançamento começar e na véspera de terminar.',function(){return $('#sin')}]];
 function iniC(){if(!$('#tu').hidden)return;var l=PTC.filter(function(x){var b=x[2]();return b&&b.getBoundingClientRect().width>0});if(!l.length)return;$('#aln').hidden=$('#avs').hidden=$('#avc').hidden=true;dorme();PTA=PT;EMC=true;PT=l;passo(0)}
 var fimTc=fimT;fimT=function(){if(EMC){EMC=false;PT=PTA;$('#tb').hidden=$('#an').hidden=$('#tu').hidden=true;try{localStorage.setItem('mf_dicas_cal','1')}catch(e){}return}fimTc();if(REVC){REVC=false;$('#avc').hidden=true;menu(false);tela(document.querySelector('[data-t="Calendário"]'));setTimeout(iniC,200)}};
-var REVC=false;window.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='rev')REVC=true;if(b.id=='tp')REVC=false},true);
+var REVC=false;window.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='rev')REVC=false;if(b.id=='tp')REVC=false},true);
 var telaDc=tela;tela=function(b){telaDc(b);if(b.dataset.t!='Calendário')return;var v=false;try{v=!!localStorage.getItem('mf_dicas_cal')}catch(e){}if(!v)setTimeout(function(){var a=document.querySelector('#lado [data-t="Calendário"]');if($('#vp').hidden&&$('#tu').hidden&&$('#vts')&&$('#vts').getBoundingClientRect().width>0)iniC()},450)};
 document.addEventListener('click',function(e){var b=e.target.closest('#revc');if(!b)return;menu(false);tela(document.querySelector('[data-t="Calendário"]'));setTimeout(iniC,150)});
 
@@ -3136,7 +3136,7 @@ select.lab{outline:2px solid var(--nav);outline-offset:1px}
 /* 24/12 13h13 (Jairo): o Conferi tem cor própria, verde, para achar na hora */
 .cfr .cfi:not([aria-disabled]),.cfr .cfb .bt:not(.co){background:#1B7A43;border-color:#1B7A43;color:#fff}.cfr .cfi:not([aria-disabled]):hover,.cfr .cfb .bt:not(.co):hover{background:#146235;border-color:#146235}
 /* a barra para sempre no começo de uma coluna */
-@media(min-width:861px){#rol .pn{scroll-snap-type:x mandatory;scroll-padding-left:calc(226px*var(--tz,1))}#rol .pn tbody tr:first-child td:nth-child(n+3){scroll-snap-align:start}}
+@media(min-width:861px){#rol .pn{scroll-snap-type:x mandatory;scroll-padding-left:calc(270px*var(--tz,1))}#rol .pn tbody tr:first-child td:nth-child(n+3){scroll-snap-align:start}}
 /* 24/12 13h16 (Jairo): zoom do Mapa e do Pecúlio */
 @media screen{.fo{zoom:calc(var(--fz)*var(--zm,1))}#vf.zo{padding:0!important}
 #vf.zo .fo{overflow:clip}#vf.zo .fo thead th{position:sticky;top:0;z-index:2;background:#1C3553}#vf.zo .fo .zn{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 #D5DCE6}#vf.zo .fo tbody:nth-of-type(even) .zn{background:#F5F7FA}#vf.zo .fo thead .zn{z-index:3;background:#1C3553}}
@@ -4774,7 +4774,7 @@ document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!$('#cel').h
 var PTA=null,EMC=false,PTC=[['Três jeitos de ver','Ano mostra o ano inteiro. Mês mostra cada lançamento no seu dia. Semana mostra o detalhe, em lista. Sempre abre no Ano.',function(){return $('#vts')}],['Clique no nome do mês','Os lançamentos do mês aparecem esticados, do início ao fim. Clique de novo para ver só no dia em que começam.',function(){return [].filter.call(document.querySelectorAll('.vd[data-vd]'),function(x){var r=x.getBoundingClientRect();return r.width>0&&r.top>60&&r.bottom<innerHeight-200})[0]}],['Lançar','Evento, emprego ou outro. Também dá para clicar direto no dia.',function(){return $('#lcb')}],['O que já passou','Os dias passados ficam escondidos. Aqui você mostra de novo.',function(){return $('#pmb')}],['Avisos','O sino avisa 7 dias antes de um lançamento começar e na véspera de terminar.',function(){return $('#sin')}]];
 function iniC(){if(!$('#tu').hidden)return;var l=PTC.filter(function(x){var b=x[2]();return b&&b.getBoundingClientRect().width>0});if(!l.length)return;$('#aln').hidden=$('#avs').hidden=$('#avc').hidden=true;dorme();PTA=PT;EMC=true;PT=l;passo(0)}
 var fimTc=fimT;fimT=function(){if(EMC){EMC=false;PT=PTA;$('#tb').hidden=$('#an').hidden=$('#tu').hidden=true;try{localStorage.setItem('mf_dicas_cal','1')}catch(e){}return}fimTc();if(REVC){REVC=false;$('#avc').hidden=true;menu(false);tela(document.querySelector('[data-t="Calendário"]'));setTimeout(iniC,200)}};
-var REVC=false;window.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='rev')REVC=true;if(b.id=='tp')REVC=false},true);
+var REVC=false;window.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='rev')REVC=false;if(b.id=='tp')REVC=false},true);
 var telaDc=tela;tela=function(b){telaDc(b);if(b.dataset.t!='Calendário')return;var v=false;try{v=!!localStorage.getItem('mf_dicas_cal')}catch(e){}if(!v)setTimeout(function(){var a=document.querySelector('#lado [data-t="Calendário"]');if($('#vp').hidden&&$('#tu').hidden&&$('#vts')&&$('#vts').getBoundingClientRect().width>0)iniC()},450)};
 document.addEventListener('click',function(e){var b=e.target.closest('#revc');if(!b)return;menu(false);tela(document.querySelector('[data-t="Calendário"]'));setTimeout(iniC,150)});
 
@@ -5474,7 +5474,7 @@ window.MF_TOUR=function(){visto?avisoC():iniT()};
 /* nome de guerra de verdade é mais comprido que o de exemplo ("Eduardo Neves", "Kledison Sousa"): não quebra para a linha de baixo; se não couber, corta com reticências */
 #rol td.mi{white-space:nowrap}#rol td.mi .nmb{max-width:calc(100% - 88px);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 /* só do espelho: botões de exemplo do Conferir e do Calendário. Calendário e sino ficam fora até o servidor guardar evento (27/12) */
-.hrm,#exs{display:none!important}[data-t="Calendário"],#sin{display:none!important}
+.hrm,#exs{display:none!important}[data-t="Calendário"],#sin,#revc{display:none!important}
 /* 27/12 20h43 (Jairo: "muito colado embaixo"): folga no fim da lista, para a última linha não encostar na borda da janela */
 #rol .pn{padding-bottom:18px;box-sizing:border-box}
 @media print{#av{display:none!important}}
@@ -6090,6 +6090,9 @@ if (typeof module !== 'undefined') module.exports = Entrada;
       if (window.espera) espera();
     }
     window.MF_EU = d.eu; conferir(d); pronto = true; document.body.classList.add('mfpr');   // só agora os avisos do calendário aparecem (antes disso a tela ainda tem os exemplos do espelho)
+    /* comandante, subcomandante e chefes: a tela entra no modo de ver (Mapa, Pecúlio, Pendências só para acompanhar); o servidor já recusa qualquer gravação deles */
+    var soVe = !/^Digitador/.test(d.eu.perfil || '');
+    if (soVe) { window.MF_TOUR = null; var pf = document.querySelector('#unl [data-pf]'); if (pf && window.PFL !== 'c') pf.click(); }
     if (window.MF_TOUR && D.length) { var tour = window.MF_TOUR; window.MF_TOUR = null; setTimeout(function () { try { tour(); } catch (e) {} }, 500); }   // dicas da primeira visita, uma vez, já com a lista
     selo(L.estado());
     /* quem entrou, no alto; e some o que é só do espelho (troca de versão e de digitador) */
