@@ -1132,7 +1132,7 @@ G=[],S=null,novo=false,av=false,MO=0,EI=-1,AM='2026-12-22';
 $('f').innerHTML='<option value="">Ainda não sei</option>'+FN.map(function(x){return '<option>'+x+'</option>'}).join('');
 var sem=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()},esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
 function msg(t,c){$('ms').textContent=t;$('ms').className=c||''}
-window.MF_GSET=function(l){G=l;if(!novo&&!S)lista()};function lista(){var q=sem($('n').value.trim()),l=G.map(function(x,i){return[x,i]}).filter(function(x){return !q||sem(x[0].join(' ')).indexOf(q)>=0});$('li').innerHTML=l.map(function(x){return '<button type="button" data-g="'+x[1]+'"><b>'+x[0][0]+' '+x[0][1]+'</b><small>'+x[0][2]+'</small></button>'}).join('')+(q.length<3?'<p class="cgd">Digite pelo menos 3 letras do nome ou 4 números da matrícula.</p>':window.MF_GBUSCA?'<p class="cgd">Procurando…</p>':l.length?'':'<p class="cgd">Ninguém com esse nome ou matrícula.</p>')+'<button type="button" class="nl" data-g="n">Não está na lista</button>';$('li').hidden=false}
+window.MF_GSET=function(l){G=l;if(!novo&&!S)lista()};function lista(){var q=sem($('n').value.trim()),l=G.map(function(x,i){return[x,i]}).filter(function(x){return !q||sem(x[0].join(' ')).indexOf(q)>=0});$('li').innerHTML=l.map(function(x){return '<button type="button" data-g="'+x[1]+'"><b>'+x[0][0]+' '+x[0][1]+'</b><small>'+x[0][2]+'</small></button>'}).join('')+(window.MFV=q.length<3?'':ESP.map(function(o,i){var dg=q.replace(/\D/g,'');return sem(o.p+' '+o.n+' '+(o.nt||'')).indexOf(q)>=0||(dg.length>=4&&String(o.mt||'').indexOf(dg)>=0)?'<button type="button" class="cgv" data-ev="'+i+'"><b>'+o.p+' '+esc(o.n)+'</b><small>Já está vindo para o seu GBM, do '+esc(o.d)+'. Clique para confirmar a chegada.</small></button>':''}).join(''))+(q.length<3?'<p class="cgd">Digite pelo menos 3 letras do nome ou 4 números da matrícula.</p>':window.MF_GBUSCA?'<p class="cgd">Procurando…</p>':l.length||window.MFV?'':'<p class="cgd">Ninguém com esse nome ou matrícula.</p>')+'<button type="button" class="nl" data-g="n">Não está na lista</button>';$('li').hidden=false}
 function modo(x,d){MO=x;document.querySelectorAll('#cg [data-mo]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mo==x)});$('la').textContent=x?'Vai se apresentar em':'Apresentou-se em';$('a').min=x?AM:'';$('a').max=x?'':HJ;$('a').value=d||(x?'':HJ);$('sf').hidden=$('se').hidden=!!x;$('sv').textContent=x?'Salvar previsão':'Salvar chegada';limpa();aviso()}
 function aviso(){var d=$('d').value.trim(),m=S&&d&&sem(d)!=sem(S[2]);$('av').className='cgn'+(m?' am':'');$('av').textContent=m?'Na lista está no '+S[2]+'. Pode salvar: a DOP confere a origem.':MO?'Só entra na lista e nos números quando você confirmar que se apresentou.':'Vale o dia em que se apresentou no GBM, não a data do BG.'}
 function sujo(){return !!($('n').value||$('fo').value||$('f6').value||$('f7').value||$('ch').value||$('d').value||$('f').value||$('np').value||$('nm2').value)}
@@ -1958,7 +1958,7 @@ if(GA=='d')h='<h2>Dúvidas comuns</h2><p>Clique na dúvida para ver o caminho.</
 ['Chegou um militar novo','Botão "Chegou alguém", em Atualizar. Se o nome não aparecer, escolha "Não está na lista". Função, CNH e férias podem ficar para depois: viram pendência.'],
 ['Foi para a reserva','Enquanto aguarda: AG/reserva. No dia em que sair: "Saiu ou vai sair", destino Reserva.'],
 ['Operação com vários militares','No Calendário, lance o Emprego com a lista de militares. Na lista é um por um.'],
-['O Conferi está travado','A lista amarela, no alto do Conferir, mostra quem falta resolver, com o botão ao lado: <b>Voltou</b> ou <b>Prorrogar</b> para volta vencida, <b>Completar</b> para o que falta. Só trava o que a seção sabe na hora: volta vencida, saída vencida, e o Qual, a data ou o tipo que faltam. Resolvendo, o botão Conferi libera. Função, CNH, férias, ofício ou BG que falta e revisão do mês são só aviso.'],['Não tenho o ofício ou o BG agora','À disposição sem data pede o ofício ou o BG. Se não tiver na hora, salve assim mesmo: fica em Pendências como <b>Documento a informar</b>, só aviso, e some quando você escrever o documento.'],['Escrevi a observação e não salvou','Motivo de saúde não se escreve (doença, CID, laudo, cirurgia, tratamento). O sistema barra. Apague a palavra e deixe só o tipo: Licença ou Dispensa, com as datas.'],
+['O Conferi está travado','A lista amarela, no alto do Conferir, mostra quem falta resolver, com o botão ao lado: <b>Voltou</b> ou <b>Prorrogar</b> para volta vencida, <b>Completar</b> para o que falta. Só trava o que a seção sabe na hora: volta vencida, saída vencida, e o Qual, a data ou o tipo que faltam. Resolvendo, o botão Conferi libera. Função, CNH, férias, ofício ou BG que falta e revisão do mês são só aviso.'],['O militar não aparece no Chegou alguém','Se o outro GBM já lançou a saída dele para o seu, ele já está vindo: aparece em <b>A se apresentar</b>, em cima da lista, e também na busca do Chegou alguém, em verde. Clique no nome e em <b>Já se apresentou</b>. Não precisa incluir de novo.'],['Não tenho o ofício ou o BG agora','À disposição sem data pede o ofício ou o BG. Se não tiver na hora, salve assim mesmo: fica em Pendências como <b>Documento a informar</b>, só aviso, e some quando você escrever o documento.'],['Escrevi a observação e não salvou','Motivo de saúde não se escreve (doença, CID, laudo, cirurgia, tratamento). O sistema barra. Apague a palavra e deixe só o tipo: Licença ou Dispensa, com as datas.'],
 ['Fiz o Conferi e preciso corrigir','Até as 10h, corrija e faça o Conferi de novo, quantas vezes precisar: vale o último. Às 10h fecha, e o que mudar depois entra no Conferi da segunda seguinte.'],
 ['Perdi o prazo das 10h','Faça assim mesmo: o Conferi não trava depois das 10h. Ele fica marcado como atrasado e o GBM perde ponto no placar.'],
 ['Não acho o botão PDF','A folha fica em Mapa, no menu. Lá tem Imprimir e Baixar em PDF.'],
@@ -5485,7 +5485,7 @@ body:not(.mfpr) #aln,body:not(.mfpr) #sin .nu{display:none!important}
 .fm:not(.vdb) .ag:not(.vai):not(.fch),#v2.mn .mvd[aria-pressed=false]~.mco .ag:not(.vai):not(.fch){border-right:4px solid var(--t)}
 @media(min-width:861px){.fm .vd span{display:none}.fm .vd{flex-wrap:wrap;align-content:flex-end;row-gap:1px;padding-bottom:3px}.fm .vd::after{content:"Só o início";flex:0 0 100%;text-align:center;font-size:10px;line-height:11px;font-weight:600;opacity:.85}.fm .vd[aria-pressed=false]::after{content:"Do início ao fim"}
 #v2.mn .mvd::after{content:"Só o início";position:absolute;bottom:19px;left:2px;right:2px;text-align:center;font-size:10px;line-height:11px;font-weight:600;opacity:.85}#v2.mn .mvd[aria-pressed=false]::after{content:"Do início ao fim"}}
-#cg .cgd{margin:0;padding:9px 12px;font-size:12.5px;color:#5B6B82}</style>
+#cg .cgd{margin:0;padding:9px 12px;font-size:12.5px;color:#5B6B82}#cg .cgv{background:#DDF3E4;color:#17603A}#cg .cgv small{color:#17603A}</style>
 <script>
 /* NOME DO GBM: a página fechada escreve "0º GBM" (exemplo). Com servidor, o código dela fica guardado como texto e só roda
    depois de trocado pelo GBM de quem entrou (guardado no aparelho na primeira entrada; a ponte confere a cada abertura). */
@@ -6092,7 +6092,7 @@ if (typeof module !== 'undefined') module.exports = Entrada;
     d.militares.forEach(function (ms, i) { var m = completa(Traducao.paraTela(ms, d.agendados, i, d.hoje), ms); D.push(m); confirmado[m.id] = copia(m); });
     if (window.ESP) {                              // "A se apresentar": quem saiu de outro GBM para este
       ESP.length = 0;
-      (d.aApresentar || []).forEach(function (ms) { ESP.push({ p: ms.posto, n: ms.guerra, mt: ms.matricula, d: ms.obm_anterior, a: ms.saida_data || d.hoje, sa: 1, id: ms.id }); });
+      (d.aApresentar || []).forEach(function (ms) { ESP.push({ p: ms.posto, n: ms.guerra, mt: ms.matricula, nt: ms.nome || '', d: ms.obm_anterior, a: ms.saida_data || d.hoje, sa: 1, id: ms.id }); });
       if (window.espera) espera();
     }
     window.MF_EU = d.eu; conferir(d); pronto = true; document.body.classList.add('mfpr');   // só agora os avisos do calendário aparecem (antes disso a tela ainda tem os exemplos do espelho)
@@ -6352,6 +6352,13 @@ if (typeof module !== 'undefined') module.exports = Entrada;
       });
     });
   }
+
+  /* "Chegou alguém": quem a busca acha em "A se apresentar" (já vindo para este GBM) abre a confirmação da chegada ali mesmo */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-ev]'); if (!b) return;
+    ev.stopImmediatePropagation();
+    var e = document.querySelector('#esp [data-ei="' + b.dataset.ev + '"]'); if (e) e.click();
+  }, true);
 
   /* "Chegou alguém": a busca é no servidor (Mapa inteiro e pecúlio), a partir de 3 letras ou 4 números. A página só mostra o que voltou. */
   var buscaT = null, buscaQ = '';
