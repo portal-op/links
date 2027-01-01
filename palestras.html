@@ -73,6 +73,8 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}
 .pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:99px;margin-left:6px}
 .pill.Externo{background:var(--n);color:#fff}.pill.Interno{background:#E6EAF0;color:var(--mut)}
 .mais{display:block;width:100%;font:inherit;font-size:16px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--n);margin-top:6px;min-height:48px}
+.anos{display:flex;gap:8px;margin:12px 0 10px}.anos button{flex:1;font:inherit;font-size:16px;font-weight:500;padding:10px 0;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--n);min-height:46px}.anos button.on{background:var(--n);color:#fff;border-color:var(--n)}
+.zero{background:#fff;border-radius:14px;padding:16px;font-size:15px;line-height:1.45;color:var(--mut);box-shadow:0 1px 3px rgba(28,53,83,.12);margin-top:12px}
 .ft{font-size:12px;color:var(--mut);text-align:center;margin:18px 0 0;line-height:1.5}
 </style>
 </head>
@@ -92,17 +94,21 @@ var OUT=['COBOM','COP','DOP'].filter(function(o){return D.recs.some(function(r){
 var ROWS=GBMS.concat(OUT);
 var CATS=['Primeiros socorros / APH','Prevenção e combate a incêndio','Prevenção de afogamento','Abandono de edificação','Salvamento','Defesa civil','Simulado','TFM / treinamento físico','Outro'];
 var NM=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].slice(0,Math.max(D.mesAtual,1));
+var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+var ANOS=(D.anos&&D.anos.length)?D.anos:[2026],ANO=ANOS[ANOS.length-1],MES,REC,META;
 var sel='',LIM=10;
+function poeAno(a){ANO=a;MES=MESES.slice(0,a<D.anoAtual?12:Math.max(D.mesAtual,1));REC=D.recs.filter(function(r){return (r.y||2026)===a});META=(D.metas&&D.metas[a])||{}}
+poeAno(ANO);
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function el(id){return document.getElementById(id)}
 function num(n){return Number(n||0).toLocaleString('pt-BR')}
 function cor(p){return p>=100?'#2E9E62':p>=60?'#E0A100':'#D93A35'}
-function lista(){return D.recs.filter(function(r){return !sel||r.o===sel})}
+function lista(){return REC.filter(function(r){return !sel||r.o===sel})}
 function ext(l){return l.filter(function(r){return r.t==='Externo'})}
 function pessoas(l){return l.reduce(function(s,r){return s+(r.n||0)},0)}
+function regraMeta(){var v=GBMS.map(function(o){return META[o]||0});if(v.every(function(x){return x===v[0]})&&v[0])return v[0]+' por mês em cada GBM.';return '2 por mês nos GBMs metropolitanos e 1 por mês no interior.'}
 function metaDe(o){
-  var e=D.recs.filter(function(r){return r.o===o&&r.t==='Externo'}).length,mm=D.metas[o],alvo=mm?mm*MES.length:null;
+  var e=REC.filter(function(r){return r.o===o&&r.t==='Externo'}).length,mm=META[o],alvo=mm?mm*MES.length:null;
   return {o:o,e:e,alvo:alvo,p:alvo?Math.round(e/alvo*100):null}}
 
 function abre(v){el('folha').hidden=!v;el('fundo').hidden=!v}
@@ -111,7 +117,7 @@ function escolhe(k){sel=k;LIM=10;abre(false);desenha();window.scrollTo(0,0)}
 function listaObm(){
   var c=el('ops');c.innerHTML='';
   [''].concat(ROWS).forEach(function(k){
-    var n=D.recs.filter(function(r){return !k||r.o===k}).length,b=document.createElement('button');
+    var n=REC.filter(function(r){return !k||r.o===k}).length,b=document.createElement('button');
     b.type='button';b.className='op'+(k===sel?' on':'');
     b.innerHTML=esc(k||'Todas as OBMs')+'<span>'+n+' atividades</span>';
     b.onclick=function(){escolhe(k)};c.appendChild(b)});
@@ -119,22 +125,24 @@ function listaObm(){
 
 function tela(){
   var L=lista(),E=ext(L),h='',ate=MES[MES.length-1],mes=MES.length>1?'jan a '+ate:'jan';
-  h+='<p class="nota">Números de 2026, do Forms e dos ofícios do PRODOC, sem repetir a mesma atividade. Sem nomes. Atualizado em '+esc(D.atualizado)+'.</p>';
+  h+='<p class="nota">Números do Forms e dos ofícios do PRODOC, sem repetir a mesma atividade. Sem nomes. Atualizado em <span id="upd">'+esc(D.atualizado)+'</span>.</p>';
+  if(ANOS.length>1)h+='<div class="anos">'+ANOS.map(function(a){return '<button type="button" class="'+(a===ANO?'on':'')+'" onclick="trocaAno('+a+')">'+a+'</button>'}).join('')+'</div>';
   h+='<button class="selb" type="button" onclick="listaObm()"><div><small>Ver</small>'+esc(sel||'Todas as OBMs')+'</div><em>▾</em></button>';
-  h+='<div class="hero"><div class="l">Atividades em 2026</div><div class="big">'+L.length+'</div><div class="sub">'+mes+' · '+esc(sel||'Todas as OBMs')+'</div></div>';
+  h+='<div class="hero"><div class="l">Atividades em '+ANO+'</div><div class="big">'+L.length+'</div><div class="sub">'+mes+' · '+esc(sel||'Todas as OBMs')+'</div></div>';
   h+='<div class="row3"><div class="k"><b>'+E.length+'</b><span>Público externo</span></div><div class="k"><b>'+(L.length-E.length)+'</b><span>Público interno</span></div><div class="k"><b>'+num(pessoas(L))+'</b><span>Pessoas atendidas</span></div></div>';
 
+  if(!L.length)h+='<div class="zero">Ainda não há atividade lançada em '+ANO+(sel?' para '+esc(sel):'')+'. Os lançamentos do Forms aparecem aqui em até 1 minuto.</div>';
   // meta
-  var M=GBMS.map(metaDe).sort(function(a,b){return (b.p==null?-1:b.p)-(a.p==null?-1:a.p)});
+  var M=GBMS.map(metaDe).filter(function(x){return x.alvo!=null||x.e}).sort(function(a,b){return (b.p==null?-1:b.p)-(a.p==null?-1:a.p)});
   h+='<h2>Meta da ação 36 · público externo</h2>';
-  var ms=sel&&D.metas[sel]?metaDe(sel):null;
+  var ms=sel&&META[sel]?metaDe(sel):null;
   if(ms)h+='<p class="cmp"><b>'+esc(sel)+':</b> '+ms.e+' externas de '+ms.alvo+' previstas até '+NM[MES.length-1]+' ('+ms.p+'%).</p>';
-  else if(sel)h+='<p class="cmp">'+esc(sel)+' não tem meta em 2026.</p>';
+  else if(sel)h+='<p class="cmp">'+esc(sel)+' não tem meta em '+ANO+'.</p>';
   h+='<div class="rk">'+M.map(function(x){
     if(x.alvo==null)return '<div class="rr"><span>'+esc(x.o)+'</span><span class="leg" style="margin:0">'+x.e+' feitas · meta a definir</span><b></b></div>';
     var c=(sel&&x.o!==sel)?'#B8C2CF':cor(x.p);
     return '<div class="rr'+(x.o===sel?' sel':'')+'"><span>'+esc(x.o)+'</span><span class="t"><i style="width:'+Math.min(x.p,100)+'%;background:'+c+'"></i><span class="meta"></span></span><b>'+x.p+'%</b></div>'}).join('')+'</div>';
-  h+='<div class="leg">Meta acumulada até '+NM[MES.length-1]+': 2 por mês nos GBMs metropolitanos e 1 por mês no interior. Verde: 100% ou mais · Amarelo: 60 a 99% · Vermelho: abaixo de 60% · traço = meta.</div>';
+  h+='<div class="leg">Meta acumulada até '+NM[MES.length-1]+' de '+ANO+': '+regraMeta()+' Verde: 100% ou mais · Amarelo: 60 a 99% · Vermelho: abaixo de 60% · traço = meta.</div>';
 
   // por mês
   var tot=MES.map(function(m,i){var x=L.filter(function(r){return r.m===i+1}),e=ext(x).length;return {m:m,e:e,i:x.length-e}});
@@ -146,7 +154,7 @@ function tela(){
     // por OBM
     var te=0,ti=0,tp=0;
     h+='<h2>Por OBM</h2><div class="card tbc"><table class="tb"><tr><th>OBM</th><th>Ext</th><th>Int</th><th>Total</th><th>Pessoas</th></tr>'+ROWS.map(function(o){
-      var x=D.recs.filter(function(r){return r.o===o}),e=ext(x).length,i=x.length-e,p=pessoas(x);te+=e;ti+=i;tp+=p;
+      var x=REC.filter(function(r){return r.o===o}),e=ext(x).length,i=x.length-e,p=pessoas(x);te+=e;ti+=i;tp+=p;
       return '<tr class="ln" onclick="escolhe(\''+o+'\')"><td>'+esc(o)+'</td><td class="e">'+e+'</td><td class="n">'+i+'</td><td>'+x.length+'</td><td>'+num(p)+'</td></tr>'}).join('')+
       '<tr class="tot"><td>Total</td><td>'+te+'</td><td>'+ti+'</td><td>'+(te+ti)+'</td><td>'+num(tp)+'</td></tr></table></div><div class="leg">Toque em uma OBM para ver assunto, dia e as últimas atividades.</div>';
   }else{
@@ -167,6 +175,7 @@ function tela(){
   }
   h+='<p class="ft">DOP/CBMAP · para lançar uma atividade use o Forms<br>"Palestras, Instruções e Treinamentos".</p>';
   return h}
+function trocaAno(a){poeAno(a);sel='';LIM=10;desenha();window.scrollTo(0,0)}
 function desenha(){el('app').innerHTML=tela()}
 desenha();
 </script>
@@ -174,7 +183,7 @@ desenha();
 // ===== Link /exec do painel (fonte dos dados) =====
 var LINK_DADOS="https://script.google.com/macros/s/AKfycbwt-jkI1O4aLdFTi0qMDm6AzP-R1E7yFkKhD_e9-0CLijLQjOwGIufln8DewW5aVt4YOQ/exec";
 // ============================================================
-(function(){var CH="painel-palestras-v1",iniciado=false,guardado=null;
+(function(){var CH="painel-palestras-v2",iniciado=false,guardado=null;
 function iniciar(d){document.getElementById("dados").textContent=JSON.stringify(d);var s=document.createElement("script");s.textContent=document.getElementById("principal").textContent;document.body.appendChild(s);iniciado=true}
 function avisar(t){var u=document.getElementById("upd");if(u&&t)u.textContent=u.textContent+" · "+t}
 try{guardado=JSON.parse(localStorage.getItem(CH))}catch(e){}
